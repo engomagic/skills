@@ -1,0 +1,35 @@
+{
+  "name": "engomagic-skills",
+  "owner": {
+    "name": "Engomagic"
+  },
+  "metadata": {
+    "description": "A collection of skills that can be installed in various agent harnesses."
+  },
+  "plugins": [
+    {
+      "name": "workflow",
+      "description": "File based context recording, version control workflows, and context maintenance.",
+      "source": "./",
+      "skills": [
+        "./skills/workflow/engomagic-workflow"
+      ]
+    },
+    {
+      "name": "engineering",
+      "description": "Engineering and engineering tool skills, including systems engineering.",
+      "source": "./",
+      "skills": [
+        "./skills/engineering/engomagic-sys-eng"
+      ]
+    },
+    {
+      "name": "documentation",
+      "description": "Producing a project's documentation and keeping it up to date.",
+      "source": "./",
+      "skills": [
+        "./skills/documentation/engomagic-documentation"
+      ]
+    }
+  ]
+}
