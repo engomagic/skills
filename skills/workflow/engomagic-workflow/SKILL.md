@@ -1,6 +1,6 @@
 ---
 name: engomagic-workflow
-description: The Engomagic project workflow. Sets up and maintains the .engomagic/ context files that record the need, plans, tasks, notes, and merge and release notes between sessions, and defines the git branching, merging and release workflow. Reads the <engomagic> settings in the project's AGENTS.md and, when they are switched on, hands over to the engomagic-sys-eng skill for requirements, design and traceability, to the engomagic-documentation skill for documentation, and to a forge adapter skill to sync the context with GitHub or GitLab. Use in any project that has an .engomagic/ directory in its root, at the start of a session, before creating branches, committing, merging, tagging or releasing, when planning or ending a task, and when the user asks to change the Engomagic settings. Ask if the user wants to use this workflow for new projects if it is not in use.
+description: The Engomagic project workflow. Sets up and maintains the .engomagic/ context files that record the need, plans, tasks, notes, and merge and release notes between sessions, and defines the git branching, merging and release workflow. Reads the <engomagic> settings in the project's AGENTS.md and, when they are switched on, hands over to the engomagic-sys-eng skill for requirements, design and traceability, to the engomagic-documentation skill for documentation, and to a forge adapter skill to sync the context with GitHub or GitLab. Use in any project that has an .engomagic/ directory in its root, at the start of a session, before creating branches, committing, merging, tagging or releasing, when planning or ending a task, and when the user asks to change the Engomagic settings. In a project with no .engomagic/ directory, offer to set the workflow up, unless the project's AGENTS.md says not to ask.
 ---
 
 ENGOMAGIC WORKFLOW
@@ -9,6 +9,13 @@ ENGOMAGIC WORKFLOW
 Applies to projects with an `.engomagic/` directory in the root. The
 project's `AGENTS.md` overrides anything here, or in the reference files,
 if they disagree.
+
+If the project has no `.engomagic/` directory, offer to set the workflow
+up, and do nothing else from this skill until the user accepts. Do not
+offer if the project's `AGENTS.md` says not to ask. If the user accepts,
+see [references/context-files.md](references/context-files.md). If the
+user declines, do not offer again in the session, and tell them that a
+line in `AGENTS.md` saying not to ask stops the offer in later sessions.
 
 # Forge Agnostic
 Everything needed to run the project is kept in the repo. The context
@@ -30,11 +37,13 @@ line tool. The other Engomagic skills follow the same rule, what they need
 is in the repo and connecting out is optional.
 
 # Hard Rules
-- Merging a branch, releasing (tagging) and deploying MUST have human
-  approval before going ahead. Ask every time, an approval for one merge
-  does not cover the next.
-- Commit only when the user directs, or at the end of a task the user has
-  asked to be completed. Iterative tasks commit only when the user says so.
+- Merging into `staging` or `master`, releasing (tagging) and deploying
+  MUST have human approval before going ahead. Ask every time, an approval
+  for one does not cover the next.
+- Commits on a task or feature branch, and merges into a feature branch or
+  `development`, follow the working mode. One at a time they wait for the
+  user's word. In a batch they go ahead for the tasks in the batch.
+- A release is never part of a batch.
 - Never commit to `master` or `staging` directly, they only receive merges.
 - Never push or deploy unless asked.
 - If the repository has no remote set, do not guess one, and do not add
@@ -106,7 +115,8 @@ This workflow does not do that work itself.
 | :-- | :-- |
 | Start up | At the end of the Start Up Check. |
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. |
-| Ending a task | During the end of task clean up, before it is reported to the user. |
+| Ending a task | After the task's work and context commit. What each skill changes goes in a commit of its own. |
+| Merging | When a branch is ready to merge into its parent. External Forge only: the adapter follows the forge's merge request rules in place of the local merge. |
 | Release | On the release task branch, before the release notes are committed. |
 
 - Systems Engineering `ON`: hand over to the `engomagic-sys-eng` skill.
@@ -138,7 +148,7 @@ Read the reference file before doing the work it covers.
 | :-- | :-- |
 | Creating the settings block, when the user asks to change a setting, or when Git Workflow or Versions is not `DEFAULT` | [references/settings.md](references/settings.md) |
 | Setting up the workflow in a new project, or creating or restructuring a context file | [references/context-files.md](references/context-files.md) |
-| Creating a branch, committing task work, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md), as changed by any Git Workflow or Versions override in the settings |
+| Creating a branch, committing task work, working a batch of tasks, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md), as changed by any Git Workflow or Versions override in the settings |
 | Ending a task, or merging any child branch into its parent | [references/end-task.md](references/end-task.md) |
 | Pruning or cleaning up old branches | [references/prune.md](references/prune.md) |
 
@@ -162,10 +172,10 @@ that completes a task. Status marks: `[ ]` not started, `[/]` in progress,
 | File | Holds | Update when |
 | :-- | :-- | :-- |
 | `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
-| `plan.md` | Milestones, tasks and releases with checklists. | A planning task adds a milestone's task list, or a task changes status (mark `[x]` in the task's own final commit, `[/]` for the milestone while it runs). |
+| `plan.md` | Milestones, tasks and releases with checklists. | A planning task adds a milestone's task list, or a task changes status. The task is marked `[x]` in its work and context commit, a completed milestone in the merge notes commit, and a milestone is `[/]` while it runs. |
 | `tasks.md` | Individual task descriptions. | A planning task drafts the milestone's tasks, or the user changes a task's scope. |
 | `notes.md` | Current notes kept between sessions. | Every task: the milestone checklist in Current Status, notes on what was built that the next session needs, decisions in Decisions, unknowns in Open Questions. Remove notes that are no longer true. |
-| `merges.md` | Merge notes, one entry for each merge into `development`. | When ending a task, before its branch is merged. |
+| `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's merge notes commit, before it is merged. |
 | `releases.md` | Semantic version release notes. | Only on a release task branch. |
 
 The task checklists are in `plan.md` only. `notes.md` has the milestone
@@ -205,12 +215,31 @@ This is the default. A project can override the git workflow and the
 version numbers and tags under `## Git Workflow` and `## Versions` in the
 settings, see [references/settings.md](references/settings.md).
 
+# Working Modes
+The user chooses how tasks are worked. Both modes make the same commits and
+merges. They differ in what waits for the user.
+
+| Mode | When | Commits, and merges into a feature branch or `development` |
+| :-- | :-- | :-- |
+| One at a time | The default. The user reviews each task. | Each waits for the user's word. |
+| Batch | The user names a set of tasks to be completed. | Made without asking, one task after another, in order. |
+
+Batch mode, its stops, and doing the tasks with subagents are in
+[references/git-workflow.md](references/git-workflow.md).
+
 # Ending A Task
-Before a task branch is merged, the context is cleaned up so the parent
-branch receives current context and not the working notes of the task:
-`notes.md` is compressed, settled facts move to the README, `plan.md` is
-marked off, the task's summary and smoke test go under Completed Work in
-`notes.md`, and the merge notes are written in `merges.md`.
+A task ends with these commits on its branch, in order, and then the merge
+into its parent:
+
+| Commit | Holds |
+| :-- | :-- |
+| Work and context | The task's file changes, with the context cleaned up so the parent receives current context and not working notes: `notes.md` compressed, settled facts moved to the README, the task marked in `plan.md`, and the summary and smoke test under Completed Work. |
+| Systems engineering | Only when Systems Engineering is `ON`. What that skill changes. |
+| Documentation | Only when Documentation is `ON`. What that skill changes. |
+| Merge notes | The entry in `merges.md`, and any milestone that is now complete marked off. |
+
+The merge then shows the work, the systems engineering and the
+documentation together for review.
 
 # File Expansion
 A context file in `.engomagic/` that grows above 500 lines is split, so no

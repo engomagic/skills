@@ -9,7 +9,7 @@ Context Files
 ├── plan.md       Milestones, tasks and releases with checklists.
 ├── tasks.md      Individual task descriptions.
 ├── notes.md      Current notes kept between sessions.
-├── merges.md     Merge notes, one entry for each merge into development.
+├── merges.md     Merge notes, one entry for each merge of a branch into its parent.
 ├── releases.md   Semantic version release notes.
 ├── syseng/       Only when Systems Engineering is ON.
 └── doc/          Only when Documentation is ON.
@@ -45,10 +45,10 @@ Status marks: `[ ]` not started, `[/]` in progress, `[x]` complete.
 | File | Update when |
 | :-- | :-- |
 | `need.md` | The user states a new or changed need. Never on your own. |
-| `plan.md` | A planning task adds a milestone's task list, or a task changes status (mark `[x]` in the task's own final commit, `[/]` for the milestone while it runs). |
+| `plan.md` | A planning task adds a milestone's task list, or a task changes status. The task is marked `[x]` in its work and context commit, a completed milestone in the merge notes commit, and a milestone is `[/]` while it runs. |
 | `tasks.md` | A planning task drafts the milestone's tasks, or the user changes a task's scope. |
 | `notes.md` | Every task: the milestone checklist in Current Status, notes on what was built that the next session needs, decisions in Decisions, unknowns in Open Questions. Remove notes that are no longer true. |
-| `merges.md` | When ending a task, before its branch is merged. |
+| `merges.md` | In the branch's merge notes commit, before it is merged. |
 | `releases.md` | Only on a release task branch. |
 
 # File Notes
@@ -87,21 +87,31 @@ How the notes are compressed at the end of a task is in
 [end-task.md](end-task.md).
 
 ## merges.md
-The merge notes. An entry describes one merge into `development`, and is
-what the description of a pull request or merge request would be on a
-forge: written for someone reviewing the merge who has not followed the
-task.
+The merge notes. An entry describes one merge of a branch into its parent,
+and is what the description of a pull request or merge request would be on
+a forge: written for someone reviewing the merge who has not followed the
+work.
 
-- One entry for each task or fix branch merged into `development`, newest
-  at the top.
-- Write the entry on the branch when ending the task, so it is merged with
-  the work it describes.
+- One entry for each task, fix or feature branch merged into its parent,
+  newest at the top. The line under the heading names the branch and the
+  parent.
+- The entry is written in the branch's merge notes commit, so it is merged
+  with the work it describes.
+- The entries build up in layers, each summarising the one below:
+  - Feature Branches `OFF`: one layer, the tasks merged into
+    `development`.
+  - Feature Branches `ON`: each task merged into a feature branch has its
+    entry, and the feature's entry, written before the feature is merged
+    into `development`, summarises its tasks' entries. A deeper level
+    works the same way.
+- A release's notes are built from the entries for merges into
+  `development`.
 - Merges into `staging` and `master` have no entry here. They are releases
   and are described in `releases.md`.
 
 ```markdown
 # Task <id>: <Title>
-`task-<id>-<name>` into `development`.
+`task-<id>-<name>` into `<parent>`.
 
 <One paragraph summary.>
 
@@ -112,12 +122,11 @@ task.
 ## Known issues
 ```
 
-Leave out sections that are empty. A fix branch is headed `# Fix: <Title>`.
-When Feature Branches is `ON` a feature has one entry, headed
-`# Feature <id>: <Title>`, which each of its tasks adds to as it is merged
-into the feature branch.
+Leave out sections that are empty. A fix branch is headed
+`# Fix: <Title>` and a feature `# Feature <id>: <Title>`.
 
 ## releases.md
 Release notes, newest at the top. The format is in the Release Flow section
 of [git-workflow.md](git-workflow.md). A release's notes are built from the
-entries in `merges.md` for the merges made since the last release.
+entries in `merges.md` for the merges into `development` made since the
+last release.

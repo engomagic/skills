@@ -92,8 +92,7 @@ During the Start Up Check:
      `engomagic-sys-eng`, `engomagic-documentation`, or for External
      Forge the adapter for the Forge Location, `engomagic-github-adapter`
      or `engomagic-gitlab-adapter`.
-4. Do not commit the change on its own. It goes in with the next commit the
-   user directs.
+4. Do not commit the change on its own. It goes in with the next commit.
 
 # Changing A Setting
 The user changes a setting, by editing `AGENTS.md` or by asking. Never

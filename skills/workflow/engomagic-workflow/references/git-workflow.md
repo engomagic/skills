@@ -51,25 +51,54 @@ When the repo has only `master`:
    scope and plan.
 4. Push the new branches to `origin` only if the user asks.
 
+# Working Modes
+The two modes, one at a time and batch, are set out in the skill's
+`SKILL.md`. Both follow the Task Flow below and make the same commits and
+merges. One at a time, each commit and each merge into a feature branch or
+`development` waits for the user's word. In a batch they are made without
+asking, see Batch Mode.
+
+In both modes, merges into `staging` and `master`, tags and deployment need
+human approval every time.
+
 # Task Flow
-1. Start from an up to date `development`:
+The parent is `development`, or the task's feature branch when the task
+belongs to a feature.
+
+1. Branch from an up to date parent:
    ```sh
-   git checkout development
+   git checkout <parent>
    git checkout -b task-<id>-<name>
    ```
-2. Do the work. Commit as `Task <id>: <summary>`.
-3. Before the final commit on the task, update `.engomagic/` so the branch
-   is complete on its own. Clean up the context as in
+2. Do the work. Work can be committed as it goes, as
+   `Task <id>: <summary>`.
+3. End the task with the Task Commits below, in order.
+4. Merge into the parent:
+   - External Forge `ON`: hand over to the adapter skill, which follows the
+     forge's merge request rules. Do not merge locally.
+   - Otherwise:
+     ```sh
+     git checkout <parent>
+     git merge --no-ff task-<id>-<name> -m "Merge task-<id>-<name> into <parent>"
+     ```
+5. Start the next task's branch from the parent, see After the Merge in
    [end-task.md](end-task.md).
-4. Ask for approval, then merge:
-   ```sh
-   git checkout development
-   git merge --no-ff task-<id>-<name> -m "Merge task-<id>-<name> into development"
-   ```
-5. Iterative tasks (driven by the user's notes in real time): keep the dev
-   server running, make changes as directed, commit only when told, and
-   record each decision in `notes.md` as you go. The task is complete when
-   the user says so.
+
+Iterative tasks (driven by the user's notes in real time): keep the dev
+server running, make changes as directed, commit only when told, and
+record each decision in `notes.md` as you go. The task is complete when
+the user says so.
+
+## Task Commits
+Each is a commit of its own, so the merge shows the work, the systems
+engineering and the documentation together and each can be reviewed.
+
+| Order | Commit | Holds | Message |
+| :-- | :-- | :-- | :-- |
+| 1 | Work and context | The task's file changes, with the context updated as in [end-task.md](end-task.md): the notes cleaned up, the task marked in `plan.md`, and the smoke test. | `Task <id>: <summary>` |
+| 2 | Systems engineering | Only when Systems Engineering is `ON`. What the `engomagic-sys-eng` skill changes at the hand over. | `Task <id>: systems engineering` |
+| 3 | Documentation | Only when Documentation is `ON`. What the `engomagic-documentation` skill changes at the hand over. | `Task <id>: documentation` |
+| 4 | Merge notes | The task's entry in `merges.md`. Any milestone that is now complete is marked in `plan.md` and `notes.md`. | `Task <id>: merge notes` |
 
 # Feature Branches
 Off by default. It is turned on with `Feature Branches is ON` under
@@ -88,14 +117,14 @@ task -> feature -> development
 - **Branches.** The feature branch is `feature-<id>-<name>`, branched from
   `development`. Each of its tasks is `task-<id>-<name>`, branched from the
   feature branch.
-- **Tasks.** The Task Flow is followed with the feature branch as the
-  parent in place of `development`, including the clean up in
-  [end-task.md](end-task.md) and the approval for each merge:
-  ```sh
-  git checkout feature-<id>-<name>
-  git merge --no-ff task-<id>-<name> -m "Merge task-<id>-<name> into feature-<id>-<name>"
-  ```
-- **The feature.** Once every task in it is merged, and with approval:
+- **Tasks.** Each task follows the Task Flow with the feature branch as its
+  parent, including its own Task Commits and its own entry in `merges.md`.
+- **The feature.** Once every task in it is merged, make one final commit
+  on the feature branch, `Feature <id>: merge notes`. It holds the
+  feature's entry in `merges.md`, which summarises its tasks' entries, the
+  feature marked `[x]` in `plan.md`, and any milestone that is now
+  complete. Then merge it, through the adapter when External Forge is
+  `ON`, otherwise:
   ```sh
   git checkout development
   git merge --no-ff feature-<id>-<name> -m "Merge feature-<id>-<name> into development"
@@ -104,30 +133,58 @@ task -> feature -> development
   as before. Not every task has to be in a feature.
 - **Falling behind.** A feature branch that runs for a long time falls
   behind `development`. Bring it up to date by merging `development` into
-  it, with the user's approval. Never rebase it.
-- **Merge notes.** There is still one entry in `merges.md` for each merge
-  into `development`. A feature has one entry, headed
-  `# Feature <id>: <Title>`. Each task adds its part to that entry when it
-  is merged into the feature branch.
+  it. Never rebase it.
 - **Depth and naming.** By default there is one level: a feature holds
   tasks, and a feature does not hold other features. The user can set a
   different depth, and different branch names, in the text under
-  `## Git Workflow` in the settings.
+  `## Git Workflow` in the settings. Each level works the same way: its
+  final commit summarises the merge notes of the level below.
 
 When planning, if the work is complex enough to warrant it, offer to turn
 Feature Branches `ON`: for example when several tasks only make sense
 delivered together, or when a piece of work is big enough that its tasks
 should be reviewed as one before reaching `development`. The user decides.
 
+# Batch Mode
+The user names a set of tasks to be completed. Do them in order, each one
+through the whole Task Flow: the work, the Task Commits, the merge, and the
+next task's branch. Commits and merges into a feature branch or
+`development` are made without asking.
+
+A batch stops, and the user is told why, when:
+
+- The next task is a release. A release is never part of a batch.
+- A task fails: the build breaks, a Hard Rule would be broken, the task is
+  not clear enough to do, or there are three errors in a row for the same
+  issue. Leave the branch as it is, unmerged.
+- External Forge is `ON` and a merge request is waiting. The batch pauses
+  until the adapter reports the request merged, or reports that it will
+  not merge on its own.
+
+When the batch ends, report each task: what was done, what was committed
+and merged, and its smoke test.
+
+## Subagents
+If the user asks for it, do each task of the batch in a subagent. This
+keeps the main context small.
+
+- One task for each subagent, IN ORDER. Never in parallel, each task
+  starts from the merge of the one before.
+- The subagent does the task through to its merge, reports what it did and
+  the smoke test, and is ended.
+- Check the report and the branch before starting the next subagent.
+
 # Release Flow
-A release is its own task with its own branch, e.g. `task-11-release`.
+A release is its own task with its own branch, e.g. `task-11-release`. It
+is never part of a batch: it is reviewed, and each step is made at the
+user's direction.
 
 1. Branch the release task from `development` once every task in the
    milestone is merged.
 2. On the release branch:
    - Write the release notes in `.engomagic/releases.md`, newest at the top.
      Build them from the entries in `.engomagic/merges.md` for the merges
-     made since the last release.
+     into `development` made since the last release.
    - Set `version` in `package.json` (or the project's version file) to
      `X.Y.Z`, without the `-rcN`.
    - Hand over to each skill that is switched on in the settings, see Hand
@@ -135,8 +192,9 @@ A release is its own task with its own branch, e.g. `task-11-release`.
    - Commit as `Task <id>: release notes for vX.Y.Z-rcN`.
 3. The release branch is NOT merged until all reviews are done. Human
    review is usually a click through in a local preview of the build.
-4. After review, mark the task complete in `plan.md` and `notes.md` on the
-   release branch and commit.
+4. After review, on the release branch, mark the release task complete in
+   `plan.md`, mark the milestone in `plan.md` and `notes.md` if it is now
+   complete, and commit.
 5. With human approval:
    ```sh
    git checkout development
