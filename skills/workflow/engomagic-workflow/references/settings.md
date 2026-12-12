@@ -6,34 +6,8 @@ between `<engomagic>` and `</engomagic>` tags. One block holds the settings
 for all the Engomagic skills, each under its own heading.
 
 # The Default Block
-
-```markdown
-<engomagic>
-# Engomagic Skills Settings
-
-## Workflow
-Systems Engineering is OFF
-Documentation is OFF
-External Forge is OFF
-
-## Systems Engineering
-Systems Engineering Rigor level is LOW
-
-## Documentation
-User Documentation is OFF
-Engineering Manuals is OFF
-
-## Forge
-Forge Location is GITHUB
-
-## Git Workflow
-Feature Branches is OFF
-DEFAULT
-
-## Versions
-DEFAULT
-</engomagic>
-```
+The default block is in the Settings section of the skill's `SKILL.md`.
+When creating it, copy it exactly.
 
 # Reading The Settings
 - Each setting is one line: the setting's name, then its value as the last
@@ -45,7 +19,7 @@ DEFAULT
   If one is found, tell the user and leave it alone.
 - `## Git Workflow` and `## Versions` hold `DEFAULT` or the user's own
   text, see Overrides. `## Git Workflow` also holds the Feature Branches
-  setting, on a line of its own.
+  setting, on a line of its own above it.
 - Other text the user has added inside the block is an instruction for the
   skill whose heading it is under.
 
@@ -62,6 +36,11 @@ skill's version control with its own.
   user's rule and takes precedence over this skill and its references.
 - An override changes only what it states. Everything it does not mention
   stays as the default.
+- Where an override renames a branch, every file of this skill that names
+  the default branch means the renamed one. This includes the end task,
+  batch and prune procedures.
+- A different depth or branch naming for Feature Branches is written here
+  as an override, in place of `DEFAULT`.
 - The Hard Rules in `SKILL.md` still apply, unless the override changes one
   in plain words.
 - If an override is unclear, or cannot work with the rest of the workflow,
@@ -75,7 +54,7 @@ During the Start Up Check:
 1. If the project has no `AGENTS.md`, create it holding only the block.
    Otherwise add the block at the end of the file. Change nothing else in
    the file.
-2. Use the defaults exactly as above.
+2. Use the defaults exactly as in `SKILL.md`.
 3. Tell the user, in the start up report:
    - That the settings block was added to `AGENTS.md`.
    - What the defaults mean: the workflow runs on its own with a need,
@@ -84,9 +63,9 @@ During the Start Up Check:
      the only record. The settings under `## Systems Engineering`,
      `## Documentation` and `## Forge` have no effect while their switch
      under `## Workflow` is `OFF`. Feature Branches `OFF` means every task
-     branches from `development` and merges back to it. `DEFAULT` under `## Git Workflow` and
-     `## Versions` means this skill's own branches, merges, version numbers
-     and tags are used.
+     branches from `development` and merges back to it. `DEFAULT` under
+     `## Git Workflow` and `## Versions` means this skill's own branches,
+     merges, version numbers and tags are used.
    - That they change a setting by editing its value in `AGENTS.md`, and
      that `ON` needs the matching skill to be installed:
      `engomagic-sys-eng`, `engomagic-documentation`, or for External
@@ -109,8 +88,8 @@ change one on your own.
 - **External Forge to `ON`, or the Forge Location.** Hand over to the
   adapter skill for the Forge Location.
 - **Feature Branches to `ON`.** New work can be planned as features with
-  nested tasks. The depth and branch naming, if not the default, go in the
-  text under `## Git Workflow`. Tasks and branches that already exist are
+  nested tasks. A depth or branch naming that is not the default is
+  written as an override. Tasks and branches that already exist are
   not regrouped under features without the user's word. See Feature
   Branches in [git-workflow.md](git-workflow.md).
 - **Feature Branches to `OFF`.** Features already in progress are finished
@@ -121,8 +100,8 @@ change one on your own.
 - **External Forge to `OFF`.** Stop syncing. Nothing in the repo or on the
   forge is changed.
 - **Systems Engineering or Documentation to `OFF`.** Stop and ask the user
-  what is to happen to that skill's directory before doing anything. Nothing is deleted or moved
-  back without the user's word.
+  what is to happen to that skill's directory before doing anything.
+  Nothing is deleted or moved back without the user's word.
 
 If the skill being handed to is not available, tell the user and leave the
 project as it is.

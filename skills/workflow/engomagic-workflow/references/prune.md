@@ -2,8 +2,12 @@ Prune Branches
 ==============
 
 Removes every branch except the three permanent ones, locally and on
-`origin`. Task, feature, fix and release branches are meant to be short lived, see
-[git-workflow.md](git-workflow.md).
+`origin`. Task, feature, fix and release branches are meant to be short
+lived, see [git-workflow.md](git-workflow.md).
+
+If the repository has no `origin` remote, prune the local branches only,
+leave out every command below that names `origin`, and say so. If the
+settings rename a kept branch, the renamed branch is the one kept.
 
 # Kept
 `master`, `staging` and `development`. Nothing else is kept, unless the user

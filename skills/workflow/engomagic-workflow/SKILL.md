@@ -19,22 +19,14 @@ line in `AGENTS.md` saying not to ask stops the offer in later sessions.
 
 # Forge Agnostic
 Everything needed to run the project is kept in the repo. The context
-files in `.engomagic/` hold what a forge such as GitHub or GitLab would
-otherwise hold:
+files hold what a forge such as GitHub or GitLab would otherwise hold:
+milestones, issues (the tasks, and features with child tasks), merge
+request descriptions (the merge notes) and release notes.
 
-| In the repo | On a forge |
-| :-- | :-- |
-| Milestones in `plan.md` | Milestones |
-| Tasks in `tasks.md` | Issues |
-| Features with their tasks nested in `tasks.md`, when Feature Branches is `ON` | Issues with child issues or child tasks |
-| Merge notes in `merges.md` | Pull request or merge request descriptions |
-| Release notes in `releases.md` | Release notes |
-
-The repo is the record. This workflow works in full with no forge and no
-network. Connecting out is a choice: when External Forge is `ON`, an
-adapter skill syncs the context with the forge through its API or command
-line tool. The other Engomagic skills follow the same rule, what they need
-is in the repo and connecting out is optional.
+The repo is the record, and this workflow works in full with no forge and
+no network. Connecting out is a choice: when External Forge is `ON`, an
+adapter skill syncs the context with the forge. The other Engomagic skills
+follow the same rule.
 
 # Hard Rules
 - Merging into `staging` or `master`, releasing (tagging) and deploying
@@ -45,7 +37,8 @@ is in the repo and connecting out is optional.
   user's word. In a batch they go ahead for the tasks in the batch.
 - A release is never part of a batch.
 - Never commit to `master` or `staging` directly, they only receive merges.
-- Never push or deploy unless asked.
+- Never push or deploy unless asked. When External Forge is `ON`, the
+  adapter skill pushes what its merge requests need.
 - If the repository has no remote set, do not guess one, and do not add
   one or look for one on a forge. Tell the user there is no remote and ask
   what they want to do.
@@ -92,101 +85,96 @@ DEFAULT
 
 | Setting | Values | Meaning |
 | :-- | :-- | :-- |
-| Systems Engineering | `OFF`, `ON` | `OFF`: this workflow runs on its own. A need, milestones and tasks, with no requirements, no traceability and no test records. `ON`: the `engomagic-sys-eng` skill is used at the hand over points below. |
-| Documentation | `OFF`, `ON` | `OFF`: no documentation skill is used. `ON`: the `engomagic-documentation` skill is used at the hand over points below. It works with Systems Engineering `ON` or `OFF`. |
-| External Forge | `OFF`, `ON` | `OFF`: no forge is used, the repo is the only record. `ON`: the adapter skill for the Forge Location is used at the hand over points below. |
-| Systems Engineering Rigor level | `LOW`, `MEDIUM`, `HIGH` | Read by the `engomagic-sys-eng` skill only, which defines the levels. It has no effect while Systems Engineering is `OFF`. |
-| User Documentation | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
-| Engineering Manuals | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
-| Forge Location | `GITHUB`, `GITLAB` | Which adapter skill is used: `engomagic-github-adapter` or `engomagic-gitlab-adapter`. It has no effect while External Forge is `OFF`. |
-| Feature Branches | `OFF`, `ON` | `OFF`: every task branches from `development` and merges back to it. `ON`: tasks can be grouped into features, each with its own branch between its tasks and `development`. The depth and the branch naming can be given in the text under the heading. |
-| Git Workflow | `DEFAULT`, or the user's text | `DEFAULT`: the branches, merges and messages in this skill apply. Otherwise the text under the heading overrides them. |
-| Versions | `DEFAULT`, or the user's text | `DEFAULT`: the version numbers and tags in this skill apply. Otherwise the text under the heading overrides them. |
+| Systems Engineering | `OFF`, `ON` | `OFF`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `ON`: the `engomagic-sys-eng` skill is used. |
+| Documentation | `OFF`, `ON` | `ON`: the `engomagic-documentation` skill is used, with Systems Engineering `ON` or `OFF`. |
+| External Forge | `OFF`, `ON` | `OFF`: the repo is the only record. `ON`: the adapter skill for the Forge Location is used, `engomagic-github-adapter` or `engomagic-gitlab-adapter`. |
+| Feature Branches | `OFF`, `ON` | `OFF`: every task branches from `development` and merges back to it. `ON`: tasks can be grouped into features, each with its own branch. |
+| Git Workflow, Versions | `DEFAULT`, or the user's text | `DEFAULT`: the branches, merges, messages, version numbers and tags in this skill apply. Otherwise the text under the heading overrides them. |
+
+The other settings under `## Systems Engineering`, `## Documentation` and
+`## Forge` are read by those skills, and have no effect while their switch
+under `## Workflow` is `OFF`.
 
 If the block is missing, create it with the defaults and tell the user, see
 [references/settings.md](references/settings.md).
 
 # Hand Over Points
 At each point below, do this workflow's own part, then hand over to each
-skill that is switched on. That skill defines what it does at the point.
-This workflow does not do that work itself.
+skill named that is switched on. That skill defines what it does there.
 
-| Point | When |
+| Point | When | Hand over to |
+| :-- | :-- | :-- |
+| Start up | At the end of the Start Up Check. | All that are on. |
+| Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
+| Ending a task | After the task's work and context commit. What each skill changes goes in a commit of its own. | Systems engineering, then documentation. |
+| Merging | When a branch is ready to merge into its parent. | The forge adapter, which follows the forge's merge request rules in place of the local merge. |
+| Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
+
+| Skill | Owns |
 | :-- | :-- |
-| Start up | At the end of the Start Up Check. |
-| Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. |
-| Ending a task | After the task's work and context commit. What each skill changes goes in a commit of its own. |
-| Merging | When a branch is ready to merge into its parent. External Forge only: the adapter follows the forge's merge request rules in place of the local merge. |
-| Release | On the release task branch, before the release notes are committed. |
+| `engomagic-sys-eng` | `.engomagic/syseng/`, including the labelled needs it derives from `need.md`. `need.md` itself stays with this workflow. |
+| `engomagic-documentation` | `.engomagic/doc/`. |
+| The forge adapter | What is synced with the forge, and in which direction. |
 
-- Systems Engineering `ON`: hand over to the `engomagic-sys-eng` skill.
-- Documentation `ON`: hand over to the `engomagic-documentation` skill,
-  after `engomagic-sys-eng` when both are on.
-- External Forge `ON`: hand over to the adapter skill for the Forge
-  Location, `engomagic-github-adapter` or `engomagic-gitlab-adapter`, after
-  the other skills. The adapter defines what is synced and in which
-  direction.
+- Edit nothing in another skill's directory, and do not create it.
+- The other skills may add lines to a task in `tasks.md` and `plan.md`,
+  such as links to requirements. Keep those lines and do not change them.
 - If a setting is `ON` and its skill is not available, stop at the hand
   over point and tell the user. Do not do that skill's work in its place.
-- If a setting is `OFF`, do none of that skill's work and do not create
-  its directory.
-
-## What The Other Skills Own
-- `.engomagic/syseng/` belongs to `engomagic-sys-eng`. It derives its own
-  labelled needs, in `.engomagic/syseng/needs.md`, from this workflow's
-  `need.md`. `need.md` stays where it is and still belongs to this
-  workflow. This workflow edits nothing in `.engomagic/syseng/`.
-- `.engomagic/doc/` belongs to `engomagic-documentation`.
-- The other skills may add lines to a task in `tasks.md` and `plan.md`,
-  such as links to requirements. Keep those lines when editing a task, and
-  do not change them.
 
 # When To Read The References
 Read the reference file before doing the work it covers.
 
 | Before | Read |
 | :-- | :-- |
-| Creating the settings block, when the user asks to change a setting, or when Git Workflow or Versions is not `DEFAULT` | [references/settings.md](references/settings.md) |
-| Setting up the workflow in a new project, or creating or restructuring a context file | [references/context-files.md](references/context-files.md) |
-| Creating a branch, committing task work, working a batch of tasks, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md), as changed by any Git Workflow or Versions override in the settings |
-| Ending a task, or merging any child branch into its parent | [references/end-task.md](references/end-task.md) |
+| Creating the settings block, changing a setting, or when Git Workflow or Versions is not `DEFAULT` | [references/settings.md](references/settings.md) |
+| Setting up the workflow in a new project, planning a milestone, or writing or restructuring a context file | [references/context-files.md](references/context-files.md) |
+| Creating a branch, committing, working a batch of tasks, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md), as changed by any Git Workflow or Versions override in the settings |
+| Ending a task | [references/end-task.md](references/end-task.md) |
 | Pruning or cleaning up old branches | [references/prune.md](references/prune.md) |
 
 # Start Up Check
 At the start of a session:
 - Read the project's `AGENTS.md` and the settings between the `<engomagic>`
-  tags. If the block is missing, create it with the defaults and tell the
-  user what was added and what it means.
+  tags. If the block is missing, create it with the defaults.
 - `git status`, `git branch -a`, `git tag`, and the current branch.
-- Note any task or feature branches not merged into their parent, and any branches
-  with no commits beyond `development` that look stale.
-- Read `plan.md` and `notes.md` to find the current task.
+- Note any task or feature branches not merged into their parent, and any
+  branches with no commits beyond `development` that look stale.
+- Read `plan.md` and `notes.md` to find the current milestone and task.
 - Hand over to the skills that are switched on, see Hand Over Points.
+- Report to the user: the settings and any overrides in force, anything
+  this check created and what it means, the current branch, the current
+  milestone and task, and any unmerged or stale branches.
 
 # Context Files
 The files in `.engomagic/` carry the context between sessions. They are
-committed with the project and must be up to date in every task commit
-that completes a task. Status marks: `[ ]` not started, `[/]` in progress,
-`[x]` complete.
+committed with the project, and are up to date when a task's commits are
+made. Status marks: `[ ]` not started, `[/]` in progress, `[x]` complete.
+The format of each file is in
+[references/context-files.md](references/context-files.md).
 
 | File | Holds | Update when |
 | :-- | :-- | :-- |
 | `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
-| `plan.md` | Milestones, tasks and releases with checklists. | A planning task adds a milestone's task list, or a task changes status. The task is marked `[x]` in its work and context commit, a completed milestone in the merge notes commit, and a milestone is `[/]` while it runs. |
-| `tasks.md` | Individual task descriptions. | A planning task drafts the milestone's tasks, or the user changes a task's scope. |
-| `notes.md` | Current notes kept between sessions. | Every task: the milestone checklist in Current Status, notes on what was built that the next session needs, decisions in Decisions, unknowns in Open Questions. Remove notes that are no longer true. |
+| `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its work and context commit. |
+| `tasks.md` | The task descriptions, each with a `Done when` line. | A milestone is planned, or the user changes a task's scope. |
+| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its work and context commit: what was built that the next session needs, decisions, open questions, and notes that are no longer true removed. A milestone is marked `[x]` in the merge notes commit of the task that completes it. |
 | `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's merge notes commit, before it is merged. |
 | `releases.md` | Semantic version release notes. | Only on a release task branch. |
 
-The task checklists are in `plan.md` only. `notes.md` has the milestone
-checklist and does not repeat the tasks.
-
-This workflow keeps no test records. The summary of each completed task in
-`notes.md` has a brief smoke test for the user to run. Tests that are
-written down, tracked and traced belong to the `engomagic-sys-eng` skill.
-
-Also keep the project `README.md` structure section current when files or
-directories are added or removed.
+- Task marks are in `plan.md` only. Milestone marks are in `notes.md` only,
+  under Current Status.
+- A task is complete when its `Done when` line in `tasks.md` is met, or
+  the user says it is. A milestone is complete when every task in it is,
+  its release included.
+- This workflow keeps no test records. The summary of each completed task
+  in `notes.md` has a brief smoke test for the user to run. Tests that are
+  written down, tracked and traced belong to the `engomagic-sys-eng` skill.
+- Keep the project `README.md` structure section current when files or
+  directories are added or removed.
+- A context file that grows above 500 lines is split into an index and a
+  directory, see File Expansion in
+  [references/context-files.md](references/context-files.md).
 
 # Version Control
 
@@ -201,8 +189,8 @@ directories are added or removed.
 
 Merge order: task -> [feature ->] development -> staging -> master
 
-All merges are `git merge --no-ff`. Task commit messages start with the
-task: `Task <id>: <summary>`.
+All merges are `git merge --no-ff`. Commit messages start with the task,
+`Task <id>: <summary>`, or with `Fix: <summary>` on a fix branch.
 
 Feature Branches is `OFF` by default. When it is `ON`, a feature is a
 larger piece of work made of several tasks, its tasks are nested under it
@@ -228,41 +216,17 @@ Batch mode, its stops, and doing the tasks with subagents are in
 [references/git-workflow.md](references/git-workflow.md).
 
 # Ending A Task
-A task ends with these commits on its branch, in order, and then the merge
-into its parent:
+A complete task ends with the Task Commits on its branch, in order, and
+then the merge into its parent:
 
-| Commit | Holds |
-| :-- | :-- |
-| Work and context | The task's file changes, with the context cleaned up so the parent receives current context and not working notes: `notes.md` compressed, settled facts moved to the README, the task marked in `plan.md`, and the summary and smoke test under Completed Work. |
-| Systems engineering | Only when Systems Engineering is `ON`. What that skill changes. |
-| Documentation | Only when Documentation is `ON`. What that skill changes. |
-| Merge notes | The entry in `merges.md`, and any milestone that is now complete marked off. |
+1. **Work and context.** The task's file changes, with the context cleaned
+   up so the parent receives current context and not working notes.
+2. **Systems engineering**, only when it is `ON`. What that skill changes.
+3. **Documentation**, only when it is `ON`. What that skill changes.
+4. **Merge notes.** The entry in `merges.md`, and the milestone marked in
+   `notes.md` when this task completes it.
 
 The merge then shows the work, the systems engineering and the
-documentation together for review.
-
-# File Expansion
-A context file in `.engomagic/` that grows above 500 lines is split, so no
-single file has to be read in full to find one part of it.
-
-- The file stays where it is and becomes an index. `tasks.md` is still
-  `tasks.md`, so everything that names the file still finds it.
-- Its content moves into files in a directory of the same name beside it,
-  e.g. `.engomagic/tasks/`. Split on logical boundaries, such as one file
-  per milestone or per release, and name each file for what it holds.
-- The index is markdown: a short description of the whole, then a link to
-  each file with one line on what is in it. Keep it up to date whenever a
-  file is added, renamed or removed.
-- This is recursive. A file in the directory that grows above 500 lines is
-  split the same way, into an index and a directory of its own.
-- Moving text is not editing it. Do not reword anything while splitting,
-  the need least of all.
-- Check the sizes when ending a task, not in the middle of one.
-
-`notes.md` is never split. It is kept short by curating it before the
-commit at the end of each task: remove what is no longer relevant, and
-compress what is only needed for hand over, see
-[references/end-task.md](references/end-task.md).
-
-This does not apply to `.engomagic/syseng/` and `.engomagic/doc/`. The
-skills that own those directories control how their own files expand.
+documentation together for review. The context clean up is in
+[references/end-task.md](references/end-task.md), the commits and the
+merge in [references/git-workflow.md](references/git-workflow.md).
