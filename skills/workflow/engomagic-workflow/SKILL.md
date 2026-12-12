@@ -19,6 +19,7 @@ otherwise hold:
 | :-- | :-- |
 | Milestones in `plan.md` | Milestones |
 | Tasks in `tasks.md` | Issues |
+| Features with their tasks nested in `tasks.md`, when Feature Branches is `ON` | Issues with child issues or child tasks |
 | Merge notes in `merges.md` | Pull request or merge request descriptions |
 | Release notes in `releases.md` | Release notes |
 
@@ -72,6 +73,7 @@ Engineering Manuals is OFF
 Forge Location is GITHUB
 
 ## Git Workflow
+Feature Branches is OFF
 DEFAULT
 
 ## Versions
@@ -88,6 +90,7 @@ DEFAULT
 | User Documentation | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
 | Engineering Manuals | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
 | Forge Location | `GITHUB`, `GITLAB` | Which adapter skill is used: `engomagic-github-adapter` or `engomagic-gitlab-adapter`. It has no effect while External Forge is `OFF`. |
+| Feature Branches | `OFF`, `ON` | `OFF`: every task branches from `development` and merges back to it. `ON`: tasks can be grouped into features, each with its own branch between its tasks and `development`. The depth and the branch naming can be given in the text under the heading. |
 | Git Workflow | `DEFAULT`, or the user's text | `DEFAULT`: the branches, merges and messages in this skill apply. Otherwise the text under the heading overrides them. |
 | Versions | `DEFAULT`, or the user's text | `DEFAULT`: the version numbers and tags in this skill apply. Otherwise the text under the heading overrides them. |
 
@@ -145,7 +148,7 @@ At the start of a session:
   tags. If the block is missing, create it with the defaults and tell the
   user what was added and what it means.
 - `git status`, `git branch -a`, `git tag`, and the current branch.
-- Note any task branches not merged into `development`, and any branches
+- Note any task or feature branches not merged into their parent, and any branches
   with no commits beyond `development` that look stale.
 - Read `plan.md` and `notes.md` to find the current task.
 - Hand over to the skills that are switched on, see Hand Over Points.
@@ -182,13 +185,21 @@ directories are added or removed.
 | `master` | Production. Receives merges from `staging` only, tagged `vX.Y.Z`. |
 | `staging` | Release candidates. Receives merges from `development` only, tagged `vX.Y.Z-rcN`. |
 | `development` | Integration. Receives task branch merges. |
-| `task-<id>-<name>` | One per task, branched from `development`. |
+| `feature-<id>-<name>` | Only when Feature Branches is `ON`. One per feature, branched from `development`. Receives the merges of its own tasks. |
+| `task-<id>-<name>` | One per task, branched from `development`, or from its feature branch when it belongs to a feature. |
 | `fix-<name>` | Small unplanned fix, branched from `development`. |
 
-Merge order: task -> development -> staging -> master
+Merge order: task -> [feature ->] development -> staging -> master
 
 All merges are `git merge --no-ff`. Task commit messages start with the
 task: `Task <id>: <summary>`.
+
+Feature Branches is `OFF` by default. When it is `ON`, a feature is a
+larger piece of work made of several tasks, its tasks are nested under it
+in `tasks.md` and `plan.md`, and they merge into the feature branch before
+the feature merges into `development`. When planning, if the work is
+complex enough to warrant it, offer to turn Feature Branches `ON`. The
+user decides, do not turn it on yourself.
 
 This is the default. A project can override the git workflow and the
 version numbers and tags under `## Git Workflow` and `## Versions` in the

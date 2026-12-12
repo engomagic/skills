@@ -27,6 +27,7 @@ Engineering Manuals is OFF
 Forge Location is GITHUB
 
 ## Git Workflow
+Feature Branches is OFF
 DEFAULT
 
 ## Versions
@@ -43,7 +44,8 @@ DEFAULT
 - An `<engomagic-workflow>` block is from an older version and is not read.
   If one is found, tell the user and leave it alone.
 - `## Git Workflow` and `## Versions` hold `DEFAULT` or the user's own
-  text, see Overrides.
+  text, see Overrides. `## Git Workflow` also holds the Feature Branches
+  setting, on a line of its own.
 - Other text the user has added inside the block is an instruction for the
   skill whose heading it is under.
 
@@ -81,7 +83,8 @@ During the Start Up Check:
      no documentation skill is used, and no forge is used so the repo is
      the only record. The settings under `## Systems Engineering`,
      `## Documentation` and `## Forge` have no effect while their switch
-     under `## Workflow` is `OFF`. `DEFAULT` under `## Git Workflow` and
+     under `## Workflow` is `OFF`. Feature Branches `OFF` means every task
+     branches from `development` and merges back to it. `DEFAULT` under `## Git Workflow` and
      `## Versions` means this skill's own branches, merges, version numbers
      and tags are used.
    - That they change a setting by editing its value in `AGENTS.md`, and
@@ -106,6 +109,13 @@ change one on your own.
   `engomagic-documentation` skill.
 - **External Forge to `ON`, or the Forge Location.** Hand over to the
   adapter skill for the Forge Location.
+- **Feature Branches to `ON`.** New work can be planned as features with
+  nested tasks. The depth and branch naming, if not the default, go in the
+  text under `## Git Workflow`. Tasks and branches that already exist are
+  not regrouped under features without the user's word. See Feature
+  Branches in [git-workflow.md](git-workflow.md).
+- **Feature Branches to `OFF`.** Features already in progress are finished
+  on their feature branches. New tasks branch from `development`.
 - **Git Workflow or Versions.** The user writes the override under the
   heading, or puts `DEFAULT` back. Branches, tags and history that already
   exist are not changed to match without the user's word.

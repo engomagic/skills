@@ -61,7 +61,13 @@ derives labelled needs from it into `.engomagic/syseng/needs.md`.
 
 ## plan.md
 The milestones, each with its checklist of tasks and its release. This is
-the only place the task checklists are kept.
+the only place the task checklists are kept. When Feature Branches is `ON`
+the tasks of a feature are nested under the feature in the checklist.
+
+## tasks.md
+The task descriptions, each with its number. When Feature Branches is `ON`
+a feature has its own number and description, and its tasks are nested
+under it, see Feature Branches in [git-workflow.md](git-workflow.md).
 
 ## notes.md
 The headings used in `notes.md`:
@@ -107,6 +113,9 @@ task.
 ```
 
 Leave out sections that are empty. A fix branch is headed `# Fix: <Title>`.
+When Feature Branches is `ON` a feature has one entry, headed
+`# Feature <id>: <Title>`, which each of its tasks adds to as it is merged
+into the feature branch.
 
 ## releases.md
 Release notes, newest at the top. The format is in the Release Flow section

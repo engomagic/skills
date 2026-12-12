@@ -2,7 +2,7 @@ Prune Branches
 ==============
 
 Removes every branch except the three permanent ones, locally and on
-`origin`. Task, fix and release branches are meant to be short lived, see
+`origin`. Task, feature, fix and release branches are meant to be short lived, see
 [git-workflow.md](git-workflow.md).
 
 # Kept
@@ -47,6 +47,10 @@ A branch is merged when all its commits are reachable from `development`,
 git branch --merged development --format='%(refname:short)'
 git branch -r --merged origin/development --format='%(refname:short)'
 ```
+
+When Feature Branches is `ON`, a task branch whose commits are all in its
+feature branch is merged, and a feature branch not yet merged into
+`development` is unmerged.
 
 Check against `staging` and `master` as well before calling a branch
 unmerged. For each unmerged branch, count what would be lost:
