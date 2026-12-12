@@ -3,6 +3,10 @@ Git Workflow
 
 The Hard Rules in the skill's `SKILL.md` apply to everything here.
 
+This file is the default. Before using it, read `## Git Workflow` and
+`## Versions` in the project's settings. Where either is not `DEFAULT`, the
+user's text there overrides what is here, see [settings.md](settings.md).
+
 # Branches
 
 | Branch | Purpose |

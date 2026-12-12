@@ -25,6 +25,12 @@ Engineering Manuals is OFF
 
 ## Forge
 Forge Location is GITHUB
+
+## Git Workflow
+DEFAULT
+
+## Versions
+DEFAULT
 </engomagic>
 ```
 
@@ -36,8 +42,30 @@ Forge Location is GITHUB
   without being asked.
 - An `<engomagic-workflow>` block is from an older version and is not read.
   If one is found, tell the user and leave it alone.
+- `## Git Workflow` and `## Versions` hold `DEFAULT` or the user's own
+  text, see Overrides.
 - Other text the user has added inside the block is an instruction for the
   skill whose heading it is under.
+
+# Overrides
+`## Git Workflow` and `## Versions` let a project replace parts of this
+skill's version control with its own.
+
+| Heading | `DEFAULT` means | An override can change |
+| :-- | :-- | :-- |
+| `## Git Workflow` | The branches, merge order, task and release flow, and commit and merge messages in [git-workflow.md](git-workflow.md) apply. | Branch names, which branches exist, the merge order, how tasks and releases flow, and the message formats. |
+| `## Versions` | The version numbers and tags in the Versions section of [git-workflow.md](git-workflow.md) apply. | The version number scheme, the tag names, and when a tag is made. |
+
+- When the heading holds anything other than `DEFAULT`, that text is the
+  user's rule and takes precedence over this skill and its references.
+- An override changes only what it states. Everything it does not mention
+  stays as the default.
+- The Hard Rules in `SKILL.md` still apply, unless the override changes one
+  in plain words.
+- If an override is unclear, or cannot work with the rest of the workflow,
+  ask the user before any branch, merge or tag is made.
+- Read the overrides before creating a branch, committing, merging, tagging
+  or releasing, and say which are in force in the start up report.
 
 # When The Block Is Missing
 During the Start Up Check:
@@ -53,7 +81,9 @@ During the Start Up Check:
      no documentation skill is used, and no forge is used so the repo is
      the only record. The settings under `## Systems Engineering`,
      `## Documentation` and `## Forge` have no effect while their switch
-     under `## Workflow` is `OFF`.
+     under `## Workflow` is `OFF`. `DEFAULT` under `## Git Workflow` and
+     `## Versions` means this skill's own branches, merges, version numbers
+     and tags are used.
    - That they change a setting by editing its value in `AGENTS.md`, and
      that `ON` needs the matching skill to be installed:
      `engomagic-sys-eng`, `engomagic-documentation`, or for External
@@ -76,6 +106,9 @@ change one on your own.
   `engomagic-documentation` skill.
 - **External Forge to `ON`, or the Forge Location.** Hand over to the
   adapter skill for the Forge Location.
+- **Git Workflow or Versions.** The user writes the override under the
+  heading, or puts `DEFAULT` back. Branches, tags and history that already
+  exist are not changed to match without the user's word.
 - **External Forge to `OFF`.** Stop syncing. Nothing in the repo or on the
   forge is changed.
 - **Systems Engineering or Documentation to `OFF`.** Stop and ask the user

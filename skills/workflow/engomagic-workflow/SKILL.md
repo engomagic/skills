@@ -67,6 +67,12 @@ Engineering Manuals is OFF
 
 ## Forge
 Forge Location is GITHUB
+
+## Git Workflow
+DEFAULT
+
+## Versions
+DEFAULT
 </engomagic>
 ```
 
@@ -79,6 +85,8 @@ Forge Location is GITHUB
 | User Documentation | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
 | Engineering Manuals | `OFF`, `ON` | Read by the `engomagic-documentation` skill only, which defines the documents. It has no effect while Documentation is `OFF`. |
 | Forge Location | `GITHUB`, `GITLAB` | Which adapter skill is used: `engomagic-github-adapter` or `engomagic-gitlab-adapter`. It has no effect while External Forge is `OFF`. |
+| Git Workflow | `DEFAULT`, or the user's text | `DEFAULT`: the branches, merges and messages in this skill apply. Otherwise the text under the heading overrides them. |
+| Versions | `DEFAULT`, or the user's text | `DEFAULT`: the version numbers and tags in this skill apply. Otherwise the text under the heading overrides them. |
 
 If the block is missing, create it with the defaults and tell the user, see
 [references/settings.md](references/settings.md).
@@ -122,9 +130,9 @@ Read the reference file before doing the work it covers.
 
 | Before | Read |
 | :-- | :-- |
-| Creating the settings block, or when the user asks to change a setting | [references/settings.md](references/settings.md) |
+| Creating the settings block, when the user asks to change a setting, or when Git Workflow or Versions is not `DEFAULT` | [references/settings.md](references/settings.md) |
 | Setting up the workflow in a new project, or creating or restructuring a context file | [references/context-files.md](references/context-files.md) |
-| Creating a branch, committing task work, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md) |
+| Creating a branch, committing task work, merging, tagging or releasing | [references/git-workflow.md](references/git-workflow.md), as changed by any Git Workflow or Versions override in the settings |
 | Ending a task, or merging any child branch into its parent | [references/end-task.md](references/end-task.md) |
 | Pruning or cleaning up old branches | [references/prune.md](references/prune.md) |
 
@@ -178,6 +186,10 @@ Merge order: task -> development -> staging -> master
 
 All merges are `git merge --no-ff`. Task commit messages start with the
 task: `Task <id>: <summary>`.
+
+This is the default. A project can override the git workflow and the
+version numbers and tags under `## Git Workflow` and `## Versions` in the
+settings, see [references/settings.md](references/settings.md).
 
 # Ending A Task
 Before a task branch is merged, the context is cleaned up so the parent
