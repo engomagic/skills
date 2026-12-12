@@ -36,6 +36,9 @@ is in the repo and connecting out is optional.
   asked to be completed. Iterative tasks commit only when the user says so.
 - Never commit to `master` or `staging` directly, they only receive merges.
 - Never push or deploy unless asked.
+- If the repository has no remote set, do not guess one, and do not add
+  one or look for one on a forge. Tell the user there is no remote and ask
+  what they want to do.
 - Never force push, rebase shared branches, or delete tags.
 - Never delete a branch that is not merged without the user confirming that
   branch by name.
