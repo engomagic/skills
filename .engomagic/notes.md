@@ -1,0 +1,33 @@
+NOTES
+=====
+
+The README has the repo structure and how the skills are installed. These
+notes hold what the next session needs that the README does not say.
+
+# Current Status
+- Milestone 1 [/] <Title to be given by the user>
+
+# Completed Work
+
+# Carried Forward
+## Task 1 - Initial Scope and Plan
+- The milestones are still to be given by the user and written into
+  `plan.md`, and the first milestone planned.
+- `skills/documentation/` and `skills/engineering/` are untracked work
+  from before the workflow was set up. The user is to say which task
+  commits them.
+
+# Decisions
+- `need.md` is the text of the user's `.TODO.md`, moved without rewording.
+  Only its title was changed to `NEED`.
+
+# Open Questions
+- The Workflow Notes at the end of `need.md` describe batch mode, the task
+  commits and subagents, which the `engomagic-workflow` skill already has.
+  Is anything in them still to be done?
+- The repo has no remote set.
+- Decision to be made on how the install is specified. `engo` is a skill
+  of its own, so the skills CLI needs it named alongside
+  `engomagic-workflow`, and the README install commands only name the
+  workflow. Either the commands name every skill wanted, or an install
+  script installs a default selection of skills.

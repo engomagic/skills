@@ -12,7 +12,8 @@
       "description": "File based context recording, version control workflows, and context maintenance.",
       "source": "./",
       "skills": [
-        "./skills/workflow/engomagic-workflow"
+        "./skills/workflow/engomagic-workflow",
+        "./skills/workflow/engo"
       ]
     },
     {

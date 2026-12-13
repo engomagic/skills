@@ -18,6 +18,7 @@ sessions. A workflow skill does three things:
 | Skill | Description |
 | :-- | :-- |
 | [engomagic-workflow](engomagic-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
+| [engo](engo/SKILL.md) | Shortcut that starts the engomagic-workflow skill. |
 
 # Adding A Workflow Skill
 
