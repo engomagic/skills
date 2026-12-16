@@ -18,16 +18,23 @@ notes hold what the next session needs that the README does not say.
   commits them.
 
 # Decisions
+- Skills are named `engo` and `engo-<thing>` as `need.md` says:
+  `engo-workflow`, `engo-syseng`, `engo-doco`. Documentation is kept in
+  `.engomagic/doco/`. One `engo-forge` skill, not yet written, replaces
+  the per forge adapter skills.
+- A skill's `description` is in double quotes. It starts with
+  `[Engomagic]`, which unquoted is not valid YAML and the skills CLI does
+  not load the skill.
 - `need.md` is the text of the user's `.TODO.md`, moved without rewording.
   Only its title was changed to `NEED`.
 
 # Open Questions
 - The Workflow Notes at the end of `need.md` describe batch mode, the task
-  commits and subagents, which the `engomagic-workflow` skill already has.
+  commits and subagents, which the `engo-workflow` skill already has.
   Is anything in them still to be done?
 - The repo has no remote set.
 - Decision to be made on how the install is specified. `engo` is a skill
-  of its own, so the skills CLI needs it named alongside
-  `engomagic-workflow`, and the README install commands only name the
-  workflow. Either the commands name every skill wanted, or an install
-  script installs a default selection of skills.
+  of its own, so the skills CLI needs it named alongside `engo-workflow`.
+  The README install commands now name both. Either the commands name
+  every skill wanted, or an install script installs a default selection
+  of skills.

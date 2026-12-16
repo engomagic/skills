@@ -4,32 +4,18 @@
     "name": "Engomagic"
   },
   "metadata": {
-    "description": "A collection of skills that can be installed in various agent harnesses."
+    "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base."
   },
   "plugins": [
     {
-      "name": "workflow",
-      "description": "File based context recording, version control workflows, and context maintenance.",
+      "name": "engomagic",
+      "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base.",
       "source": "./",
       "skills": [
-        "./skills/workflow/engomagic-workflow",
-        "./skills/workflow/engo"
-      ]
-    },
-    {
-      "name": "engineering",
-      "description": "Engineering and engineering tool skills, including systems engineering.",
-      "source": "./",
-      "skills": [
-        "./skills/engineering/engomagic-sys-eng"
-      ]
-    },
-    {
-      "name": "documentation",
-      "description": "Producing a project's documentation and keeping it up to date.",
-      "source": "./",
-      "skills": [
-        "./skills/documentation/engomagic-documentation"
+        "./skills/workflow/engo",
+        "./skills/workflow/engo-workflow",
+        "./skills/engineering/engo-syseng",
+        "./skills/documentation/engo-doco"
       ]
     }
   ]

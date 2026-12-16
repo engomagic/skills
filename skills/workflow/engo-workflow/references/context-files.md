@@ -16,13 +16,13 @@ setup and planning.
 ├── merges.md     Merge notes, one entry for each merge of a branch into its parent.
 ├── releases.md   Semantic version release notes.
 ├── syseng/       Only when Systems Engineering is ON.
-└── doc/          Only when Documentation is ON.
+└── doco/         Only when Documentation is ON.
 ```
 
-- `syseng/` belongs to the `engomagic-sys-eng` skill, which defines its
+- `syseng/` belongs to the `engo-syseng` skill, which defines its
   files. Its `syseng/needs.md` holds labelled needs that it derives from
   `need.md`. `need.md` is not moved and still belongs to this workflow.
-- `doc/` belongs to the `engomagic-documentation` skill, which defines its
+- `doco/` belongs to the `engo-doco` skill, which defines its
   files.
 - Do not create either directory from this workflow.
 
@@ -243,7 +243,7 @@ to be read in full to find one part of it.
 - Check the sizes when ending a task, not in the middle of one.
 - `notes.md` is never split. It is kept short by the clean up at the end
   of each task.
-- This does not apply to `.engomagic/syseng/` and `.engomagic/doc/`. The
+- This does not apply to `.engomagic/syseng/` and `.engomagic/doco/`. The
   skills that own them control how their files expand.
 
 # Setting Up A New Project

@@ -6,7 +6,7 @@ sessions. A workflow skill does three things:
 
 1. **Sets up file based context recording.** It creates and describes the
    files in the project that hold the context an agent needs between
-   sessions, such as needs, plans, tasks, notes and releases.
+   sessions, such as needs, plans, tasks, notes, merges and releases.
 2. **Defines the git or version control workflow.** Branches, commits,
    merges, tags and releases, and which steps need human approval.
 3. **Defines the instructions for operating and maintaining the context.**
@@ -17,8 +17,8 @@ sessions. A workflow skill does three things:
 
 | Skill | Description |
 | :-- | :-- |
-| [engomagic-workflow](engomagic-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
-| [engo](engo/SKILL.md) | Shortcut that starts the engomagic-workflow skill. |
+| [engo](engo/SKILL.md) | Entry point that starts the [engo-workflow](engo-workflow/SKILL.md) skill. |
+| [engo-workflow](engo-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
 
 # Adding A Workflow Skill
 

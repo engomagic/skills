@@ -67,26 +67,24 @@ During the Start Up Check:
      `## Git Workflow` and `## Versions` means this skill's own branches,
      merges, version numbers and tags are used.
    - That they change a setting by editing its value in `AGENTS.md`, and
-     that `ON` needs the matching skill to be installed:
-     `engomagic-sys-eng`, `engomagic-documentation`, or for External
-     Forge the adapter for the Forge Location, `engomagic-github-adapter`
-     or `engomagic-gitlab-adapter`.
+     that `ON` needs the matching skill to be installed: `engo-syseng`,
+     `engo-doco`, or for External Forge `engo-forge`.
 4. Do not commit the change on its own. It goes in with the next commit.
 
 # Changing A Setting
 The user changes a setting, by editing `AGENTS.md` or by asking. Never
 change one on your own.
 
-- **Systems Engineering to `ON`.** Hand over to the `engomagic-sys-eng`
+- **Systems Engineering to `ON`.** Hand over to the `engo-syseng`
   skill. It creates `.engomagic/syseng/` and derives its labelled needs
   from `need.md`. `need.md` is not moved or changed.
-- **Documentation to `ON`.** Hand over to the `engomagic-documentation`
-  skill. It creates `.engomagic/doc/`.
-- **Rigor level.** Hand over to the `engomagic-sys-eng` skill.
+- **Documentation to `ON`.** Hand over to the `engo-doco`
+  skill. It creates `.engomagic/doco/`.
+- **Rigor level.** Hand over to the `engo-syseng` skill.
 - **User Documentation or Engineering Manuals.** Hand over to the
-  `engomagic-documentation` skill.
+  `engo-doco` skill.
 - **External Forge to `ON`, or the Forge Location.** Hand over to the
-  adapter skill for the Forge Location.
+  `engo-forge` skill.
 - **Feature Branches to `ON`.** New work can be planned as features with
   nested tasks. A depth or branch naming that is not the default is
   written as an override. Tasks and branches that already exist are

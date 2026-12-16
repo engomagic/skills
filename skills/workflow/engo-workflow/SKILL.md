@@ -1,6 +1,6 @@
 ---
-name: engomagic-workflow
-description: The Engomagic project workflow. Sets up and maintains the .engomagic/ context files that record the need, plans, tasks, notes, and merge and release notes between sessions, and defines the git branching, merging and release workflow. Reads the <engomagic> settings in the project's AGENTS.md and, when they are switched on, hands over to the engomagic-sys-eng skill for requirements, design and traceability, to the engomagic-documentation skill for documentation, and to a forge adapter skill to sync the context with GitHub or GitLab. Use in any project that has an .engomagic/ directory in its root, at the start of a session, before creating branches, committing, merging, tagging or releasing, when planning or ending a task, and when the user asks to change the Engomagic settings. In a project with no .engomagic/ directory, offer to set the workflow up, unless the project's AGENTS.md says not to ask.
+name: engo-workflow
+description: "[Engomagic] engo-workflow provides a task based workflow maintaining an .engomagic/ project local context containing the need, plan, notes, task, merge, and release files. Use this at the start of a session or when commanded and throughout the project flow to curate those files and manage the git workflow, commits, merges and releases. Reads the <engomagic> settings in the project's AGENTS.md and, when they are switched on, hands over to the engo-syseng skill for requirements, design and traceability, to the engo-doco skill for documentation, and to the engo-forge skill to sync the context with GitHub or GitLab. Use in any project that has an .engomagic/ directory in its root, at the start of a session, before creating branches, committing, merging, tagging or releasing, when planning or ending a task, and when the user asks to change the Engomagic settings. In a project with no .engomagic/ directory, offer to set the workflow up, unless the project's AGENTS.md says not to ask."
 ---
 
 ENGOMAGIC WORKFLOW
@@ -24,8 +24,8 @@ milestones, issues (the tasks, and features with child tasks), merge
 request descriptions (the merge notes) and release notes.
 
 The repo is the record, and this workflow works in full with no forge and
-no network. Connecting out is a choice: when External Forge is `ON`, an
-adapter skill syncs the context with the forge. The other Engomagic skills
+no network. Connecting out is a choice: when External Forge is `ON`, the
+`engo-forge` skill syncs the context with the forge. The other Engomagic skills
 follow the same rule.
 
 # Hard Rules
@@ -38,7 +38,7 @@ follow the same rule.
 - A release is never part of a batch.
 - Never commit to `master` or `staging` directly, they only receive merges.
 - Never push or deploy unless asked. When External Forge is `ON`, the
-  adapter skill pushes what its merge requests need.
+  `engo-forge` skill pushes what its merge requests need.
 - If the repository has no remote set, do not guess one, and do not add
   one or look for one on a forge. Tell the user there is no remote and ask
   what they want to do.
@@ -49,7 +49,7 @@ follow the same rule.
   release task.
 - Never change a setting in the `<engomagic>` block on your own. The user
   sets them.
-- Stop if there are three errors in a row for the same issue.
+- Stop if there are three errors in a row for the same task and report.
 
 # Settings
 The settings for the Engomagic skills are in the project's `AGENTS.md`,
@@ -85,9 +85,9 @@ DEFAULT
 
 | Setting | Values | Meaning |
 | :-- | :-- | :-- |
-| Systems Engineering | `OFF`, `ON` | `OFF`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `ON`: the `engomagic-sys-eng` skill is used. |
-| Documentation | `OFF`, `ON` | `ON`: the `engomagic-documentation` skill is used, with Systems Engineering `ON` or `OFF`. |
-| External Forge | `OFF`, `ON` | `OFF`: the repo is the only record. `ON`: the adapter skill for the Forge Location is used, `engomagic-github-adapter` or `engomagic-gitlab-adapter`. |
+| Systems Engineering | `OFF`, `ON` | `OFF`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `ON`: the `engo-syseng` skill is used. |
+| Documentation | `OFF`, `ON` | `ON`: the `engo-doco` skill is used, with Systems Engineering `ON` or `OFF`. |
+| External Forge | `OFF`, `ON` | `OFF`: the repo is the only record. `ON`: the `engo-forge` skill is used, with its reference for the Forge Location. |
 | Feature Branches | `OFF`, `ON` | `OFF`: every task branches from `development` and merges back to it. `ON`: tasks can be grouped into features, each with its own branch. |
 | Git Workflow, Versions | `DEFAULT`, or the user's text | `DEFAULT`: the branches, merges, messages, version numbers and tags in this skill apply. Otherwise the text under the heading overrides them. |
 
@@ -107,14 +107,14 @@ skill named that is switched on. That skill defines what it does there.
 | Start up | At the end of the Start Up Check. | All that are on. |
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
 | Ending a task | After the task's work and context commit. What each skill changes goes in a commit of its own. | Systems engineering, then documentation. |
-| Merging | When a branch is ready to merge into its parent. | The forge adapter, which follows the forge's merge request rules in place of the local merge. |
+| Merging | When a branch is ready to merge into its parent. | The `engo-forge` skill, which follows the forge's merge request rules in place of the local merge. |
 | Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
 
 | Skill | Owns |
 | :-- | :-- |
-| `engomagic-sys-eng` | `.engomagic/syseng/`, including the labelled needs it derives from `need.md`. `need.md` itself stays with this workflow. |
-| `engomagic-documentation` | `.engomagic/doc/`. |
-| The forge adapter | What is synced with the forge, and in which direction. |
+| `engo-syseng` | `.engomagic/syseng/`, including the labelled needs it derives from `need.md`. `need.md` itself stays with this workflow. |
+| `engo-doco` | `.engomagic/doco/`. |
+| `engo-forge` | What is synced with the forge, and in which direction. |
 
 - Edit nothing in another skill's directory, and do not create it.
 - The other skills may add lines to a task in `tasks.md` and `plan.md`,
@@ -169,7 +169,7 @@ The format of each file is in
   its release included.
 - This workflow keeps no test records. The summary of each completed task
   in `notes.md` has a brief smoke test for the user to run. Tests that are
-  written down, tracked and traced belong to the `engomagic-sys-eng` skill.
+  written down, tracked and traced belong to the `engo-syseng` skill.
 - Keep the project `README.md` structure section current when files or
   directories are added or removed.
 - A context file that grows above 500 lines is split into an index and a

@@ -67,8 +67,8 @@ belongs to a feature.
    time, or freely in a batch.
 3. End the task with the Task Commits below, in order.
 4. Merge into the parent:
-   - External Forge `ON`: hand over to the adapter skill, which follows the
-     forge's merge request rules. Do not merge locally. Once the adapter
+   - External Forge `ON`: hand over to the `engo-forge` skill, which follows
+     the forge's merge request rules. Do not merge locally. Once it
      reports the request merged, update the parent from the remote.
    - Otherwise:
      ```sh
@@ -90,8 +90,8 @@ engineering and the documentation together and each can be reviewed.
 | Order | Commit | Holds | Message |
 | :-- | :-- | :-- | :-- |
 | 1 | Work and context | The task's file changes, with the context updated as in [end-task.md](end-task.md): the notes cleaned up, the task marked `[x]` in `plan.md`, and the smoke test. | `Task <id>: <summary>` |
-| 2 | Systems engineering | Only when Systems Engineering is `ON`. What the `engomagic-sys-eng` skill changes at the hand over. | `Task <id>: systems engineering` |
-| 3 | Documentation | Only when Documentation is `ON`. What the `engomagic-documentation` skill changes at the hand over. | `Task <id>: documentation` |
+| 2 | Systems engineering | Only when Systems Engineering is `ON`. What the `engo-syseng` skill changes at the hand over. | `Task <id>: systems engineering` |
+| 3 | Documentation | Only when Documentation is `ON`. What the `engo-doco` skill changes at the hand over. | `Task <id>: documentation` |
 | 4 | Merge notes | The task's entry in `merges.md`. When this task completes its milestone, the milestone is marked `[x]` in `notes.md`. | `Task <id>: merge notes` |
 
 ## Fix Branches
@@ -144,8 +144,8 @@ A batch stops, and the user is told why, when:
   build or checks break, a Hard Rule would be broken, or there are three
   errors in a row for the same issue. Leave the branch as it is, unmerged.
 - External Forge is `ON` and a merge request is waiting. The batch pauses
-  until the adapter reports the request merged, or reports that it will
-  not merge on its own.
+  until the `engo-forge` skill reports the request merged, or reports
+  that it will not merge on its own.
 
 When the batch ends, report each task: what was done, what was committed
 and merged, and its smoke test.
@@ -206,8 +206,8 @@ is reviewed, and each step is made at the user's direction.
    `staging`, the same as for a release candidate.
 
 When External Forge is `ON`, the merges into `staging` and `master` and the
-tags are made through the adapter skill, which gets the approval on the
-forge.
+tags are made through the `engo-forge` skill, which gets the approval on
+the forge.
 
 ## Versions
 Semantic versions: `v[major].[feature].[patch]`.

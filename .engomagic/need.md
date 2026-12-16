@@ -22,7 +22,7 @@ which serves as the core skill tying skills in this repo together, there by
 emulating the harness in its absence.
 
 Skills should be named `engo-*`, and the description should start with
-'[Engomagic] engo-* provides... . Wse when...', making it easy to identify and 
+'[Engomagic] engo-* provides... . Use when...', making it easy to identify and 
 use these skills in different harnesses with flat lists.
 
 The collection leans toward electronics hardware, FPGA and embedded design,
@@ -144,7 +144,7 @@ also have lists of data for components and tech stacks and tools that they
 prefer to use in their designs.
 
 These skills allow the user to load that into a maintained
-`.engomagic/knowledge` directory as markdown index files that reference a RAG
+`.engomagic/know/` directory as markdown index files that reference a RAG
 database running locally, with docker to spin it up. This can be used as a
 reference for the engineering skills, and is intended to be included in the
 custom harness.
@@ -203,13 +203,13 @@ to a class of skills.
 
 name: engo
 description: [Engomagic] engo provides the entry point for the
-engomagic-workflow skill, which emulates an engineering project workflow as if
+engo-workflow skill, which emulates an engineering project workflow as if
 was running in a custom harness. Use at the start of a new session or when
 commanded to review the current project context and continue work on the
 project. 
 
 This skill needs to be told to that work is to continue in this project using
-the engomagic-workflow skill and to call that. 
+the engo-workflow skill and to call that. 
 
 This skill serves as a bootstrap, and anything needed to emulate the harness is
 not in the skill its self can be put here.
@@ -225,7 +225,7 @@ the git workflow, commits, merges and releases.
 
 These skills need to provide the core as described by the Workflow category.
 
-When using the engomagic-workflow it needs to be able to work with or without
+When using the engo-workflow it needs to be able to work with or without
 a remote forge application and should preserve the release, merge request, 
 milestone and issues that such an application such as GitHub or Gitlab would
 provide, maintaining that context locally and providing for synchronization.
@@ -255,7 +255,7 @@ separate `.engomagic/doco/` context is maintained by that skill and not the
 workflow. This is intended to provide optional user and engineering manuals
 generation to the project.
 
-When using the engomagic-workflow it needs to work with or without systems
+When using the engo-workflow it needs to work with or without systems
 engineering traceability, or documentation generation, or a forge, and it is 
 best to start without any for new projects and to increase engineering 
 rigor as required or as the project grows. 
@@ -342,7 +342,7 @@ and any documentation a project will publish, in a user defined structured
 markdown format. Use when writing documentation for a project to produce the
 markdown files.
 
-This skill uses the ./engomagic/doco directory in it it has one directory per
+This skill uses the .engomagic/doco/ directory in it it has one directory per
 document, and an AGENTS file defining the structure intent and tone for the
 document. For instance, for online documentation, there maybe an Overview page
 and a Quickstart page in a Introduction section, and other pages in a
@@ -394,7 +394,7 @@ This skill needs to provide assets for the needs requirements design and test
 templates and how to do systems engineering traceability and it needs to
 follow the process when in use.
 
-The context is in ./engomagic/syseng/ its one document for each of needs,
+The context is in .engomagic/syseng/ its one document for each of needs,
 requirements, design, test, traceability.
 
 Like for the workflow this is curated and can expand to directories. But also
@@ -405,9 +405,9 @@ to unmanageable.
 <TODO>
     Alter the workflow for better reference structure or git-workflow,
     project-workflow, settings, curate, assets.  Assets have the file templates,
-    and curate referenced a doc-curate skill in Knowledge.
+    and curate referenced a engo-curate skill in Knowledge.
 
-    Curate in workflow knows its files. doc-curate in knowledge tells it how and
+    Curate in workflow knows its files. engo-curate in knowledge tells it how and
     when to do the file expansion, and how to index the files and read them
     selectively.
 
@@ -416,7 +416,7 @@ to unmanageable.
     In the case of syseng going to sql, it still generates template files in its
     local context, that can be populated with data generated from the db, for
     keeping what is current in context, and this is still managed in accordance
-    with doc-curate
+    with engo-curate
 
     This not reflected in the current skills or the needs for those skills above.
 </TODO>
@@ -644,7 +644,7 @@ This the the core knowledge management skill, and it keeps knowledge in
 Essentially this skill needs to beable to take knowledge from text or pdfs
 or web or other sources. It needs to catagorise it and it needs to store it.
 
-In keeping with the organic growth theme it needs to use the doc-curate, but
+In keeping with the organic growth theme it needs to use the engo-curate, but
 as it growes use /engo-rag, and have the documents as the look up.
 
 User are engoraged to store raw input data in a git ignored .knowledge/ 
@@ -669,7 +669,7 @@ skills only load what they need. For instance the skills that read knowlege
 need only load the knowledge read andrag read is in use, and those skills
 only load there curation and growth skills if needed.</TODO>
 
-### /doc-logic
+### /engo-logic
 
 Uses the concepts from philosophy and argument and critical thinking to do
 boolean reduction, and a validity check on text, and condense to:
@@ -683,7 +683,7 @@ This can be used on any document, but can be useful for standards reduction
 to aid with compliance, a check for documentation to be published, or that
 which is used.
 
-### /doc-curate
+### /engo-curate
 
 This skill needs to provide for groth from flat files to a directory structure.
 
@@ -714,7 +714,7 @@ time, teir agents time and their agents tokens, but that might be a differnt ski
 
 If the user already has a tracking method that is fine, but if not offer to
 install and figure with a ~/.engo-timewar on their system that points to
-./engomagic/time/ directory where the data is kept for this application. A
+.engomagic/time/ directory where the data is kept for this application. A
 user can do this on a per project basis, and if they find its in use on
 multiple systems, they may wish to combine them locally later.
 
