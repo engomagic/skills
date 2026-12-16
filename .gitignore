@@ -1,0 +1,9 @@
+# Reference designs and other material dumped for reference.
+/.examples/
+
+# Raw input for the knowledge skills and RAG, can be in any directory.
+.knowledge/
+
+# Skills installed locally for a harness, either a fixed version to
+# control development from, or this checkout to try the skills live.
+/.agents/
