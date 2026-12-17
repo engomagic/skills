@@ -1,26 +1,44 @@
 Engomagic Skills
 ================
 
-A Collection of different skills that can be installed in various harnesses
-that provides for robust engineering.
+Provides a collection of different skills that can be installed in various
+harnesses for robust engineering, or can be used for light weight project
+control for anything requiring general repository control, and task and
+time management, or a knowledge base.
 
-It leans toward electronics hardware, FPGA and embedded design, but is kitted
-for other related software domains, and is extendable for any domain.
+It leans toward electronics hardware, FPGA and embedded design, and related
+domains, and is extendable for any engineering domain.
 
 Skills are named `engo-<thing>`. They can be used independently, but are
 typically dependent on the `engo-workflow` skill, which the `engo` skill
 starts.
 
-When using the `engo-workflow` skill it can be used with or without systems
-engineering traceability, and it best to start without it.
-
-By default it is in the simplest of modes and basically acts as a PA, and
-can be used for anything that does not require rigor but benefit from 
+The `engo-workflow` skill can be used with or without systems engineering
+traceability and generated documentation, and it is best to start without
+them. By default it is in the simplest of modes and basically acts as a PA,
+and can be used for anything that does not require rigor but benefits from
 task and milestone management.
 
-+ [Documentation]() - TBA, read the skills.
-+ [Installation]() - Afterwards run /engo in your harness, the entry point for the /engo-workflow skill
-+ [Contributing]() - The intent is to verify these skills on various models and harnesses.
++ [Skills](#skills) - What is in the collection and what state it is in.
++ [Installation](#installation) - Afterwards run `/engo` in your harness, the entry point for the `engo-workflow` skill.
++ Documentation - TBA, read the skills.
++ Contributing - TBA. The intent is to verify these skills on various models and harnesses.
+
+# Skills
+
+| Skill | Category | State | Provides |
+| :-- | :-- | :-- | :-- |
+| [engo](skills/workflow/engo/SKILL.md) | workflow | In use | The entry point, it starts `engo-workflow`. |
+| [engo-workflow](skills/workflow/engo-workflow/SKILL.md) | workflow | In use, under test | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
+| [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | Placeholder | Systems engineering traceability. Used when `syseng` is `on`. |
+| [engo-doco](skills/documentation/engo-doco/SKILL.md) | documentation | Placeholder | Generated documentation. Used when `doco` is `on`. |
+
+The `engo-forge` skill, which syncs the context with GitHub or GitLab when
+`forge` is `on`, is not written yet.
+
+The `engo-workflow` skill keeps its settings in the project's `AGENTS.md`,
+between `<engomagic>` tags. With every setting at its default it needs no
+other skill.
 
 # Structure
 
@@ -45,6 +63,9 @@ skills/
 - Everything inside `<name>/` follows the
   [Agent Skills](https://agentskills.io) structure. A skill directory is
   self contained and can be copied out on its own.
+- A skill's `description` starts with `engo-<thing> provides ...` and then
+  says when to use it, so the skills are easy to find in a harness that
+  lists skills flat.
 
 ## Categories
 
@@ -56,9 +77,14 @@ skills/
 
 Every skill is in the one plugin, `engomagic`, in
 `.claude-plugin/marketplace.json`, which lists the path to each skill. A
-new skill must be added to the `skills` list there.
+new skill must be added to the `skills` list there, and to the table in
+its category's README.
 
 # Installation
+
+This repo is not live on GitHub yet. Until it is, the commands that name
+`engomagic/skills` do not work: install from a local copy, see
+[Local Install](#local-install).
 
 There are two ways to install:
 
@@ -71,6 +97,40 @@ There are two ways to install:
   Skills are installed by name only, so a skill of the same name from
   another source is overwritten.
 
+After installing, start a new session in the harness and run `/engo`. In a
+project with no `.engomagic/` directory the workflow offers to set itself
+up, and does nothing else until that is accepted.
+
+## One Install For Several Harnesses
+
+`.agents/skills/` is a location shared between harnesses. A skill installed
+there once is read by every harness that looks there, so there is no need
+to install for each harness in turn.
+
+| Harness | Project `.agents/skills/` | User `~/.agents/skills/` |
+| :-- | :-- | :-- |
+| Pi | Yes | Yes |
+| Opencode | Yes | Yes |
+| Cursor | Yes | No, it uses `~/.cursor/skills/` |
+| Hermes | Yes, once the project's skills are trusted | Only when added to its config |
+| Claude Code | No, it uses `.claude/skills/` | No, it uses `~/.claude/skills/` |
+
+Installing for `pi` puts the skills in the shared location:
+
+```sh
+npx skills add engomagic/skills --skill engo engo-workflow -a pi        # .agents/skills/ of the project
+npx skills add engomagic/skills --skill engo engo-workflow -g -a pi     # ~/.agents/skills/ for the user
+```
+
+For Hermes to read the user wide location, add it to
+`~/.hermes/config.yaml`:
+
+```yaml
+skills:
+  external_dirs:
+    - ~/.agents/skills
+```
+
 ## Claude Code
 
 As a plugin, inside Claude Code:
@@ -81,7 +141,7 @@ As a plugin, inside Claude Code:
 ```
 
 Plugins from this marketplace do not update on their own. To update, from
-the shell:
+the shell, then `/reload-plugins` inside Claude Code:
 
 ```sh
 claude plugin marketplace update engomagic-skills
@@ -90,7 +150,8 @@ claude plugin update engomagic@engomagic-skills
 
 `/engomagic:engo` is the entry point.
 
-Or with the skills CLI, into `.claude/skills/` of the current project:
+Or with the skills CLI, into `.claude/skills/` of the current project,
+where the entry point is `/engo`:
 
 ```sh
 npx skills add engomagic/skills --skill engo engo-workflow -a claude-code
@@ -108,16 +169,33 @@ npx skills add engomagic/skills --skill engo engo-workflow -a cursor
 npx skills add engomagic/skills --skill engo engo-workflow -a pi
 ```
 
+Pi reads `.agents/skills/` from the working directory up to the root of
+the repository, and `~/.agents/skills/`. It registers each skill as a
+command, so the entry point is `/skill:engo`.
+
 ## Opencode
 
 ```sh
 npx skills add engomagic/skills --skill engo engo-workflow -a opencode
 ```
 
+Opencode reads `.agents/skills/` and `.claude/skills/` in the project, and
+`~/.agents/skills/` and `~/.claude/skills/` for the user, as well as its
+own `.opencode/skills/` and `~/.config/opencode/skills/`. Its own
+locations take precedence when a skill is in both.
+
 ## Hermes
 
 ```sh
 npx skills add engomagic/skills --skill engo engo-workflow -a hermes-agent
+```
+
+Hermes keeps its skills in `~/.hermes/skills/`. In a project it reads
+`.hermes/skills/` and `.agents/skills/`, from the nearest directory that
+holds `.git`, but does not load a project's skills until they are trusted:
+
+```sh
+hermes skills trust
 ```
 
 ## Other Harnesses
@@ -132,10 +210,12 @@ for the full list.
 ```sh
 npx skills add engomagic/skills --list                  # List the skills, install nothing
 npx skills add engomagic/skills --skill '*' -a codex    # Every skill, one harness
-npx skills add engomagic/skills -a cursor -a opencode   # Several harnesses, asks which skills
+npx skills add engomagic/skills -a cursor opencode      # Several harnesses, asks which skills
 npx skills add engomagic/skills --skill engo engo-workflow -g -a pi   # User wide, not the project
-npx skills update                                     # Update installed skills
-npx skills remove engo-workflow                       # Remove a skill
+npx skills list                                         # What is installed in the project
+npx skills list -g                                      # What is installed for the user
+npx skills update                                       # Update installed skills
+npx skills remove engo-workflow                         # Remove a skill
 ```
 
 ## Install Locations
@@ -149,6 +229,13 @@ Where the skills CLI puts a skill, as `<location>/<name>/`:
 | Pi | `pi` | `.agents/skills/` | `~/.agents/skills/` |
 | Opencode | `opencode` | `.agents/skills/` | `~/.config/opencode/skills/` |
 | Hermes | `hermes-agent` | `.hermes/skills/` | `~/.hermes/skills/` |
+
+- By default the CLI keeps one copy of a skill and links each harness's
+  location to it. Pass `--copy` for a separate copy in each location, for
+  a system where links do not work.
+- A project install writes `skills-lock.json` in the project, which records
+  what was installed and from where. Commit it to share the install with
+  the project, or ignore it for a personal one.
 
 ## Local Install
 
@@ -170,6 +257,7 @@ With the skills CLI, pass the path to the clone instead of
 ```sh
 npx skills add ./skills --list
 npx skills add ./skills --skill engo engo-workflow -a claude-code
+npx skills add ./skills --skill '*' -g -a pi      # Every skill, user wide, in the shared location
 ```
 
 As a Claude Code plugin, add the clone as a marketplace by its path, then
@@ -184,5 +272,10 @@ marketplace does not install anything on its own.
 
 The same works from the shell as `claude plugin marketplace add ./skills`.
 
-After changing a skill in the clone, run the install or update command
-again.
+An install is a copy of the skills as they were when it was made. After
+changing a skill in the clone:
+
+- With the skills CLI, run the same `npx skills add` command again.
+- As a Claude Code plugin, commit the change, run the two
+  `claude plugin ... update` commands under [Claude Code](#claude-code), then
+  `/reload-plugins`.
