@@ -22,8 +22,8 @@ which serves as the core skill tying skills in this repo together, there by
 emulating the harness in its absence.
 
 Skills should be named `engo-*`, and the description should start with
-'[Engomagic] engo-* provides... . Use when...', making it easy to identify and 
-use these skills in different harnesses with flat lists.
+'engo-* provides... . Use when...', making it easy to identify and use these
+skills in different harnesses with flat lists.
 
 The collection leans toward electronics hardware, FPGA and embedded design,
 and related domains, but needs to be extendable for any engineering domain.
@@ -202,7 +202,7 @@ to a class of skills.
 ### /engo 
 
 name: engo
-description: [Engomagic] engo provides the entry point for the
+description: engo provides the entry point for the
 engo-workflow skill, which emulates an engineering project workflow as if
 was running in a custom harness. Use at the start of a new session or when
 commanded to review the current project context and continue work on the
@@ -217,7 +217,7 @@ not in the skill its self can be put here.
 ### /engo-workflow
 
 name: engo-workflow
-description: [Engomagic] engo-workflow provides a task based workflow
+description: engo-workflow provides a task based workflow
 maintaining an .engomagic/ project local context containing the need, plan,
 notes, task, merge, and release files. Use this at the start of a session or
 when commanded and throughout the project flow to curate those files and manage
@@ -276,7 +276,7 @@ files.
 ### /engo-forge
 
 name: engo-forge
-description: [Engomagic] engo-forge provides for GitHub and Gitlab and similar
+description: engo-forge provides for GitHub and Gitlab and similar
 synchronization with the local .engomagic/ context. Use when populating the
 local directory from a remote, or when updating a remote to reflect the local
 context.
@@ -336,7 +336,7 @@ start the project from.
 ### /engo-doco
 
 name: engo-doco
-description: [Engomagic] engo-doco provides documentation generation for user
+description: engo-doco provides documentation generation for user
 manuals, engineering manuals, test reports, systems engineering documentation
 and any documentation a project will publish, in a user defined structured
 markdown format. Use when writing documentation for a project to produce the
@@ -365,7 +365,7 @@ references:
 ### /engo-llmstxt
 
 name: engo-llmstxt
-description: [Engomagic] engo-llmstxt provides documentation for llms to
+description: engo-llmstxt provides documentation for llms to
 consume using the llmstxt.org format..  Use this skill to convert documentation
 in .engomagic/doco/<document> into the standard format to be consumed by llms
 using your documentation.
@@ -385,7 +385,7 @@ These will likely end up in a later milestone.
 ### /engo-syseng for Systems Engineering
 
 name: engo-syseng
-description: [Engomagic] engo-syseng provides traceability between formal
+description: engo-syseng provides traceability between formal
 needs, requirements, design, and test specifications, in projects requiring
 systems engineering rigor. Use when writing systems engineering documentation
 and recording traceability between them. 
@@ -441,7 +441,7 @@ tool will manage its own interfacing, and reference for using the device
 can be kept in the knowledge.
 
 name: engo-vivado
-description: [Engomagic] engo-vivado provides Vivado TCL interfacing for full
+description: engo-vivado provides Vivado TCL interfacing for full
 FPGA and FPGA-SOC project setup, component installation, component development,
 synthesizing, layout, timing and pin constraints, timing analysis, and hardware
 interfacing for programming testing and debug. Use when doing FPGA or FPGA SoC
@@ -496,7 +496,7 @@ MCP server for hardware interfacing
 ### /engo-devices for board and device interfacing
 
 name: engo-devices
-description: [Engomagic] engo-devices provides hardware interfacing to
+description: engo-devices provides hardware interfacing to
 electronics devices by looking up which tools can be used and referencing a
 skill required. Use when considering using an embedded device that requires
 hardware interfacing to load the appropriate skills.

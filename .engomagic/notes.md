@@ -22,9 +22,9 @@ notes hold what the next session needs that the README does not say.
   `engo-workflow`, `engo-syseng`, `engo-doco`. Documentation is kept in
   `.engomagic/doco/`. One `engo-forge` skill, not yet written, replaces
   the per forge adapter skills.
-- A skill's `description` is in double quotes. It starts with
-  `[Engomagic]`, which unquoted is not valid YAML and the skills CLI does
-  not load the skill.
+- A skill's `description` starts with the skill's name, `engo-<thing>
+  provides ...`, with no `[Engomagic]` prefix and no quotes. It is plain
+  YAML, so it must not contain `: ` or ` #`.
 - `need.md` is the text of the user's `.TODO.md`, moved without rewording.
   Only its title was changed to `NEED`.
 

@@ -271,8 +271,9 @@ reviewed.
 #### 7. Small inconsistencies in the need draft
 
 - It says skills should be named `engo-<thing>` with descriptions starting
-  `[Engomagic] ...`. Resolved: the skills are now `engo`, `engo-workflow`,
-  `engo-syseng` and `engo-doco`, with that prefix.
+  `engo-<thing> provides ...`. Resolved: the skills are now `engo`,
+  `engo-workflow`, `engo-syseng` and `engo-doco`, with descriptions in
+  that form.
 - Forge adapter names differed. Resolved: the need and the workflow skill
   both name one `engo-forge` skill, with a reference for each forge.
 - The Engineering section is partly blank ("This category is for the").

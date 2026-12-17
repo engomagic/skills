@@ -7,3 +7,4 @@
 # Skills installed locally for a harness, either a fixed version to
 # control development from, or this checkout to try the skills live.
 /.agents/
+skills-lock.json

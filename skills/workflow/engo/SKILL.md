@@ -1,6 +1,6 @@
 ---
 name: engo
-description: "[Engomagic] engo provides the entry point for the engo-workflow skill. Use when the user asks for it by name, as /engo or engo."
+description: engo provides the entry point for the engo-workflow skill. Use when the user asks for it by name, as /engo or engo.
 ---
 
 ENGO
