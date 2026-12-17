@@ -1,9 +1,11 @@
-Context Files
-=============
+Curate Context
+==============
 
-When each file is updated is in the Context Files table in the skill's
-`SKILL.md`. This file has the layout, the format of each file, and
-planning. Setting up a new project is in [start.md](start.md).
+How to update the context files in `.engomagic/`: what each holds, when
+it is updated, its format, and the clean up at the end of a task. The
+order the project is worked in is in
+[project-workflow.md](project-workflow.md). Setting up a new project is in
+[start.md](start.md).
 
 This file is the default, used when `curate-context` is `default` in the
 settings. Where it is `custom`, the user's instructions under that setting
@@ -19,8 +21,8 @@ add to or override what is here, see [settings.md](settings.md).
 ├── notes.md      Current notes kept between sessions.
 ├── merges.md     Merge notes, one entry for each merge of a branch into its parent.
 ├── releases.md   Semantic version release notes.
-├── syseng/       Only when Systems Engineering is ON.
-└── doco/         Only when Documentation is ON.
+├── syseng/       Only when syseng is on.
+└── doco/         Only when doco is on.
 ```
 
 - `syseng/` belongs to the `engo-syseng` skill, which defines its
@@ -29,6 +31,32 @@ add to or override what is here, see [settings.md](settings.md).
 - `doco/` belongs to the `engo-doco` skill, which defines its
   files.
 - Do not create either directory from this workflow.
+
+# When Each File Is Updated
+The files carry the context between sessions. They are committed with the
+project, and are up to date when a task's commits are made.
+
+| File | Holds | Update when |
+| :-- | :-- | :-- |
+| `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
+| `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its final commit before its merge. |
+| `tasks.md` | The task descriptions, each with a `Done when` line. | A milestone is planned, or the user changes a task's scope. |
+| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its implementation and context commit, see Ending A Task. A milestone is marked `[x]` in the final commit of the release that completes it. |
+| `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's final commit, immediately before it is merged. |
+| `releases.md` | Semantic version release notes. | Only on a release task branch. |
+
+- Task marks are in `plan.md` only. Milestone marks are in `notes.md` only,
+  under Current Status.
+- A task is complete when its `Done when` line in `tasks.md` is met, or
+  the user says it is. A milestone is complete when every task in it is,
+  its release included.
+- This workflow keeps no test records. The summary of each completed task
+  in `notes.md` has a brief smoke test for the user to run. Tests that are
+  written down, tracked and traced belong to the `engo-syseng` skill.
+- The other skills may add lines to a task in `tasks.md` and `plan.md`,
+  such as links to requirements. Keep those lines and do not change them.
+- Keep the structure section of the project's `README.md` current when
+  files or directories are added or removed.
 
 # File Formats
 Each file starts with its name in capitals as the title. Status marks are
@@ -80,8 +108,7 @@ The layout is [assets/plan.md](../assets/plan.md).
 - Only tasks carry a mark here. The milestone marks are in `notes.md`.
 - A task with child tasks is a parent. Its children are nested under it,
   numbered from the same series, to any depth. The nesting is what the
-  branches follow, see Parents And Children in
-  [git-workflow.md](git-workflow.md):
+  branches follow, see Branches in [git-workflow.md](git-workflow.md):
   ```markdown
   - Task 5: <Title> [/]
     - Task 6: <Title> [x]
@@ -121,8 +148,7 @@ The layout is [assets/notes.md](../assets/notes.md).
   `## Milestone <n> - <Title>`.
 - Carried Forward is grouped by the task or milestone that will do the
   work.
-- How the notes are compressed at the end of a task is in
-  [project-workflow.md](project-workflow.md).
+- How the notes are cleaned up at the end of a task is in Ending A Task.
 
 ## merges.md
 The merge notes. An entry describes one merge of a branch into its parent,
@@ -133,18 +159,18 @@ work.
 The layout is [assets/merges.md](../assets/merges.md), which holds the
 pattern for one entry.
 
-- One entry for each task, fix or feature branch merged into its parent,
-  newest at the top. Leave out sections that are empty.
+- One entry for each task, fix, feature or milestone branch merged into
+  its parent, newest at the top. Leave out sections that are empty.
 - A fix branch is headed `# Fix <id>: <Title>`, the feature branch of a
-  parent task `# Task <id>: <Title>`, and a milestone's feature branch
+  parent task `# Task <id>: <Title>`, and a milestone branch
   `# Milestone <n>: <Title>`.
 - The entry is written in the branch's final commit, immediately before
   the merge, so it is merged with the work it describes.
 - The entries build up in layers, each summarising the one below. Each
-  task merged into a feature branch has its entry. The feature's entry,
-  written when the feature is ended, summarises its children's entries.
-  The milestone's entry, written before the milestone is merged into
-  `development`, summarises the whole milestone.
+  task has its entry. A parent task's entry summarises its children's
+  entries. The milestone's entry, written before the milestone is merged
+  into `development`, summarises what the milestone has merged since its
+  last merge into `development`.
 - The entry of a release task is one line naming the release.
 - Merges into `staging` and `master` have no entry here. They are releases
   and are described in `releases.md`.
@@ -158,7 +184,7 @@ The layout is [assets/releases.md](../assets/releases.md), which holds
 the pattern for one entry.
 
 Leave out sections that are empty. Every entry is written on a release
-task branch, see Release Flow in [git-workflow.md](git-workflow.md).
+task branch, see Release in [project-workflow.md](project-workflow.md).
 
 # File Expansion
 A context file that grows above 500 lines is split, so no single file has
@@ -181,22 +207,52 @@ to be read in full to find one part of it.
 - This does not apply to `.engomagic/syseng/` and `.engomagic/doco/`. The
   skills that own them control how their files expand.
 
-# Planning A Milestone
-A milestone has no tasks until it is planned. Planning is normally the
-first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
+# Ending A Task
+The clean up that goes in a task's implementation and context commit. It
+leaves `notes.md` clean, so the parent branch receives current context and
+not the working notes of the task.
 
-1. Read `need.md`, the milestone's description in `plan.md`, and what is
-   carried forward to it in `notes.md`.
-2. Draft the tasks in `tasks.md`, each with a `Done when` line, and any
-   rules for every task in the milestone. A task is one piece of work that
-   can be reviewed and merged on its own.
-3. Add the checklist to the milestone in `plan.md`, numbered on from the
-   last task in the project. End it with the release task if the milestone
-   is completed by a release.
-4. Where several tasks only make sense delivered together, nest them
-   under a parent task. Nest only where the work calls for it, most tasks
-   are direct children of the milestone.
-5. Hand over to the skills that are switched on, see Hand Over Points in
-   the skill's `SKILL.md`.
-6. Present the plan to the user. No task in it is started until the user
-   agrees to the plan.
+First read `notes.md`, `plan.md`, `tasks.md` and the `README.md` in full,
+and `git log --oneline <parent>..HEAD` for what the task did.
+
+## Notes
+Go through `notes.md` one note at a time and put each in exactly one of
+four places. Check a note against the project first: a note is only as
+good as the last time it was true.
+
+| Place | What goes there |
+| :-- | :-- |
+| The README | What is now built and settled, and that someone working on the project should find there: the directory structure, commands, conventions and gotchas, and how it is deployed. |
+| The task summary | What future tasks need that the project's files do not say: decisions made with the user and why, things tried and removed, work left unfinished, and work carried forward. |
+| Current notes | The milestone checklist under Current Status, open work under Carried Forward, standing Decisions, and Open Questions that are still open. |
+| Deleted | Anything no longer true, anything the files, the git history or the README now record, accounts of how something was built, and notes that only mattered while the task ran. |
+
+- **The README.** Write present tense facts, not history, and drop the
+  task numbers. Fit them into the existing sections. Do not describe what
+  a file contains or does, the file itself is the record.
+- **The task summary.** One short summary under `# Completed Work`, a few
+  lines, ending with a brief smoke test: a few steps the user can run to
+  see the work is in place. Compress earlier summaries further each time,
+  and those of a completed milestone into one.
+- **Current notes.** An answered question becomes a decision or is
+  deleted.
+- **When unsure,** keep the note under Carried Forward or Open Questions
+  and say so in the report. Do not keep it in its old form.
+
+## Plan And Other Files
+- Leave the task `[/]` in `plan.md`. It is marked `[x]` in its final
+  commit. If its `Done when` line is not met and the user has not called
+  it complete, say why.
+- Check every other mark against reality and fix any that are wrong.
+- Remove plan text that described work now done differently, and add work
+  carried forward to the milestone that will do it.
+- Do not rewrite task descriptions in `tasks.md`.
+- Split any context file that is now above 500 lines, see File Expansion.
+- Read the README top to bottom once. It must still read as one document,
+  with nothing stated twice.
+- Do not delete source files. List unused files for the user.
+
+## Checks
+- Every note in the old `notes.md` went to exactly one of the four places.
+- `notes.md` holds no task working notes.
+- Nothing in the README or the notes contradicts the project's files.
