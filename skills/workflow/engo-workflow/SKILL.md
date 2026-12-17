@@ -11,7 +11,7 @@ Read the reference before doing the work it covers.
 
 - [references/project-workflow.md](references/project-workflow.md) : How the project is worked. Use when planning a milestone, starting, working or ending a task, working a batch, reviewing a milestone, making a fix or a release, or pruning branches, for the order of things and what waits for the user.
 - [references/git-workflow.md](references/git-workflow.md) : How to use git. Use when creating a branch, committing, merging, tagging or deleting branches, for the branch names, commit messages, commands and version numbers.
-- [references/curate-context.md](references/curate-context.md) : How to update files. Use when reading, updating or creating the local context files in .engomagic/, and for the clean up at the end of a task.
+- [references/curate-context.md](references/curate-context.md) : How to read and update files. Use when reading, updating or creating the local context files in .engomagic/, for how much of the context to read for the work in hand, when handing work to a subagent, and for the clean up at the end of a task.
 - [references/settings.md](references/settings.md) : Use when the <engomagic> settings block in the AGENTS.md file is missing or from an older version, when a setting is custom, and to create or change the settings. The default settings are in [assets/settings-default.md](assets/settings-default.md).
 - [references/start.md](references/start.md) : Use when the project has no .engomagic/ directory, to offer and set up the workflow for the first time, or when its context files are from an older version.
 
@@ -50,8 +50,12 @@ At the start of a session, or when the workflow is first invoked:
 2. Read the project's `AGENTS.md` and its `<engomagic>` settings. Where
    `AGENTS.md` and this skill disagree, `AGENTS.md` wins. If the block is
    missing, see [references/settings.md](references/settings.md).
-3. Read the README, `plan.md` and `notes.md` for the current milestone
-   and task, and any file the `curate-context` instructions add.
+3. Read the context, enough to get rolling: the README, the Description
+   and headings of `need.md`, the current milestone in `plan.md`, the
+   current task in `tasks.md`, all of `notes.md`, and any file the
+   `curate-context` instructions add. What to read for other work is in
+   What To Read When in
+   [references/curate-context.md](references/curate-context.md).
 4. `git status`, `git branch -a`, `git tag`. Note branches not merged into
    their parent, and stale ones with no commits beyond their parent.
 5. Hand over to the skills that are switched on.

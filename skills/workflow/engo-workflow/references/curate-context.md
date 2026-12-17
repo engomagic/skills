@@ -1,8 +1,9 @@
 Curate Context
 ==============
 
-How to update the context files in `.engomagic/`: what each holds, when
-it is updated, its format, and the clean up at the end of a task. The
+How to read and update the context files in `.engomagic/`: what each
+holds, when it is updated, its format, how much of it to read, and the
+clean up at the end of a task. The
 order the project is worked in is in
 [project-workflow.md](project-workflow.md). Setting up a new project is in
 [start.md](start.md).
@@ -186,26 +187,77 @@ the pattern for one entry.
 Leave out sections that are empty. Every entry is written on a release
 task branch, see Release in [project-workflow.md](project-workflow.md).
 
-# File Expansion
-A context file that grows above 500 lines is split, so no single file has
-to be read in full to find one part of it.
+# What To Read When
+How much of the context to read depends on what is being done. Read wide
+to decide what to do, and narrow to do it. How to read part of a file is
+in Reading Selectively.
+
+| Doing | Width | Read |
+| :-- | :-- | :-- |
+| Start up | Enough to get rolling. | `need.md`: its Description and its headings. `plan.md`: the current milestone. `tasks.md`: the current task. `notes.md`: all of it. |
+| Planning a milestone, or design | Wide, so the plan is a good one. | `need.md`, `plan.md` and `notes.md` in full. In `tasks.md`, the tasks of the milestone before. In `merges.md`, the entries since the last release. The README, and the parts of the project the milestone will touch. |
+| Working a task | Narrow, but enough to do the work without guessing. | The task's entry in `tasks.md`, with the rules for its milestone and its parent task's entry. Its notes under Carried Forward, and Decisions. The sections of `need.md` the task serves. |
+| Handing a task to a subagent | As for working a task, passed on. | See Handing Off. |
+| Ending a task | The files being cleaned up, in full. | `notes.md`, `plan.md`, `tasks.md` and the README. |
+| Milestone review | The milestone only. | In `merges.md`, the entries of the milestone's tasks. |
+| Release | Since the last release. | In `merges.md`, the entries since the last release. In `releases.md`, the newest entry. |
+
+- `notes.md` is always read in full and is never split. It is kept short
+  by the clean up at the end of each task.
+- Check the file sizes for splitting when ending a task, not in the
+  middle of one.
+- `.engomagic/syseng/` and `.engomagic/doco/` are read and split as the
+  skills that own them say.
+
+# Reading And Expanding
+This section is generic. It does not depend on this workflow's files, and
+is to move to the `engo-curate` skill, which this skill and the other
+Engomagic skills will then use to manage their context.
+
+## Reading Selectively
+A file does not have to be read in full to use part of it.
+
+- **Outline first.** List the headings with their line numbers,
+  `grep -n '^#' <file>`, then read only the sections needed, by line
+  range.
+- **The opening always.** Read a file's title and its opening description
+  or summary whenever any part of it is read. It says what the rest is.
+- **An index.** When a file is an index, read it, then follow only the
+  links needed.
+- **A log.** When a file is a list of entries with the newest at the top,
+  read from the top as far back as is needed and stop.
+- **Wide or narrow.** Read wide when deciding what to do: planning,
+  design, review. Read narrow when doing one defined piece of work.
+- **Narrow must be sufficient.** The test is whether the work can be done
+  without guessing. Where a section points to another, follow it. When
+  what was read is not enough, read wider, do not guess.
+- **Once.** Do not read again what is already in context, unless it has
+  changed.
+
+## Handing Off
+When a piece of work is handed to another agent, it starts with none of
+the context. Give it the narrow reading and what is written nowhere.
+
+- Name the files and the sections to read, by path and heading. Do not
+  paste their content.
+- Add brief notes on what the files do not say: decisions made in the
+  session, what was tried and failed, and what to watch for.
+- State what makes the work complete, and what to report back.
+
+## Expanding A File
+A file that grows above 500 lines is split, so no single file has to be
+read in full to find one part of it.
 
 - The file stays where it is and becomes an index. `tasks.md` is still
   `tasks.md`, so everything that names the file still finds it.
 - Its content moves into files in a directory of the same name beside it,
-  e.g. `.engomagic/tasks/`. Split on logical boundaries, such as one file
-  for each milestone or release, and name each file for what it holds.
-- The index is a short description of the whole, then a link to each file
+  e.g. `tasks/`. Split on logical boundaries, such as one file for each
+  milestone or release, and name each file for what it holds.
+- The index is the file's opening description, then a link to each file
   with one line on what is in it. Keep it up to date.
 - This is recursive. A file in the directory that grows above 500 lines is
   split the same way.
-- Moving text is not editing it. Do not reword anything while splitting,
-  the need least of all.
-- Check the sizes when ending a task, not in the middle of one.
-- `notes.md` is never split. It is kept short by the clean up at the end
-  of each task.
-- This does not apply to `.engomagic/syseng/` and `.engomagic/doco/`. The
-  skills that own them control how their files expand.
+- Moving text is not editing it. Do not reword anything while splitting.
 
 # Ending A Task
 The clean up that goes in a task's implementation and context commit. It
@@ -247,7 +299,8 @@ good as the last time it was true.
 - Remove plan text that described work now done differently, and add work
   carried forward to the milestone that will do it.
 - Do not rewrite task descriptions in `tasks.md`.
-- Split any context file that is now above 500 lines, see File Expansion.
+- Split any context file that is now above 500 lines, see Expanding A
+  File.
 - Read the README top to bottom once. It must still read as one document,
   with nothing stated twice.
 - Do not delete source files. List unused files for the user.

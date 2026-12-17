@@ -25,16 +25,18 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 # Need
 - `need.md` is the user's. When they state a new or changed need, record
   it in their words, then ask whether the plan changes with it.
-- Read `need.md` when planning a milestone and when the need changes. It
-  is not read at start up or to work a task: the task's description
-  carries what the task needs.
+- The Description of `need.md` is read at start up, so the need is in
+  context for all the work of the session. It is read in full when
+  planning a milestone.
 
 # Planning A Milestone
 A milestone has no tasks until it is planned. Planning is normally the
 first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
 
-1. Read `need.md`, the milestone's description in `plan.md`, and what is
-   carried forward to it in `notes.md`.
+1. Read wide, so the plan is a good one: the need, the plan and the notes
+   in full, what has been merged, and the parts of the project the
+   milestone will touch. See What To Read When in
+   [curate-context.md](curate-context.md).
 2. Draft the tasks in `tasks.md`, each with a `Done when` line, and any
    rules for every task in the milestone. A task is one piece of work that
    can be reviewed and merged on its own.
@@ -78,8 +80,10 @@ user is told why, when:
 
 If the user asks for it, do each task of the batch in a subagent, to keep
 the main context small. One task for each subagent, in order and never in
-parallel, since each task starts from the merge of the one before. The
-subagent does the task through to its merge and reports. Check the report
+parallel, since each task starts from the merge of the one before. Give
+it the files and sections to read and the notes it needs, see Handing Off
+in [curate-context.md](curate-context.md). The subagent does the task
+through to its merge and reports. Check the report
 and that the merge is in the parent before starting the next.
 
 # Working A Task
@@ -88,9 +92,10 @@ feature branch of its parent task.
 
 1. **Start.** Branch from the parent and mark the task `[/]` in `plan.md`.
    If it is the first task of its milestone, mark the milestone `[/]` in
-   `notes.md`. Read the task's description and its Carried Forward notes,
-   and tell the user what is ready to start and what it waits on from
-   them.
+   `notes.md`. Read narrow, but enough to do the work without guessing: the
+   task's description, its Carried Forward notes, and the parts of the
+   need it serves. Tell the user what is ready to start and what it waits
+   on from them.
 2. **Work**, until the task's `Done when` line in `tasks.md` is met or the
    user says the task is complete.
 3. **Failed attempts.** When an attempt fails its build, checks or
