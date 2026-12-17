@@ -74,14 +74,6 @@ At start up:
    `engo-forge`.
 3. Do not commit the change on its own. It goes in with the next commit.
 
-# Older Blocks
-A block written as headings with lines such as `Systems Engineering is ON`
-or `Feature Branches is OFF`, or an `<engomagic-workflow>` block, is from
-an older version. Do not read settings from it. Tell the user, and offer
-to replace it with the default block with their values carried over.
-Feature Branches has no setting now: features are part of the default git
-workflow.
-
 # Changing A Setting
 The user changes a setting, by editing `AGENTS.md` or by asking. Never
 change one on your own.
