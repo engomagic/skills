@@ -1,116 +1,253 @@
-End Task
-========
+Project Workflow
+================
 
-Do this when a task is complete, before its branch is merged into its
-parent. Its purpose is to leave `notes.md` clean and `plan.md` marked off,
-so the parent branch receives current context and not the working notes of
-the task.
-
-The context update here goes in the task's implementation and context
-commit, with the task's file changes. The
-Task Commits, the merge, and the working modes that decide what waits for
-the user are in [git-workflow.md](git-workflow.md).
-
-# Hard Rules
-- One at a time, present the clean up for review before it is committed.
-- Never edit `need.md`. Never edit `releases.md` outside a release task.
-- Do not delete source files. List unused files for the user.
-- Check a note against the project before moving, keeping or deleting it.
-  A note is only as good as the last time it was true.
-
-# Before Starting
-1. `git status` and `git log --oneline <parent>..HEAD`, so you know what the
-   task did.
-2. Read `notes.md`, `plan.md`, `tasks.md` and `README.md` in full.
-3. Run the project's build or checks, if it has them.
-
-# Notes
-Go through `notes.md` one note at a time and put each in exactly one of
-four places.
-
-| Place | What goes there |
-| :-- | :-- |
-| The README | What is now built and settled, and that someone working on the project should find there: the directory structure, commands, conventions and gotchas, and how it is deployed. |
-| The task summary | What future tasks need that the project's files do not say: decisions made with the user and why, things tried and removed, work left unfinished, and work carried forward. |
-| Current notes | The milestone checklist under Current Status, open work under Carried Forward, standing Decisions, and Open Questions that are still open. |
-| Deleted | Anything no longer true, anything the files, the git history or the README now record, accounts of how something was built, and notes that only mattered while the task ran. |
-
-- **The README.** Write present tense facts, not history, and drop the
-  task numbers. Fit them into the existing sections. Remove each note from
-  `notes.md` once it is in the README. Do not describe what a file
-  contains or does, the file itself is the record.
-- **The task summary.** One short summary under `# Completed Work`, a few
-  lines, ending with a brief smoke test: a few steps the user can run to
-  see the work is in place. Compress earlier summaries further each time,
-  and those of a completed milestone into one.
-- **Current notes.** An answered question becomes a decision or is
-  deleted.
-- **When unsure,** keep the note under Carried Forward or Open Questions
-  and say so in the report. Do not keep it in its old form.
-
-The headings and format of `notes.md` are in
+How the project is worked: the order of things from the need to a release,
+and what waits for the user. How to use git is in
+[git-workflow.md](git-workflow.md). How to update the context files is in
 [curate-context.md](curate-context.md).
 
-# Plan And Other Files
-- Leave the task `[/]` in `plan.md`. It is marked `[x]` in the complete
-  commit, see The Commits. If its `Done when` line is not met and the
-  user has not called it complete, say why.
-- Check every other mark against reality and fix any that are wrong.
-- Remove plan text that described work now done differently, and add work
-  carried forward to the milestone that will do it.
-- Do not rewrite task descriptions in `tasks.md`.
-- Split any context file that is now above 500 lines, see File Expansion
-  in [curate-context.md](curate-context.md).
-- Read the README top to bottom once. It must still read as one document,
-  with nothing stated twice.
+This file is the default, used when `project-workflow` is `default` in
+the settings. Where it is `custom`, the user's instructions under that
+setting override what is here, see [settings.md](settings.md).
 
-# Checks
-- Every note in the old `notes.md` went to exactly one of the four places.
-- `notes.md` holds no task working notes.
-- Nothing in the README or the notes contradicts the project's files.
-- The build or checks still pass.
+# The Flow
+need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 
-# The Commits
-Everything above goes in one commit with the task's file changes, the
-implementation and context commit. The task is still `[/]`.
+| Step | What happens | Waits for the user |
+| :-- | :-- | :-- |
+| Need | The user states the need. | Always. |
+| Milestones | The user gives the milestones, in order. | Always. |
+| Plan a milestone | Its tasks are drafted. | The plan is agreed before a task starts. |
+| Tasks | Each is worked on its own branch and merged into its parent. | Depends on the mode, see Modes. |
+| Milestone review | The milestone is merged into `development`. | Always. |
+| Release | A release task takes `development` to `staging`, then `master`. | Always, at each step. |
 
-Then follow the Task Commits in [git-workflow.md](git-workflow.md): the
-hand over to the skills that are switched on, each with a commit of its
-own. Those skills can change the notes in their own commits.
+# Need
+- `need.md` is the user's. When they state a new or changed need, record
+  it in their words, then ask whether the plan changes with it.
+- Read `need.md` when planning a milestone and when the need changes. It
+  is not read at start up or to work a task: the task's description
+  carries what the task needs.
 
-The complete commit is the final commit, made immediately before the
-merge once the merge is going ahead. It holds only:
-- The task marked `[x]` in `plan.md`.
-- The entry for this branch in `merges.md`, newest at the top, which
-  records the merge into its parent.
-- On a release task, the release marked under Current Status in
-  `notes.md`, and the milestone marked `[x]` there when the release
-  completes it.
+# Planning A Milestone
+A milestone has no tasks until it is planned. Planning is normally the
+first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
 
-# After the Merge
-Once the merge is done, move straight on to the next task. Pushing waits
-for the user's word.
+1. Read `need.md`, the milestone's description in `plan.md`, and what is
+   carried forward to it in `notes.md`.
+2. Draft the tasks in `tasks.md`, each with a `Done when` line, and any
+   rules for every task in the milestone. A task is one piece of work that
+   can be reviewed and merged on its own.
+3. Add the checklist to the milestone in `plan.md`, numbered on from the
+   last task in the project. End it with the release task if the milestone
+   is completed by a release.
+4. Most tasks are direct children of the milestone. Where several only
+   make sense delivered together, nest them under a parent task.
+5. Hand over to the skills that are switched on, see Hand Over Points.
+6. Present the plan to the user. No task in it is started until the user
+   agrees to the plan.
 
-1. Run the build or checks on the parent branch to confirm the merge is
-   sound.
-2. Start the next task's branch from the parent, and mark the task `[/]`
-   in `plan.md`. If it is the first task of its milestone, mark the
-   milestone `[/]` in `notes.md`. These marks go in with the first commit
-   of the new task.
-3. Read the next task's description and its Carried Forward notes, and tell
-   the user what is ready to start and what it is waiting on from them.
+# Modes
+The user chooses how tasks are worked. Every mode makes the same commits
+and merges. They differ in what waits for the user.
 
-The finished branch can be deleted with the user's approval.
+| Mode | When | Commits, and merges into a milestone or feature branch |
+| :-- | :-- | :-- |
+| One at a time | The default. The user reviews each task. | Each waits for the user's word. |
+| Batch | The user names a set of tasks to be completed. | Made without asking, one task after another, in order. |
+| Iterative | The user drives one task with notes in real time. | Changes are made as directed and committed only when told. The task is complete when the user says so. |
 
-# Report
-Finish with a short report for the user. In a batch, keep it for the
-report at the end of the batch:
-- What moved to the README, what was kept, and what was deleted, in broad
-  groups, with anything deleted that the user might want back.
-- What was marked off, and anything left unmarked and why.
-- The merge notes entry, and the smoke test for the user to run.
-- What each skill handed over to did, or that one was not available.
-- What was committed and merged, or one at a time, what is waiting for the
-  user's word.
-- After the merge: the new branch and what the next task needs from the
-  user to start.
+In every mode, merges into `development`, `staging` and `master`, tags and
+deployment need the user's approval every time.
+
+## Batch
+Do the tasks in order, each one through the whole of Working A Task. A
+task is complete when its `Done when` line is met. A batch stops, and the
+user is told why, when:
+
+- The next step is a merge into `development`. A batch ends on the
+  milestone branch at the latest.
+- The next task is a release, a fix or an iterative task. None is ever
+  part of a batch.
+- A task fails: its `Done when` line cannot be met or is missing, the
+  build or checks break, a Hard Rule would be broken, or there are three
+  failed attempts in a row. Leave the branch as it is, unmerged.
+- `forge` is `on` and a merge request is waiting. The batch pauses until
+  the `engo-forge` skill reports the request merged, or reports that it
+  will not merge on its own.
+
+If the user asks for it, do each task of the batch in a subagent, to keep
+the main context small. One task for each subagent, in order and never in
+parallel, since each task starts from the merge of the one before. The
+subagent does the task through to its merge and reports. Check the report
+and that the merge is in the parent before starting the next.
+
+# Working A Task
+The parent is the branch the task belongs to: the milestone's, or the
+feature branch of its parent task.
+
+1. **Start.** Branch from the parent and mark the task `[/]` in `plan.md`.
+   If it is the first task of its milestone, mark the milestone `[/]` in
+   `notes.md`. Read the task's description and its Carried Forward notes,
+   and tell the user what is ready to start and what it waits on from
+   them.
+2. **Work**, until the task's `Done when` line in `tasks.md` is met or the
+   user says the task is complete.
+3. **Failed attempts.** When an attempt fails its build, checks or
+   `Done when` line, it can be committed as it stands before trying again,
+   so the branch shows what was tried. After three in a row, stop. Write
+   what was tried and why each failed under the task in Carried Forward in
+   `notes.md`, commit that, and report. Leave the branch unmerged.
+4. **End.** Once the work passes, update the context, see Ending A Task in
+   [curate-context.md](curate-context.md). One at a time, present the
+   clean up for review. Then make the implementation and context commit:
+   the file changes and the context update together, so that one commit
+   shows what the task changed and, from its smoke test, how to check it.
+   The task is still `[/]`.
+5. **Hand over** to the skills that are switched on, systems engineering
+   then documentation. What each changes is a commit of its own.
+6. **Complete.** Once the merge is going ahead, which one at a time is
+   when the user gives the word, make the final commit. It marks the task
+   `[x]` in `plan.md` and writes its entry in `merges.md`, and holds
+   nothing else. If the merge does not go ahead, do not make it.
+7. **Merge** into the parent. When `forge` is `on`, hand over to the
+   `engo-forge` skill in place of the local merge.
+8. **After the merge.** Run the build or checks on the parent to confirm
+   the merge is sound, then go on to the next task. Pushing waits for the
+   user's word. The finished branch can be deleted with their approval.
+
+The commits and their messages are in Commits in
+[git-workflow.md](git-workflow.md).
+
+## Parent Tasks
+A task with child tasks is a parent, and has a feature branch that its
+children branch from and merge into. A task can become a parent as the
+work grows: add the children to the plan with the user's word.
+
+A parent is ended once every child is merged into its feature branch. Make
+its final commit, which marks it `[x]` and writes its `merges.md` entry
+summarising its children, then merge it into its own parent. This follows
+the mode, the same as a task.
+
+# Milestone Review
+The merge of a milestone branch into `development` is the merge request
+for the milestone and the user's point of review. In that one request they
+see every implementation change, the context at its latest, the systems
+engineering and the documentation, and decide whether it is fit to be on
+`development` and ready for release.
+
+When the milestone's tasks are merged, make the milestone's merge notes
+commit, tell the user it is ready, and give them what they need to decide:
+- The milestone's entry in `merges.md`, which is the description of the
+  merge request.
+- Tested: the smoke test of each task, and the test records when `syseng`
+  is `on`.
+- Traceable: what the `engo-syseng` skill reports, when `syseng` is `on`.
+- Documented: what the `engo-doco` skill produced, when `doco` is `on`.
+- Anything not done: tasks left `[/]`, failed attempts, and what is
+  carried forward.
+- How to see it, see Merge in [git-workflow.md](git-workflow.md).
+
+Merge only with the user's approval. This is the point a forge is expected
+to be used: when `forge` is `on`, the `engo-forge` skill opens the merge
+request there, and the forge's own merge rules are the guard rails for the
+review, the merge and the deployment that follows.
+
+## Before The Milestone Is Complete
+The user can ask for a milestone to be merged into `development` while
+tasks of it are still in progress, so that what is finished can be
+released without waiting for the rest. Long running features are the usual
+reason. Each such merge is a Milestone Review of its own.
+
+- Only what is merged into the milestone branch goes out. Tell the user
+  which tasks are included and which are not.
+- The `merges.md` entry covers what was merged into the milestone branch
+  since its last merge into `development`.
+- The milestone branch is kept and work carries on from it. After a
+  release, merge `development` into it so the work that continues has the
+  release notes and version.
+- The milestone stays `[/]` until every task in it is `[x]` and its last
+  release is made.
+
+# Fixes
+A fix is small unplanned work found outside a milestone branch, such as a
+fault in a release candidate. It should be rare: work that belongs to a
+milestone is a task on that milestone.
+
+- It takes the next number in the task series and one line in `plan.md`.
+  It has no entry in `tasks.md`.
+- It is worked as a task, on a fix branch with `development` as its
+  parent. Its merge needs the user's approval, so a fix is never part of a
+  batch.
+- A fix reaches `staging` only through a release. After the merge, ask the
+  user whether to add a release task for the next release candidate or
+  patch version.
+
+# Release
+A release is a task in the plan, normally the last of its milestone. It is
+worked as a task on a release branch, with `development` as its parent and
+the differences below. It is never part of a batch: each step is made at
+the user's direction.
+
+1. Start once the user has merged into `development` what the release is
+   to hold: the milestone, or the fixes since the last release.
+2. Write the release's entry in `releases.md`, and set the version in the
+   project's version file.
+3. Review. The release branch is not merged until the user has reviewed
+   the release.
+4. After review, make the implementation and context commit and hand over
+   at the Release point. The release task is still `[/]`.
+5. With the user's approval for the merge, make the final commit. It marks
+   the release: the release task `[x]` in `plan.md`, the release's line
+   under its milestone in Current Status in `notes.md`, the milestone
+   `[x]` there when the release completes it, and the one line entry in
+   `merges.md`.
+6. Merge the release branch into `development`, merge `development` into
+   `staging`, and tag the release candidate.
+7. A failed review, or a fault found after tagging, means a new release
+   candidate: a fix, then a new release task added to the plan with the
+   user's word.
+8. Production, with the user's approval and only once the release
+   candidate is accepted on `staging`: merge `staging` into `master` and
+   tag the version.
+
+# Hand Over Points
+At each point, do this workflow's own part, then hand over to each skill
+named that is switched on. That skill defines what it does there.
+
+| Point | When | Hand over to |
+| :-- | :-- | :-- |
+| Start up | At the hand over step of Start Up in `SKILL.md`. | All that are on. |
+| Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
+| Ending a task | After the task's implementation and context commit. | Systems engineering, then documentation. |
+| Merging | When a branch is ready to merge into its parent. | The `engo-forge` skill. |
+| Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
+
+If a setting is `on` and its skill is not available, stop at the hand over
+point and tell the user. Do not do that skill's work in its place.
+
+# Pruning
+Task, feature, fix and release branches are short lived. Prune them when
+the user asks. A good time to offer is when a milestone is complete.
+
+- Asking to prune approves deleting merged branches only, and only this
+  once. An unmerged branch is deleted only when the user confirms it by
+  name: for each, ask whether to merge it first, delete it or keep it.
+- The branch of an unfinished milestone is kept, even when all its commits
+  are in `development`.
+- Before deleting, show the user the merged branches to go, the unmerged
+  ones with what each would lose, and any uncommitted changes.
+- Afterwards, report what was deleted, what was kept and anything that
+  failed.
+
+The commands are in Prune in [git-workflow.md](git-workflow.md).
+
+# Reports
+Keep each short. In a batch, hold the task reports for the end of the
+batch.
+
+- **A task:** what was done and its smoke test, what moved to the README
+  or was deleted from the notes that the user might want back, what each
+  skill handed over to did, what was committed and merged or is waiting
+  for the user's word, and what the next task needs from them to start.
+- **A batch:** each task as above, and why the batch stopped.
