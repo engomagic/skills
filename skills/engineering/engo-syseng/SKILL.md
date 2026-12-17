@@ -1,6 +1,6 @@
 ---
 name: engo-syseng
-description: engo-syseng provides traceability between formal needs, requirements, design, and test specifications, in projects requiring systems engineering rigor, for projects that use the engo-workflow skill. Derives labelled needs from the workflow's need.md, keeps them with the requirements, design and tests in .engomagic/syseng/ at the rigor level set for the project, and links them to the workflow's tasks. Use when writing systems engineering documentation and recording traceability between them, when the <engomagic> settings in the project's AGENTS.md have Systems Engineering ON, when a project has an .engomagic/syseng/ directory, when the engo-workflow skill hands over at start up, planning, ending a task or a release, and when the user asks to turn systems engineering on or to change the rigor level.
+description: engo-syseng provides traceability between formal needs, requirements, design, and test specifications, in projects requiring systems engineering rigor, for projects that use the engo-workflow skill. Derives labelled needs from the workflow's need.md, keeps them with the requirements, design and tests in .engomagic/syseng/ at the rigor level set for the project, and links them to the workflow's tasks. Use when writing systems engineering documentation and recording traceability between them, when the <engomagic> settings in the project's AGENTS.md have syseng set to on, when a project has an .engomagic/syseng/ directory, when the engo-workflow skill hands over at start up, planning, ending a task or a release, and when the user asks to turn systems engineering on or to change the rigor level.
 ---
 
 ENGOMAGIC SYSTEMS ENGINEERING
@@ -25,18 +25,25 @@ that workflow and does not work without it.
 Read from the `<engomagic>` block in the project's `AGENTS.md`, which the
 `engo-workflow` skill creates:
 
-- `Systems Engineering is ON`, under `## Workflow`. This skill is only used
-  when it is `ON`.
-- `Systems Engineering Rigor level is LOW`, under `## Systems Engineering`.
-  The default is `LOW`.
+- `syseng`, `off` or `on`. This skill is only used when it is `on`. The
+  default is `off`.
+- `syseng-rigor`, `low`, `medium` or `high`. This skill's own setting. It
+  is not in the workflow's default block: add the line under `syseng`,
+  with a line above it saying what it does, when the user sets a level.
+  When the line is absent the level is `low`.
+
+```markdown
+Set the systems engineering rigor level to low, medium or high
+- `syseng-rigor`: low
+```
 
 # Rigor Levels
 
 | Level | Description |
 | :-- | :-- |
-| LOW | Requirements and design are not in use. Labelled needs are derived from the workflow's `need.md`, and each is traceable to tests. Documentation is expected. Intended for projects requiring little rigor. |
-| MEDIUM | Needs and requirements in use, and there is systems engineering traceability, test coverage meets the requirements, design is optional and likely sparse, documentation is optional but expected. Intended for most engineering projects. |
-| HIGH | Needs, requirements, design and test in use with full systems engineering traceability. Intended for projects that require a higher level of rigor and traceability for all design decisions. |
+| `low` | Requirements and design are not in use. Labelled needs are derived from the workflow's `need.md`, and each is traceable to tests. Documentation is expected. Intended for projects requiring little rigor. |
+| `medium` | Needs and requirements in use, and there is systems engineering traceability, test coverage meets the requirements, design is optional and likely sparse, documentation is optional but expected. Intended for most engineering projects. |
+| `high` | Needs, requirements, design and test in use with full systems engineering traceability. Intended for projects that require a higher level of rigor and traceability for all design decisions. |
 
 # Owns
 - `.engomagic/syseng/`. The labelled needs, requirements, design and tests

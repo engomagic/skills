@@ -52,9 +52,9 @@ git branch --merged development --format='%(refname:short)'
 git branch -r --merged origin/development --format='%(refname:short)'
 ```
 
-When Feature Branches is `ON`, a task branch whose commits are all in its
-feature branch is merged, and a feature branch not yet merged into
-`development` is unmerged.
+A task branch whose commits are all in its feature branch is merged. A
+feature branch not yet merged into its parent is unmerged, and so is a
+milestone's feature branch not yet merged into `development`.
 
 Check against `staging` and `master` as well before calling a branch
 unmerged. For each unmerged branch, count what would be lost:

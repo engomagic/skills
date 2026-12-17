@@ -3,103 +3,98 @@ Settings
 
 The settings for the Engomagic skills are kept in the project's `AGENTS.md`
 between `<engomagic>` and `</engomagic>` tags. One block holds the settings
-for all the Engomagic skills, each under its own heading.
+for all the Engomagic skills.
 
 # The Default Block
-The default block is in the Settings section of the skill's `SKILL.md`.
-When creating it, copy it exactly.
+The default block is [assets/settings-default.md](../assets/settings-default.md).
+When creating the block, copy that file exactly, tags included.
 
 # Reading The Settings
-- Each setting is one line: the setting's name, then its value as the last
-  word, in capitals.
+- Each setting is one list line: the setting's name in backticks, a colon,
+  then its value. The line above it tells the user what the setting does.
 - A setting that is missing from the block, or has a value that is not one
   of its values, takes its default. Tell the user and do not correct it
   without being asked.
-- An `<engomagic-workflow>` block is from an older version and is not read.
-  If one is found, tell the user and leave it alone.
-- `## Git Workflow` and `## Versions` hold `DEFAULT` or the user's own
-  text, see Overrides. `## Git Workflow` also holds the Feature Branches
-  setting, on a line of its own above it.
-- Other text the user has added inside the block is an instruction for the
-  skill whose heading it is under.
+- Other lines the user has added inside the block, and settings this skill
+  does not list, are left as they are. Another Engomagic skill can keep its
+  own settings in the block.
 
-# Overrides
-`## Git Workflow` and `## Versions` let a project replace parts of this
-skill's version control with its own.
-
-| Heading | `DEFAULT` means | An override can change |
+| Setting | Values | Meaning |
 | :-- | :-- | :-- |
-| `## Git Workflow` | The branches, merge order, task and release flow, and commit and merge messages in [git-workflow.md](git-workflow.md) apply. | Branch names, which branches exist, the merge order, how tasks and releases flow, and the message formats. |
-| `## Versions` | The version numbers and tags in the Versions section of [git-workflow.md](git-workflow.md) apply. | The version number scheme, the tag names, and when a tag is made. |
+| `syseng` | `off`, `on` | `off`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `on`: the `engo-syseng` skill is used. |
+| `doco` | `off`, `on` | `on`: the `engo-doco` skill is used, with `syseng` `on` or `off`. |
+| `forge` | `off`, `on` | `off`: the repo is the only record. `on`: the `engo-forge` skill syncs the context and the branch rules with the forge. |
+| `git-workflow` | `default`, `custom` | `default`: the branches, merges and messages in [git-workflow.md](git-workflow.md) apply. |
+| `project-workflow` | `default`, `custom` | `default`: the planning, task and context steps in [project-workflow.md](project-workflow.md) and [curate-context.md](curate-context.md) apply. |
+| `versions` | `default`, `custom` | `default`: the version numbers and tags in the Versions section of [git-workflow.md](git-workflow.md) apply. |
 
-- When the heading holds anything other than `DEFAULT`, that text is the
-  user's rule and takes precedence over this skill and its references.
-- An override changes only what it states. Everything it does not mention
-  stays as the default.
-- Where an override renames a branch, every file of this skill that names
-  the default branch means the renamed one. This includes the end task,
-  batch and prune procedures.
-- A different depth or branch naming for Feature Branches is written here
-  as an override, in place of `DEFAULT`.
-- The Hard Rules in `SKILL.md` still apply, unless the override changes one
-  in plain words.
-- If an override is unclear, or cannot work with the rest of the workflow,
-  ask the user before any branch, merge or tag is made.
-- Read the overrides before creating a branch, committing, merging, tagging
-  or releasing, and say which are in force in the start up report.
+# Custom Instructions
+`git-workflow`, `project-workflow` and `versions` let a project replace
+parts of this skill with its own. The user sets the value to `custom` and
+writes their instructions on the lines under the setting, inside the
+block:
+
+```markdown
+Set to custom and write custom instructions to vary the git workflow
+- `git-workflow`: custom
+  The production branch is `main`. Fix branches are not used.
+```
+
+- The instructions are the user's rule and take precedence over this skill
+  and its references.
+- They change only what they state. Everything they do not mention stays
+  as the default.
+- Where they rename a branch, every file of this skill that names the
+  default branch means the renamed one. This includes the batch, release
+  and prune procedures.
+- The Hard Rules in `SKILL.md` still apply, unless the instructions change
+  one in plain words.
+- `custom` with no instructions under it is the default. Tell the user.
+- If the instructions are unclear, or cannot work with the rest of the
+  workflow, ask the user before any branch, merge or tag is made.
+- Read them before creating a branch, committing, merging, tagging or
+  releasing, and say which settings are `custom` in the start up report.
 
 # When The Block Is Missing
-During the Start Up Check:
+At start up:
 
 1. If the project has no `AGENTS.md`, create it holding only the block.
    Otherwise add the block at the end of the file. Change nothing else in
    the file.
-2. Use the defaults exactly as in `SKILL.md`.
-3. Tell the user, in the start up report:
-   - That the settings block was added to `AGENTS.md`.
-   - What the defaults mean: the workflow runs on its own with a need,
-     milestones and tasks, there are no requirements and no traceability,
-     no documentation skill is used, and no forge is used so the repo is
-     the only record. The settings under `## Systems Engineering`,
-     `## Documentation` and `## Forge` have no effect while their switch
-     under `## Workflow` is `OFF`. Feature Branches `OFF` means every task
-     branches from `development` and merges back to it. `DEFAULT` under
-     `## Git Workflow` and `## Versions` means this skill's own branches,
-     merges, version numbers and tags are used.
-   - That they change a setting by editing its value in `AGENTS.md`, and
-     that `ON` needs the matching skill to be installed: `engo-syseng`,
-     `engo-doco`, or for External Forge `engo-forge`.
-4. Do not commit the change on its own. It goes in with the next commit.
+2. Tell the user, in the start up report, that the block was added, that
+   every setting is at its default and what that means, and that they
+   change a setting by editing its value in `AGENTS.md`. `on` needs the
+   matching skill to be installed: `engo-syseng`, `engo-doco` or
+   `engo-forge`.
+3. Do not commit the change on its own. It goes in with the next commit.
+
+# Older Blocks
+A block written as headings with lines such as `Systems Engineering is ON`
+or `Feature Branches is OFF`, or an `<engomagic-workflow>` block, is from
+an older version. Do not read settings from it. Tell the user, and offer
+to replace it with the default block with their values carried over.
+Feature Branches has no setting now: features are part of the default git
+workflow.
 
 # Changing A Setting
 The user changes a setting, by editing `AGENTS.md` or by asking. Never
 change one on your own.
 
-- **Systems Engineering to `ON`.** Hand over to the `engo-syseng`
-  skill. It creates `.engomagic/syseng/` and derives its labelled needs
-  from `need.md`. `need.md` is not moved or changed.
-- **Documentation to `ON`.** Hand over to the `engo-doco`
-  skill. It creates `.engomagic/doco/`.
-- **Rigor level.** Hand over to the `engo-syseng` skill.
-- **User Documentation or Engineering Manuals.** Hand over to the
-  `engo-doco` skill.
-- **External Forge to `ON`, or the Forge Location.** Hand over to the
-  `engo-forge` skill.
-- **Feature Branches to `ON`.** New work can be planned as features with
-  nested tasks. A depth or branch naming that is not the default is
-  written as an override. Tasks and branches that already exist are
-  not regrouped under features without the user's word. See Feature
-  Branches in [git-workflow.md](git-workflow.md).
-- **Feature Branches to `OFF`.** Features already in progress are finished
-  on their feature branches. New tasks branch from `development`.
-- **Git Workflow or Versions.** The user writes the override under the
-  heading, or puts `DEFAULT` back. Branches, tags and history that already
-  exist are not changed to match without the user's word.
-- **External Forge to `OFF`.** Stop syncing. Nothing in the repo or on the
-  forge is changed.
-- **Systems Engineering or Documentation to `OFF`.** Stop and ask the user
-  what is to happen to that skill's directory before doing anything.
-  Nothing is deleted or moved back without the user's word.
+- **`syseng` to `on`.** Hand over to the `engo-syseng` skill. It creates
+  `.engomagic/syseng/` and derives its labelled needs from `need.md`.
+  `need.md` is not moved or changed.
+- **`doco` to `on`.** Hand over to the `engo-doco` skill. It creates
+  `.engomagic/doco/`.
+- **`forge` to `on`.** Hand over to the `engo-forge` skill.
+- **`forge` to `off`.** Stop syncing. Nothing in the repo or on the forge
+  is changed.
+- **`syseng` or `doco` to `off`.** Stop and ask the user what is to happen
+  to that skill's directory before doing anything. Nothing is deleted or
+  moved back without the user's word.
+- **`git-workflow`, `project-workflow` or `versions`.** The user writes
+  the instructions under the setting, or puts `default` back. Branches,
+  tags, history and context files that already exist are not changed to
+  match without the user's word.
 
 If the skill being handed to is not available, tell the user and leave the
 project as it is.

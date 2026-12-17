@@ -6,7 +6,7 @@ parent. Its purpose is to leave `notes.md` clean and `plan.md` marked off,
 so the parent branch receives current context and not the working notes of
 the task.
 
-The context update here goes in the task's work and context commit. The
+The context update here goes in the task's context commit. The
 Task Commits, the merge, and the working modes that decide what waits for
 the user are in [git-workflow.md](git-workflow.md).
 
@@ -48,7 +48,7 @@ four places.
   and say so in the report. Do not keep it in its old form.
 
 The headings and format of `notes.md` are in
-[context-files.md](context-files.md).
+[curate-context.md](curate-context.md).
 
 # Plan And Other Files
 - Mark the task `[x]` in `plan.md` when its `Done when` line is met or the
@@ -58,7 +58,7 @@ The headings and format of `notes.md` are in
   carried forward to the milestone that will do it.
 - Do not rewrite task descriptions in `tasks.md`.
 - Split any context file that is now above 500 lines, see File Expansion
-  in [context-files.md](context-files.md).
+  in [curate-context.md](curate-context.md).
 - Read the README top to bottom once. It must still read as one document,
   with nothing stated twice.
 
@@ -69,16 +69,16 @@ The headings and format of `notes.md` are in
 - The build or checks still pass.
 
 # The Commits
-Everything above goes in the work and context commit, with the task's file
-changes. Then follow the Task Commits in
-[git-workflow.md](git-workflow.md): the hand over to the skills that are
-switched on, each with a commit of its own, and the merge notes commit.
-
-In the merge notes commit:
+The task's file changes are the implementation commit. Everything above
+goes in the context commit that follows it. Also in the context commit:
 - Write the entry for this branch in `merges.md`, newest at the top.
 - If this task completes its milestone, every task in it now `[x]` and its
   release included, mark the milestone `[x]` under Current Status in
   `notes.md`.
+
+Then follow the Task Commits in [git-workflow.md](git-workflow.md): the
+hand over to the skills that are switched on, each with a commit of its
+own.
 
 # After the Merge
 Once the merge is done, move straight on to the next task. Pushing waits

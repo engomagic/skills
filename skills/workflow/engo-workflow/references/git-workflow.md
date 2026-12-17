@@ -3,26 +3,64 @@ Git Workflow
 
 The Hard Rules in the skill's `SKILL.md` apply to everything here.
 
-This file is the default. Before using it, read `## Git Workflow` and
-`## Versions` in the project's settings. Where either is not `DEFAULT`, the
-user's text there overrides what is here, see [settings.md](settings.md).
+This file is the default, used when `git-workflow` and `versions` are
+`default` in the settings. Where either is `custom`, the user's
+instructions under that setting override what is here, see
+[settings.md](settings.md).
 
 # Branches
-The branches and the merge order are in the Version Control table in the
-skill's `SKILL.md`.
+Three branches are permanent. Every other branch is short lived. Three
+types start from `development`: a milestone's feature branch, a fix and a
+release. Task branches and nested feature branches start from the feature
+branch of their parent.
 
-- `<id>` is the task or feature number from `.engomagic/plan.md`, `<name>`
-  is a short kebab case name, e.g. `task-12-m2-plan`.
-- All merges are `git merge --no-ff` so each branch shows as one merge
-  commit.
-- Merge commit messages:
-  - `Merge <branch> into <parent>`, for a task, fix or feature branch
-  - `Merge development into staging for vX.Y.Z-rcN`
-  - `Merge staging into master for vX.Y.Z`
-- After a branch is merged it can be deleted with the user's approval.
-  Delete stale branches that have no commits beyond `development` only
-  after asking. To remove all the old branches at once, see
-  [prune.md](prune.md).
+| Branch | From, and merges back into | Purpose |
+| :-- | :-- | :-- |
+| `master` | | Production. Receives merges from `staging` only, tagged `vX.Y.Z`. |
+| `staging` | | Release candidates. Receives merges from `development` only, tagged `vX.Y.Z-rcN`. |
+| `development` | | Integration. Receives milestone, fix and release branches, each with human approval. |
+| `feature-milestone-<n>-<thing>` | `development` | One for each milestone. All the work of the milestone is gathered here. |
+| `feature-<id>-<name>` | Its parent's feature branch | One for each task that has child tasks. |
+| `task-<id>-<name>` | Its parent's feature branch | One for each task with no child tasks. The work is done here. |
+| `fix-<id>-<name>` | `development` | A small unplanned fix. Rare. |
+| `release-task-<id>-<name>` | `development` | The release task of a milestone. |
+
+Merge order: task -> feature -> milestone feature -> development -> staging -> master
+
+- `<n>` is the milestone number. `<thing>` is a short name for the
+  milestone and is optional, `feature-milestone-1` is a complete name. If
+  the user gives the name later, rename the branch only when asked.
+- `<id>` is the number of the task or fix in `.engomagic/plan.md`, and
+  `<name>` is a short kebab case name, e.g. `task-12-uart-driver`,
+  `release-task-14-v0.2.0-rc1`.
+
+## Parents And Children
+The branches mirror the parents and children in `plan.md`, and nothing
+else creates a branch.
+
+- A milestone is the top parent. Its tasks are its children and branch
+  from `feature-milestone-<n>-<thing>`.
+- A task with child tasks is a parent. It has the branch
+  `feature-<id>-<name>`, from its own parent's feature branch, and its
+  children branch from it. This repeats to any depth.
+- A task with no children has a task branch, from its parent's feature
+  branch.
+- The structure grows as the work does. When a task turns out to need
+  child tasks, add them to the plan with the user's word and rename its
+  branch from `task-<id>-<name>` to `feature-<id>-<name>`.
+
+Every merge is `git merge --no-ff`. A feature branch then has one merge
+commit for each child, in which that child's commits can be seen, and the
+merge of the milestone into `development` shows the whole milestone.
+
+Merge commit messages:
+- `Merge <branch> into <parent>`, for a task, feature, fix or release
+  branch
+- `Merge development into staging for vX.Y.Z-rcN`
+- `Merge staging into master for vX.Y.Z`
+
+After a branch is merged it can be deleted with the user's approval. To
+remove all the old branches at once, see [prune.md](prune.md).
 
 # New Repo Setup
 When the repo has only its first branch:
@@ -32,31 +70,34 @@ When the repo has only its first branch:
    approval.
 2. The production branch is `master`. If the repo's branch has another
    name, such as `main`, ask the user whether to rename it or to record the
-   name as an override under `## Git Workflow` in the settings.
+   name as a custom instruction under `git-workflow` in the settings.
 3. Create the branches from it:
    ```sh
    git branch staging master
    git branch development master
+   git branch feature-milestone-1 development
    ```
 4. Set up the context files, see Setting Up A New Project in
-   [context-files.md](context-files.md).
+   [curate-context.md](curate-context.md).
 5. Push the new branches only if the user asks.
 
 # Working Modes
-The two modes, one at a time and batch, are set out in the skill's
-`SKILL.md`. Both follow the Task Flow below and make the same commits and
-merges. One at a time, each commit and each merge into a feature branch or
-`development` waits for the user's word. In a batch they are made without
-asking, see Batch Mode.
+The user chooses how tasks are worked. Both modes make the same commits and
+merges. They differ in what waits for the user.
 
-In both modes, merges into `staging` and `master`, tags and deployment need
-human approval every time.
+| Mode | When | Commits, and merges into a feature branch |
+| :-- | :-- | :-- |
+| One at a time | The default. The user reviews each task. | Each waits for the user's word. |
+| Batch | The user names a set of tasks to be completed. | Made without asking, one task after another, in order. |
+
+In both modes, merges into `development`, `staging` and `master`, tags and
+deployment need human approval every time. They are never part of a batch.
 
 # Task Flow
-The parent is `development`, or the task's feature branch when the task
-belongs to a feature.
+The parent is the feature branch the task belongs to: the milestone's, or
+that of its parent task.
 
-1. Branch from an up to date parent, and mark the task `[/]` in `plan.md`:
+1. Branch from the parent, and mark the task `[/]` in `plan.md`:
    ```sh
    git checkout <parent>
    git checkout -b task-<id>-<name>
@@ -67,7 +108,7 @@ belongs to a feature.
    time, or freely in a batch.
 3. End the task with the Task Commits below, in order.
 4. Merge into the parent:
-   - External Forge `ON`: hand over to the `engo-forge` skill, which follows
+   - `forge` is `on`: hand over to the `engo-forge` skill, which follows
      the forge's merge request rules. Do not merge locally. Once it
      reports the request merged, update the parent from the remote.
    - Otherwise:
@@ -75,8 +116,8 @@ belongs to a feature.
      git checkout <parent>
      git merge --no-ff task-<id>-<name> -m "Merge task-<id>-<name> into <parent>"
      ```
-5. Start the next task's branch from the parent, see After the Merge in
-   [end-task.md](end-task.md).
+5. Start the next task's branch from its parent, see After the Merge in
+   [project-workflow.md](project-workflow.md).
 
 Iterative tasks are driven by the user's notes in real time: make changes
 as directed, commit only when told, and record each decision in `notes.md`
@@ -84,68 +125,72 @@ as you go. The task is complete when the user says so. An iterative task
 is never part of a batch.
 
 ## Task Commits
-Each is a commit of its own, so the merge shows the work, the systems
-engineering and the documentation together and each can be reviewed.
+Each is a commit of its own, so the merge shows the implementation, the
+context and the documentation separately and each can be reviewed.
 
 | Order | Commit | Holds | Message |
 | :-- | :-- | :-- | :-- |
-| 1 | Work and context | The task's file changes, with the context updated as in [end-task.md](end-task.md): the notes cleaned up, the task marked `[x]` in `plan.md`, and the smoke test. | `Task <id>: <summary>` |
-| 2 | Systems engineering | Only when Systems Engineering is `ON`. What the `engo-syseng` skill changes at the hand over. | `Task <id>: systems engineering` |
-| 3 | Documentation | Only when Documentation is `ON`. What the `engo-doco` skill changes at the hand over. | `Task <id>: documentation` |
-| 4 | Merge notes | The task's entry in `merges.md`. When this task completes its milestone, the milestone is marked `[x]` in `notes.md`. | `Task <id>: merge notes` |
+| 1 | Implementation | The task's file changes. | `Task <id>: <summary>` |
+| 2 | Context | The context updated as in [project-workflow.md](project-workflow.md): the notes cleaned up, the task marked `[x]` in `plan.md`, the smoke test, and the task's entry in `merges.md`. | `Task <id>: context` |
+| 3 | Systems engineering | Only when `syseng` is `on`. What the `engo-syseng` skill changes at the hand over. | `Task <id>: systems engineering` |
+| 4 | Documentation | Only when `doco` is `on`. What the `engo-doco` skill changes at the hand over. | `Task <id>: documentation` |
+
+## Ending A Feature
+A feature branch is ended once every child of it is merged into it.
+
+1. Make one context commit on the feature branch. It holds the feature's
+   entry in `merges.md`, which summarises its children's entries, and the
+   parent task marked `[x]` in `plan.md`. The message is
+   `Task <id>: context`, or `Milestone <n>: context` on a milestone's
+   feature branch.
+2. A nested feature merges into its parent's feature branch as in step 4
+   of the Task Flow, and follows the working mode.
+3. A milestone's feature branch waits. Tell the user it is ready and what
+   it holds. The user merges it into `development` when the milestone is
+   ready for release, and it is merged only with their approval:
+   ```sh
+   git checkout development
+   git merge --no-ff feature-milestone-<n>-<thing> -m "Merge feature-milestone-<n>-<thing> into development"
+   ```
+
+Bring a long running feature branch up to date by merging its parent into
+it. Never rebase it.
 
 ## Fix Branches
-A fix is small unplanned work with no task in `plan.md` or `tasks.md`. It
-follows the Task Flow on a `fix-<name>` branch from `development`, with
-`Fix:` in place of `Task <id>:` in the commit messages. Its entry in
-`merges.md` is headed `# Fix: <Title>`, and it has a summary and smoke test
-in `notes.md` like a task.
+A fix is small unplanned work found outside a milestone's feature branch,
+such as a fault in a release candidate. It should be rare: work that
+belongs to a milestone is a task on that milestone's feature branch.
 
-# Feature Branches
-Off by default. It is turned on with `Feature Branches is ON` under
-`## Git Workflow` in the settings.
-
-A feature is a larger piece of work made of several tasks, the same as an
-issue with child issues on a forge. Its tasks reach `development`
-together, through the feature branch: task -> feature -> development.
-
-- **Branches.** `feature-<id>-<name>` from `development`, and each of its
-  tasks from the feature branch. A task with no feature still branches
-  from `development`.
-- **Tasks.** Each follows the Task Flow with the feature branch as its
-  parent, with its own Task Commits and its own entry in `merges.md`.
-- **The feature.** Once every task in it is merged, make one final commit
-  on the feature branch, `Feature <id>: merge notes`. It holds the
-  feature's entry in `merges.md`, which summarises its tasks' entries, the
-  feature marked `[x]` in `plan.md`, and the milestone marked in `notes.md`
-  when the feature completes it. Then merge the feature into `development`
-  as in step 4 of the Task Flow.
-- **Falling behind.** Bring a long running feature branch up to date by
-  merging `development` into it. Never rebase it.
-- **Depth and naming.** By default a feature holds tasks and not other
-  features. A different depth, or different branch names, is written as an
-  override under `## Git Workflow`. Each level works the same way.
-
-How a feature is written in `plan.md` and `tasks.md` is in
-[context-files.md](context-files.md).
+- It takes the next number in the task series and one line in `plan.md`,
+  `Fix <id>: <Title>`. It has no entry in `tasks.md`.
+- It follows the Task Flow on `fix-<id>-<name>` with `development` as its
+  parent, and `Fix <id>:` in place of `Task <id>:` in the commit messages.
+  Its entry in `merges.md` is headed `# Fix <id>: <Title>`.
+- Its merge into `development` needs human approval, so a fix is never
+  part of a batch.
+- A fix reaches `staging` only through a release. After the merge, ask the
+  user whether to add a release task for the next release candidate or
+  patch version, see Release Flow.
 
 # Batch Mode
 The user names a set of tasks to be completed. Do them in order, each one
-through the whole Task Flow: the work, the Task Commits, the merge, and the
-next task's branch. Commits and merges into a feature branch or
-`development` are made without asking. A task is complete when its
+through the whole Task Flow: the work, the Task Commits, the merge into its
+feature branch, and the next task's branch. A nested feature is ended and
+merged into its parent when its last child is. A task is complete when its
 `Done when` line is met.
 
 A batch stops, and the user is told why, when:
 
-- The next task is a release or an iterative task. Neither is ever part of
-  a batch.
+- The next step is a merge into `development`. A batch ends on the
+  milestone's feature branch at the latest.
+- The next task is a release, a fix or an iterative task. None is ever
+  part of a batch.
 - A task fails: its `Done when` line cannot be met or is missing, the
   build or checks break, a Hard Rule would be broken, or there are three
   errors in a row for the same issue. Leave the branch as it is, unmerged.
-- External Forge is `ON` and a merge request is waiting. The batch pauses
-  until the `engo-forge` skill reports the request merged, or reports
-  that it will not merge on its own.
+- `forge` is `on` and a merge request is waiting. The batch pauses until
+  the `engo-forge` skill reports the request merged, or reports that it
+  will not merge on its own.
 
 When the batch ends, report each task: what was done, what was committed
 and merged, and its smoke test.
@@ -157,43 +202,45 @@ keeps the main context small.
 - One task for each subagent, IN ORDER. Never in parallel, each task
   starts from the merge of the one before.
 - The subagent does the task through to its merge, or to its merge request
-  when External Forge is `ON`. It reports what it did and the smoke test,
-  and is ended.
+  when `forge` is `on`. It reports what it did and the smoke test, and is
+  ended.
 - Check the report and the branch, and that the merge is in the parent,
   before starting the next subagent.
 
 # Release Flow
-A release is a task, normally the last of its milestone, e.g.
-`Task 11: Release v0.1.0-rc1` on the branch `task-11-release`. It follows
-the Task Flow with the differences below. It is never part of a batch: it
-is reviewed, and each step is made at the user's direction.
+A release is a task in the plan, normally the last of its milestone, e.g.
+`Task 14: Release v0.2.0-rc1` on the branch `release-task-14-v0.2.0-rc1`.
+It follows the Task Flow with `development` as its parent and the
+differences below. It is never part of a batch: it is reviewed, and each
+step is made at the user's direction.
 
-1. Branch the release task from `development` once every other task in the
-   milestone is merged.
+1. Branch the release task from `development`, once the user has merged
+   into `development` what the release is to hold: the milestone's feature
+   branch, or the fixes since the last release.
 2. The work, on the release branch:
    - Write the release's entry in `.engomagic/releases.md`, see
-     [context-files.md](context-files.md) for the format and what it is
+     [curate-context.md](curate-context.md) for the format and what it is
      built from.
    - Set the version in the project's version file to `X.Y.Z`, without the
      `-rcN`.
 3. Review. The release branch is NOT merged until the user has reviewed the
    release.
-4. After review, make the Task Commits. The work and context commit is
+4. After review, make the Task Commits. The implementation commit is
    `Task <id>: release notes for vX.Y.Z-rcN`. The hand over is the Release
-   point. The merge notes commit marks the milestone `[x]` in `notes.md`
-   when the release completes it.
+   point. The context commit marks the milestone `[x]` in `notes.md` when
+   the release completes it.
 5. With human approval, merge and tag:
    ```sh
    git checkout development
-   git merge --no-ff task-<id>-release -m "Merge task-<id>-release into development"
+   git merge --no-ff release-task-<id>-<name> -m "Merge release-task-<id>-<name> into development"
    git checkout staging
    git merge --no-ff development -m "Merge development into staging for vX.Y.Z-rcN"
    git tag -a vX.Y.Z-rcN -m "vX.Y.Z-rcN <release title>"
    ```
-6. A failed review or a fix after tagging means a new release candidate.
-   Fix on a task or fix branch and merge it to `development`. Then a new
-   release task, added to the plan with the user's word, writes the entry
-   for `vX.Y.Z-rc(N+1)` and follows this flow again.
+6. A failed review or a fault found after tagging means a new release
+   candidate. Fix it on a fix branch and merge that to `development`. Then
+   a new release task, added to the plan with the user's word, writes the
+   entry for `vX.Y.Z-rc(N+1)` and follows this flow again.
 7. Production, with human approval and only once the release candidate has
    been accepted on staging:
    ```sh
@@ -205,13 +252,15 @@ is reviewed, and each step is made at the user's direction.
    written on a release task and reaches `master` through `development` and
    `staging`, the same as for a release candidate.
 
-When External Forge is `ON`, the merges into `staging` and `master` and the
-tags are made through the `engo-forge` skill, which gets the approval on
-the forge.
+When `forge` is `on`, the merges into `development`, `staging` and
+`master` and the tags are made through the `engo-forge` skill, which gets
+the approval on the forge.
 
 ## Versions
 Semantic versions: `v[major].[feature].[patch]`.
 - `staging` tags: `vX.Y.Z-rcN`, `N` starting at 1.
 - `master` tags: `vX.Y.Z`.
 - A milestone usually bumps the feature number. Pre 1.0 the major is 0.
-  Patch is for fixes only.
+- A fix to a release candidate that is not yet on `master` makes the next
+  release candidate. A fix to a version that is on `master` bumps the
+  patch number.

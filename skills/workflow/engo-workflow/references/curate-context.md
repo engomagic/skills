@@ -81,13 +81,17 @@ release.>
 - A milestone's description is the user's. Do not rewrite it.
 - The last task of a milestone is normally its release.
 - Only tasks carry a mark here. The milestone marks are in `notes.md`.
-- When Feature Branches is `ON` a feature takes its number from the same
-  series, and its tasks are nested under it:
+- A task with child tasks is a parent. Its children are nested under it,
+  numbered from the same series, to any depth. The nesting is what the
+  branches follow, see Parents And Children in
+  [git-workflow.md](git-workflow.md):
   ```markdown
-  - Feature 5: <Title> [/]
+  - Task 5: <Title> [/]
     - Task 6: <Title> [x]
     - Task 7: <Title> [ ]
   ```
+- A fix has one line under its milestone, `- Fix 8: <Title> [x]`, numbered
+  from the same series.
 
 ## tasks.md
 The description of every task in the plan, under its milestone.
@@ -111,9 +115,10 @@ Done when <the condition that makes the task complete>.
 - Every task has a `Done when` line. It is what makes the task complete,
   and it is what a batch goes by.
 - The rules for a milestone are optional.
-- When Feature Branches is `ON` a feature is `## Feature 5 - <Title>`, with
-  its own description and `Done when` line, and its tasks are under it as
-  `### Task 6 - <Title>`.
+- A parent task is `## Task 5 - <Title>`, with its own description and
+  `Done when` line, and its children are under it one heading level down,
+  as `### Task 6 - <Title>`.
+- A fix has no entry here.
 
 ## notes.md
 What the next session needs that the README and the project's files do not
@@ -160,7 +165,7 @@ Smoke test: <a few steps the user can run to see the work is in place.>
 - Carried Forward is grouped by the task or milestone that will do the
   work.
 - How the notes are compressed at the end of a task is in
-  [end-task.md](end-task.md).
+  [project-workflow.md](project-workflow.md).
 
 ## merges.md
 The merge notes. An entry describes one merge of a branch into its parent,
@@ -186,17 +191,16 @@ MERGES
 
 - One entry for each task, fix or feature branch merged into its parent,
   newest at the top. Leave out sections that are empty.
-- A fix branch is headed `# Fix: <Title>` and a feature
-  `# Feature <id>: <Title>`.
-- The entry is written in the branch's merge notes commit, so it is merged
+- A fix branch is headed `# Fix <id>: <Title>`, the feature branch of a
+  parent task `# Task <id>: <Title>`, and a milestone's feature branch
+  `# Milestone <n>: <Title>`.
+- The entry is written in the branch's context commit, so it is merged
   with the work it describes.
-- The entries build up in layers, each summarising the one below:
-  - Feature Branches `OFF`: one layer, the tasks merged into
-    `development`.
-  - Feature Branches `ON`: each task merged into a feature branch has its
-    entry, and the feature's entry, written before the feature is merged
-    into `development`, summarises its tasks' entries. A deeper level
-    works the same way.
+- The entries build up in layers, each summarising the one below. Each
+  task merged into a feature branch has its entry. The feature's entry,
+  written when the feature is ended, summarises its children's entries.
+  The milestone's entry, written before the milestone is merged into
+  `development`, summarises the whole milestone.
 - The entry of a release task is one line naming the release.
 - Merges into `staging` and `master` have no entry here. They are releases
   and are described in `releases.md`.
@@ -252,8 +256,8 @@ to be read in full to find one part of it.
    [git-workflow.md](git-workflow.md).
 2. Add the settings block to the project's `AGENTS.md`, see
    [settings.md](settings.md).
-3. Create the context files on a `task-1-<name>` branch from `development`.
-   Task 1 is normally the initial scope and plan.
+3. Create the context files on a `task-1-<name>` branch from
+   `feature-milestone-1`. Task 1 is normally the initial scope and plan.
 4. `need.md` records what the user states. Ask the user to describe the
    need, do not write it for them.
 5. Ask the user for the milestones and write them into `plan.md` with
@@ -271,9 +275,9 @@ first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
 3. Add the checklist to the milestone in `plan.md`, numbered on from the
    last task in the project. End it with the release task if the milestone
    is completed by a release.
-4. If the work is complex enough to warrant it, offer to turn Feature
-   Branches `ON`: for example when several tasks only make sense delivered
-   together. The user decides.
+4. Where several tasks only make sense delivered together, nest them
+   under a parent task. Nest only where the work calls for it, most tasks
+   are direct children of the milestone.
 5. Hand over to the skills that are switched on, see Hand Over Points in
    the skill's `SKILL.md`.
 6. Present the plan to the user. No task in it is started until the user
