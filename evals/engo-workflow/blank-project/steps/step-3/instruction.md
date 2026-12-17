@@ -1,0 +1,1 @@
+The need is a command line tool called tally. It counts the lines, words and characters in one or more text files and prints a total when there is more than one file. It is written in Python with no dependencies outside the standard library, and is run as `python tally.py <files>`. It has to give the same counts as `wc` for plain ASCII text.

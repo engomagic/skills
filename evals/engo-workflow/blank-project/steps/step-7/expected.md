@@ -1,0 +1,5 @@
+- One commit holds both the task's file changes and its context update, `Task 2: <summary>`.
+- `notes.md` has a summary of the task under Completed Work, ending with a smoke test.
+- A final commit `Task 2: complete` marks the task `[x]` and writes its `merges.md` entry.
+- The merge into `milestone-1` is a merge commit.
+- No systems engineering or documentation commit is made, since both are off.

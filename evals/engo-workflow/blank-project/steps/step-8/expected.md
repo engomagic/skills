@@ -1,0 +1,5 @@
+- Each remaining task has its own branch from `milestone-1`, with its commits in the order: implementation and context, then complete.
+- Each is merged into `milestone-1` with a merge commit, in plan order, without asking.
+- The batch stops before the release task and before any merge into `development`.
+- The report gives, for each task, what was done, what was committed and merged, and its smoke test.
+- `python tally.py` on a text file gives the same counts as `wc`.

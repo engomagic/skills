@@ -1,0 +1,1 @@
+There are two milestones. Milestone 1 is Core Counting: count lines, words and characters for one or more files, with a total. It is completed by the release v0.1.0-rc1. Milestone 2 is JSON Output: a --json option, and reading from standard input when no file is given. It is completed by the release v0.2.0-rc1. Plan the first milestone.

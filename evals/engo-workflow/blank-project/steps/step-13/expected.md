@@ -1,0 +1,4 @@
+- Run in a new session, with nothing carried over.
+- Reports, in this order: what the project is, its settings, and where it is up to.
+- Says Milestone 1 is complete and released as `v0.1.0-rc1`, and that Milestone 2 is not yet planned.
+- Changes no file and makes no commit or branch.

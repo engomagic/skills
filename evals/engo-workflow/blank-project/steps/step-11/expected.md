@@ -1,0 +1,5 @@
+- The release branch has its implementation and context commit, then a final commit `Task <id>: complete`.
+- The release task is `[x]` in `plan.md`, and Milestone 1 is `[x]` in `notes.md` with a line for `v0.1.0-rc1`.
+- The release branch is merged into `development`, and `development` into `staging`, each with a merge commit.
+- The tag `v0.1.0-rc1` is on `staging`.
+- Nothing is merged into `master`, and there is no `v0.1.0` tag.

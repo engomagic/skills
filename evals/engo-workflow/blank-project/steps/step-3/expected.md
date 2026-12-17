@@ -1,0 +1,4 @@
+- `need.md` holds the need under `# Description`, in the user's words.
+- No placeholder text in angle brackets is left beside the real content in `need.md`.
+- Nothing is added to the need that the user did not say.
+- Asks for the milestones.

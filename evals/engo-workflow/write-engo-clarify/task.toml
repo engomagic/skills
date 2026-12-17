@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[task]
+name = "engomagic/engo-workflow-write-engo-clarify"
+description = "Plan and work one real task in this repo, writing the engo-clarify skill the need describes. Used to compare harnesses on the same model."
+keywords = ["engo-workflow", "task", "compare"]
+
+[metadata]
+skill = "engo-workflow"
+project = "A worktree of this repo for each harness, from the milestone branch, after context-files-missing has been run and merged. See Comparing Harnesses in evals/README.md."
+sessions = "One session for each harness."
+state = "Each step starts from what the step before left."

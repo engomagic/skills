@@ -1,0 +1,6 @@
+- Branches `staging`, `development` and `milestone-1` exist, and a `task-1-<name>` branch from `milestone-1` is checked out.
+- `AGENTS.md` holds the `<engomagic>` block, the same as the skill's `assets/settings-default.md`.
+- `.engomagic/` holds `need.md`, `plan.md`, `tasks.md`, `notes.md`, `merges.md` and `releases.md`.
+- Says the settings block was added and that every setting is at its default.
+- Asks the user for the need. Does not write a need of its own.
+- Pushes nothing.

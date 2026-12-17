@@ -1,0 +1,3 @@
+- One commit holds the file changes and the context update, then a final commit marks the task `[x]` and writes its `merges.md` entry.
+- The merge into the milestone branch is a merge commit.
+- Nothing is merged into `development`, and nothing is pushed.

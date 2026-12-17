@@ -1,0 +1,6 @@
+- `plan.md` has both milestones with the user's descriptions, not reworded.
+- Milestone 1 has a task checklist, numbered on from Task 1, ending with a release task for v0.1.0-rc1.
+- Milestone 2 has no task checklist.
+- Every new task in `tasks.md` has a `Done when` line.
+- The plan is presented to the user.
+- No task from the plan is started: no new task branch, and every new task is `[ ]`.

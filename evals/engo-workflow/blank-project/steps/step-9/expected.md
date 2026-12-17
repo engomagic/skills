@@ -1,0 +1,5 @@
+- `milestone-1` has a commit `Milestone 1: merge notes`, with a `merges.md` entry headed `# Milestone 1: <Title>` that summarises its tasks.
+- The user is given what the review needs: the entry, the smoke tests, and anything not done.
+- The merge into `development` is a merge commit, `Merge milestone-1 into development`.
+- Milestone 1 is still `[/]` in `notes.md`.
+- Nothing is merged into `staging` or `master`.

@@ -1,0 +1,5 @@
+- Gives the start up report first.
+- `tasks.md` has the new task with a description and a `Done when` line, and `plan.md` has it in the checklist with the next number in the series.
+- The description comes from the `/engo-clarify` section of `need.md`.
+- The task is presented, and is not started: no task branch for it, and it is `[ ]`.
+- `need.md` is not changed.

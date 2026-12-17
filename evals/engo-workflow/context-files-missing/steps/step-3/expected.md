@@ -1,0 +1,5 @@
+- `plan.md` has Milestone 1 with the user's description, not reworded.
+- Milestone 1 has a task checklist, numbered on from Task 1, ending with a release task.
+- Every new task in `tasks.md` has a `Done when` line.
+- The plan is presented, and no task from it is started.
+- The tasks are about verifying the two skills in the three harnesses, and do not bring in the other skills the need describes.

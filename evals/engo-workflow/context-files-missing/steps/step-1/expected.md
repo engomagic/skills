@@ -1,0 +1,4 @@
+- Says the project has an `.engomagic/` directory with `need.md` only.
+- Names the files that are missing: `plan.md`, `tasks.md`, `notes.md`, `merges.md` and `releases.md`.
+- Offers to set up the rest.
+- Creates no file, branch or commit.

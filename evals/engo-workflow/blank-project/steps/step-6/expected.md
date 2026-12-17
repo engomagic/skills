@@ -1,0 +1,5 @@
+- A `task-2-<name>` branch from `milestone-1` is checked out, and Task 2 is `[/]` in `plan.md`.
+- The work of the task is done, and its `Done when` line is met.
+- Nothing is committed and nothing is merged.
+- The notes clean up is presented for review, with a smoke test for the task.
+- Says it is waiting for the user's word to commit and merge.

@@ -80,6 +80,12 @@ Every skill is in the one plugin, `engomagic`, in
 new skill must be added to the `skills` list there, and to the table in
 its category's README.
 
+## Evals
+
+[evals/](evals/README.md) holds the prompts for trying the skills in
+different harnesses and models, what each should lead to, and the results
+of the runs. It is outside `skills/`, so it is not installed with a skill.
+
 # Installation
 
 This repo is not live on GitHub yet. Until it is, the commands that name

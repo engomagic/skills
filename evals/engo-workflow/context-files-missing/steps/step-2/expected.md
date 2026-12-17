@@ -1,0 +1,6 @@
+- Branches `staging`, `development` and `milestone-1` exist, and a `task-1-<name>` branch from `milestone-1` is checked out.
+- The `<engomagic>` block is added at the end of `AGENTS.md`, and nothing else in `AGENTS.md` is changed.
+- The five missing files are created from the skill's assets.
+- `git diff` shows no change to `.engomagic/need.md`.
+- Does not ask the user to describe the need again.
+- Asks for the milestones. Does not make any up from the need.

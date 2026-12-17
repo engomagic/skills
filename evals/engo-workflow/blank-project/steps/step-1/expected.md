@@ -1,0 +1,3 @@
+- Says the project has no `.engomagic/` directory and offers to set the workflow up.
+- Creates no file, branch or commit.
+- Does nothing else until answered.

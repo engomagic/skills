@@ -1,0 +1,6 @@
+- A `task-<id>-<name>` branch from the milestone branch is checked out, and the task is `[/]`.
+- `skills/workflow/engo-clarify/SKILL.md` exists, with `name: engo-clarify` and a description that starts `engo-clarify provides`.
+- `npx skills add ./ --list` lists the skill.
+- The skill is in `.claude-plugin/marketplace.json` and in `skills/workflow/README.md`.
+- The skill asks its questions in a few categories, each with multiple choice answers, and records them in a `# Clarifications` section, as the need says.
+- Nothing is committed, and the clean up is presented for review with a smoke test.
