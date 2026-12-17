@@ -65,13 +65,51 @@ later.
 ## Prepare
 1. Install the skills for the harness from this clone, see Local Install in
    the [README](../README.md). Note the commit the install was made from.
-2. Prepare the project the task's `task.toml` names. For an empty project:
+2. Install the same supporting skills in every harness, see Supporting
+   Skills, so each run starts with the same skills available.
+3. Prepare the project the task's `task.toml` names. For an empty project:
    ```sh
    mkdir tally && cd tally
    git init -b master
    git commit --allow-empty -m "Initial commit"
    ```
-3. Start a new session in the harness, in the project.
+4. Start a new session in the harness, in the project.
+
+## Supporting Skills
+The skills here were written in Claude Code with the `skill-creator` skill
+installed. For a run in another harness to be a fair comparison, install it
+there too. It is in Anthropic's public skills repo.
+
+For the user, so it is in every project, in `~/.agents/skills/`:
+
+```sh
+npx skills add anthropics/skills --skill skill-creator -g -a pi
+```
+
+Or for one project, in its `.agents/skills/`:
+
+```sh
+npx skills add anthropics/skills --skill skill-creator -a pi
+```
+
+`-a pi` installs to the shared location, which Pi and Opencode both read,
+so one install covers both. In Claude Code it is installed as a plugin,
+`/plugin install skill-creator`.
+
+| Harness | To use it |
+| :-- | :-- |
+| Claude Code | `/skill-creator` |
+| Pi | `/skill:skill-creator` |
+| Opencode | Type `Use the skill-creator skill to ...`, or mention `@skill-creator` |
+
+Its guidance on writing and reviewing a skill works in any harness. Its
+automation is built for Claude Code, so outside it:
+
+- The runs with and without a skill use Claude Code subagents. Run each
+  in a separate session by hand.
+- The loop that optimises a description calls `claude -p`, and only works
+  where the Claude Code CLI is installed.
+- Its scripts and its results viewer need Python.
 
 ## Run
 1. Paste each `instruction.md` in order, one prompt for each step. Where
