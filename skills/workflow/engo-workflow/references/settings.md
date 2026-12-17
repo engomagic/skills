@@ -59,7 +59,7 @@ Set to custom and write custom instructions to vary the git workflow
   updated. They can add a file to `.engomagic/` and say what it holds,
   when it is updated and when it leaves, or change how a default file is
   kept. A file they add is part of the context: read it at start up with
-  the others, and do not treat it as stray or from an older version.
+  the others, and do not treat it as stray.
 
 # When The Block Is Missing
 At start up:

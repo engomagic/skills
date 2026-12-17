@@ -2,8 +2,7 @@ Start
 =====
 
 The start up steps for a project that has the workflow are in the skill's
-`SKILL.md`. This file is for a project that does not have it yet, or has
-it from an older version.
+`SKILL.md`. This file is for a project that does not have it yet.
 
 # No .engomagic/ Directory
 The project does not use the workflow yet. Offer to set it up, and do
@@ -32,10 +31,3 @@ nothing else from this skill until the user accepts.
    their descriptions. Plan the first milestone, see Planning A Milestone
    in [project-workflow.md](project-workflow.md).
 6. Carry on from step 2 of Start Up in the skill's `SKILL.md`.
-
-# Older Projects
-A project set up with an earlier version of this workflow can have
-`needs.md` in place of `need.md`, a `tests.md`, or task checklists in
-`notes.md`. Tell the user what differs from the layout in
-[curate-context.md](curate-context.md) and ask before renaming, moving or
-removing anything.
