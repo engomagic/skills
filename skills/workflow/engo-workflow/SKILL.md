@@ -161,7 +161,7 @@ Merge order: task -> feature -> milestone feature -> development -> staging -> m
 - A task with child tasks has a feature branch of its own, which its
   children branch from.
 - The merge of the milestone into `development` is the user's review of
-  the whole milestone: implementation, context, systems engineering and
+  the whole milestone to date: implementation, context, systems engineering and
   documentation in one merge request. A release task branch then takes it
   to `staging`.
 - One at a time is the default: each commit and merge waits for the user's

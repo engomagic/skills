@@ -56,6 +56,11 @@ A task branch whose commits are all in its feature branch is merged. A
 feature branch not yet merged into its parent is unmerged, and so is a
 milestone's feature branch not yet merged into `development`.
 
+A milestone's feature branch can be merged into `development` before the
+milestone is complete, with work still to come on it. If the milestone is
+not `[x]` in `notes.md`, treat its feature branch as unmerged and ask,
+even when all its commits are in `development`.
+
 Check against `staging` and `master` as well before calling a branch
 unmerged. For each unmerged branch, count what would be lost:
 

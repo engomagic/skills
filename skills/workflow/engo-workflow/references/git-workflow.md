@@ -59,7 +59,8 @@ Merge commit messages:
 - `Merge development into staging for vX.Y.Z-rcN`
 - `Merge staging into master for vX.Y.Z`
 
-After a branch is merged it can be deleted with the user's approval. To
+After a branch is merged it can be deleted with the user's approval,
+except a milestone's feature branch that still has work to come. To
 remove all the old branches at once, see [prune.md](prune.md).
 
 # New Repo Setup
@@ -169,7 +170,9 @@ A feature branch is ended once every child of it is merged into it.
    milestone is marked complete by its release.
 2. A nested feature merges into its parent's feature branch as in step 4
    of the Task Flow, and follows the working mode.
-3. A milestone's feature branch waits for the Milestone Review below.
+3. A milestone's feature branch waits for the Milestone Review below. It
+   can also be merged before every child is merged, see Merging Before
+   The Milestone Is Complete.
 
 Bring a long running feature branch up to date by merging its parent into
 it. Never rebase it.
@@ -200,6 +203,28 @@ The merge is made only with the user's approval:
 git checkout development
 git merge --no-ff feature-milestone-<n>-<thing> -m "Merge feature-milestone-<n>-<thing> into development"
 ```
+
+### Merging Before The Milestone Is Complete
+A milestone does not have to be complete to be merged. The user can ask
+for its feature branch to be merged into `development` while features and
+tasks of the milestone are still in progress, so that what is finished can
+be released without waiting for the rest. Long running features are the
+usual reason. The milestone's feature branch is then merged more than
+once, and each merge is a Milestone Review of its own.
+
+- Only what is merged into the milestone's feature branch goes out.
+  Features and tasks still on their own branches stay there and are
+  merged later. Tell the user which are included and which are not.
+- Make the `Milestone <n>: merge notes` commit before each merge. Its
+  entry in `merges.md` covers what has been merged into the feature branch
+  since the last merge into `development`.
+- The milestone's feature branch is kept after the merge and work carries
+  on from it. Do not delete or prune it until the milestone is complete.
+- After a release, merge `development` into the milestone's feature
+  branch, so the work that continues has the release notes and version.
+- A release made from such a merge does not complete the milestone. The
+  milestone stays `[/]` until every task in it is `[x]` and its last
+  release is made.
 
 This is the point a forge is expected to be used. When `forge` is `on`,
 the `engo-forge` skill opens the merge request on the forge, and the
