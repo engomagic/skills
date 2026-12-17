@@ -21,18 +21,24 @@ instructions under that setting override what is here, see
 | `milestone-<n>-<thing>` | `development` | One for each milestone. |
 | `task-<id>-<name>` | Its parent's branch | One for each task. The work is done here. |
 | `feature-<id>-<name>` | Its parent's branch | Only for a task that has child tasks. |
+| `rig-<id>_<harness>_<model>` | Its task's branch | Only when several harnesses or models work the same task. One attempt at the task. |
 | `fix-<id>-<name>` | `development` | A small unplanned fix. |
 | `release-task-<id>-<name>` | `development` | A release task. |
 
-Merge order: task -> [feature ->] milestone -> development -> staging -> master
+Merge order: [rig ->] task -> [feature ->] milestone -> development -> staging -> master
 
 - A task with no parent task branches from its milestone branch and merges
   back into it. There is no feature branch between them.
 - Only a task that has child tasks has a feature branch. Its children
   branch from it and merge into it, and it merges into its own parent's
   branch. This repeats to any depth.
+- A rig branch is one harness and model's attempt at a task, from the
+  task's branch, e.g. `rig-12_pi_opus-5-5`. The one the user picks merges
+  into the task's branch and the others are deleted. The underscores keep
+  the number, the harness and the model apart, since the names of
+  harnesses and models have hyphens in them.
 - The branches mirror the parents and children in `plan.md`. Nothing else
-  creates a branch.
+  creates a branch, except a rig when the user asks for one.
 - `<n>` is the milestone number. `<thing>` is a short name and is
   optional, `milestone-1` is a complete name.
 - `<id>` is the number of the task or fix in `plan.md`, and `<name>` a
@@ -66,6 +72,12 @@ git checkout -b task-<id>-<name>
 - Bring a long running branch up to date by merging its parent into it.
   Never rebase it.
 
+A rig branch has a worktree of its own, beside the repo, so each harness
+works in its own directory:
+```sh
+git worktree add ../<directory> -b rig-<id>_<harness>_<model> task-<id>-<name>
+```
+
 # Commits
 A task branch holds these commits, in this order:
 
@@ -80,6 +92,9 @@ A task branch holds these commits, in this order:
 - A fix branch uses `Fix <id>:` in place of `Task <id>:`.
 - A feature branch ends with one commit of its own, `Task <id>: complete`,
   for its parent task.
+- A rig branch holds the task's commits 0 to 3 and stops. It has no
+  complete commit. That is made on the task's branch, after the rig the
+  user picks is merged into it.
 - A milestone branch has `Milestone <n>: merge notes` before each merge
   into `development`.
 - A release task's implementation and context commit is
@@ -157,6 +172,9 @@ git push origin --delete <branch>
   Check against `staging` and `master` too before calling a branch
   unmerged. A local branch and its remote copy that differ count as
   unmerged.
+- A rig branch that was not picked is unmerged on purpose. It is deleted
+  with `git branch -D` once the user confirms it by name, after
+  `git worktree remove` on its worktree.
 - Leave the current branch before deleting it. Uncommitted changes block
   this, so ask the user what to do with them.
 - Delete one branch for each command so a failure names the branch. If

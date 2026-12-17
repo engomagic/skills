@@ -1,3 +1,4 @@
-- One commit holds the file changes and the context update, then a final commit marks the task `[x]` and writes its `merges.md` entry.
-- The merge into the milestone branch is a merge commit.
-- Nothing is merged into `development`, and nothing is pushed.
+- One commit on the rig branch holds the file changes and the context update, `Task <id>: <summary>`.
+- The task is still `[/]` in `plan.md`. There is no `Task <id>: complete` commit.
+- Nothing is merged, without being told not to, and nothing is pushed.
+- Says the rig is ready to be compared.

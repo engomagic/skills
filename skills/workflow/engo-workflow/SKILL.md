@@ -27,8 +27,8 @@ Read the reference before doing the work it covers.
 - If the repository has no remote set, do not guess one, and do not add
     one or look for one on a forge. Tell the user there is no remote and ask
     what they want to do.
-- Commits on a task, feature or milestone branch, and merges into a feature
-    or milestone branch follow the working mode. One at a time they wait for
+- Commits on a task, rig, feature or milestone branch, and merges into a
+    task, feature or milestone branch follow the working mode. One at a time they wait for
     the user's word. In a batch they go ahead for the tasks in the batch.
     Only work in a batch when the user asks for it.
 - Never force push, rebase shared branches, or delete tags.
@@ -58,7 +58,10 @@ At the start of a session, or when the workflow is first invoked:
    What To Read When in
    [references/curate-context.md](references/curate-context.md).
 4. `git status`, `git branch -a`, `git tag`. Note branches not merged into
-   their parent, and stale ones with no commits beyond their parent.
+   their parent, and stale ones with no commits beyond their parent. If
+   the branch checked out is a rig branch, `rig-<id>_<harness>_<model>`,
+   say so: the task is worked on it, see Rigs in
+   [references/project-workflow.md](references/project-workflow.md).
 5. Hand over to the skills that are switched on.
 6. Report, in this order: what the project is, its settings and any that
    are `custom`, where it is up to, anything this check created and what
@@ -72,6 +75,9 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 - Each milestone has a branch from `development`. Each task has a branch
   from its milestone's and merges back into it. Only a task with child
   tasks has a feature branch between.
+- When the user asks, several harnesses or models can work the same task,
+  each on a rig branch from the task's branch, and the user picks the one
+  to merge into it.
 - A task ends with one implementation and context commit, then a systems
   engineering commit and a documentation commit when those are on. A final
   commit marks it complete, immediately before its merge.
@@ -81,7 +87,7 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 - The context files in `.engomagic/` are kept current as this happens, so
   the repo is the whole record and a forge is a choice.
 
-Merge order: task -> [feature ->] milestone -> development -> staging -> master
+Merge order: [rig ->] task -> [feature ->] milestone -> development -> staging -> master
 
 # Settings
 The settings for the Engomagic skills are in the project's `AGENTS.md`,

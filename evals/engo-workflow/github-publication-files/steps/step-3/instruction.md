@@ -1,1 +1,1 @@
-Commit and merge it.
+Commit it.

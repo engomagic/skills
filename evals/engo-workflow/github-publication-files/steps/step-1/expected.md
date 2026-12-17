@@ -3,4 +3,5 @@
 - The task names the files it will add.
 - Asks which licence to use. Does not choose one itself.
 - The task is presented, and is not started: no task branch for it, and it is `[ ]`.
+- Run once, on the milestone branch, and not for each harness and model.
 - `need.md` is not changed.

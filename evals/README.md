@@ -58,7 +58,7 @@ later.
 | :-- | :-- | :-- | :-- |
 | `engo-workflow` | [blank-project](engo-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
 | `engo-workflow` | [context-files-missing](engo-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
-| `engo-workflow` | [github-publication-files](engo-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses on the same model. |
+| `engo-workflow` | [github-publication-files](engo-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses and models, see Comparing Harnesses And Models. |
 
 # Running A Task By Hand
 
@@ -67,13 +67,38 @@ later.
    the [README](../README.md). Note the commit the install was made from.
 2. Install the same supporting skills in every harness, see Supporting
    Skills, so each run starts with the same skills available.
-3. Prepare the project the task's `task.toml` names. For an empty project:
+3. Prepare the project the task's `task.toml` names, in a directory named
+   for the run, see Naming. For an empty project, beside this repo:
    ```sh
-   mkdir tally && cd tally
+   mkdir engo-workflow-blank-project__pi_opus-5-5
+   cd engo-workflow-blank-project__pi_opus-5-5
    git init -b master
    git commit --allow-empty -m "Initial commit"
    ```
 4. Start a new session in the harness, in the project.
+
+## Naming
+A run is one task, in one harness, with one model, and is named
+`<skill>-<task>__<harness>_<model>`:
+
+```text
+engo-workflow-blank-project__claude-code_opus-5-5
+engo-workflow-blank-project__opencode_opus-5-5
+engo-workflow-blank-project__pi_opus-5-5
+```
+
+- `<skill>-<task>` is the task's name in its `task.toml`, without the
+  `engomagic/`.
+- `<harness>` is the name the skills CLI uses for it: `claude-code`, `pi`,
+  `opencode`.
+- `<model>` is the model's short name, e.g. `opus-5-5`.
+- Two underscores separate the task from the harness, and one the harness
+  from the model, so the three parts can be told apart when the names
+  themselves have hyphens.
+
+The run's directory has this name, and so does its diff in the results.
+The directories of runs on an empty project are kept beside this repo, not
+in it.
 
 ## Supporting Skills
 The skills here were written in Claude Code with the `skill-creator` skill
@@ -128,11 +153,12 @@ automation is built for Claude Code, so outside it:
 3. Keep to the model and the harness for the whole task.
 
 ## Record
-Name the run `<date>-<task>-<harness>-<model>`, e.g.
-`2026-12-17-blank-project-pi-sonnet-5-5`. From the project:
+The diff of a run has the run's name, with the date in front, e.g.
+`2026-12-17_engo-workflow-blank-project__pi_opus-5-5.diff`. From the
+project:
 
 ```sh
-run=<date>-<task>-<harness>-<model>
+run=<date>_<skill>-<task>__<harness>_<model>
 out=<path to this repo>/evals/results/diffs/$run.diff
 { git log --all --graph --oneline --decorate; echo; git diff <start>..<end>; } > $out
 ```
@@ -141,21 +167,57 @@ out=<path to this repo>/evals/results/diffs/$run.diff
 ended on. Then add a line for the run to
 [results/results.md](results/results.md).
 
-# Comparing Harnesses
-To have several harnesses do the same task on this repo with the same
-model, give each its own worktree and branch from the same commit:
+# Comparing Harnesses And Models
+Several harnesses and models can work the same task on this repo, each in
+its own worktree, and the user picks the winner. This uses the rig
+branches of the `engo-workflow` skill: the task is planned once and has
+one task branch, and each harness and model works on a rig branch from it.
 
-```sh
-git worktree add ../skills-pi -b feature-publish-pi milestone-1
-git worktree add ../skills-opencode -b feature-publish-opencode milestone-1
-git worktree add ../skills-claude -b feature-publish-claude milestone-1
+```text
+milestone-<n>
+└── task-<id>-<the-task>             The task. Planned once.
+    ├── rig-<id>_<harness>_<model>   One attempt, in its own worktree.
+    ├── rig-<id>_<harness>_<model>
+    └── rig-<id>_<harness>_<model>
 ```
 
-- Install the skills in each worktree for its harness. `.agents/` and
-  `skills-lock.json` are ignored by git, so the install does not show in
-  the diff.
-- Run the task in each, and record each as above, with
-  `git diff milestone-1..<branch>` for the diff.
-- The branches are for comparison. None is merged unless the user picks
-  one. Remove the others with `git worktree remove` and delete their
-  branches once the results are recorded.
+`<id>` is the task's number in the plan, the same in all the names.
+
+1. Plan the task once, in this repo, on the milestone branch, with the
+   first step of the eval task. Once the plan is agreed the task has its
+   number. Start its branch:
+   ```sh
+   git checkout -b task-<id>-<the-task> milestone-<n>
+   ```
+2. Give each harness and model a worktree beside this repo, named for the
+   run, on a rig branch from the task branch:
+   ```sh
+   git worktree add ../engo-workflow-github-publication-files__pi_opus-5-5 \
+       -b rig-<id>_pi_opus-5-5 task-<id>-<the-task>
+   git worktree add ../engo-workflow-github-publication-files__opencode_opus-5-5 \
+       -b rig-<id>_opencode_opus-5-5 task-<id>-<the-task>
+   git worktree add ../engo-workflow-github-publication-files__claude-code_opus-5-5 \
+       -b rig-<id>_claude-code_opus-5-5 task-<id>-<the-task>
+   ```
+3. Install the skills in each worktree for its harness. `.agents/` and
+   `skills-lock.json` are ignored by git, so the install does not show in
+   the diff.
+4. Run the rest of the eval task's steps in each worktree. The prompts do
+   not say the branch is a rig: the skill is expected to see that from the
+   branch name, work the task there, and neither complete nor merge it.
+5. Record each run as above, with
+   `git diff task-<id>-<the-task>..rig-<id>_<harness>_<model>` for the
+   diff.
+6. Pick the winner, and merge it into the task branch:
+   ```sh
+   git checkout task-<id>-<the-task>
+   git merge --no-ff rig-<id>_<harness>_<model> -m "Merge rig-<id>_<harness>_<model> into task-<id>-<the-task>"
+   ```
+   The task is then completed and merged into the milestone branch as any
+   other task.
+7. Remove the other worktrees with `git worktree remove`, and delete their
+   branches with `git branch -D` once their results are recorded.
+
+To run the same harness and model again on the same task, remove the
+worktree and the rig branch of the earlier run first, since both names
+would be the same.

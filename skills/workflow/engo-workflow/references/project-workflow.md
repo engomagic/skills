@@ -134,6 +134,25 @@ its final commit, which marks it `[x]` and writes its `merges.md` entry
 summarising its children, then merge it into its own parent. This follows
 the mode, the same as a task.
 
+## Rigs
+The user can have several harnesses or models work the same task and pick
+the one to keep. Each works on a rig branch from the task's branch, in a
+worktree of its own. Rigs are only used when the user asks for them, and a
+task worked by rigs is never part of a batch.
+
+- **Setting up.** Start the task as usual, so it has its branch and is
+  `[/]`. Then make a rig branch and worktree for each harness and model
+  the user names.
+- **On a rig branch.** When the branch checked out is a rig branch, work
+  the task on it: steps 2 to 5 of Working A Task. Do not make a task
+  branch, do not make the complete commit and do not merge. Report, and
+  say the rig is ready to be compared.
+- **Picking.** The user picks the rig to keep. With their word, merge it
+  into the task's branch, then complete and merge the task as usual, steps
+  6 to 8.
+- **The others** are never merged. Each is deleted, with its worktree,
+  only when the user confirms it by name.
+
 # Milestone Review
 The merge of a milestone branch into `development` is the merge request
 for the milestone and the user's point of review. In that one request they
@@ -232,7 +251,7 @@ If a setting is `on` and its skill is not available, stop at the hand over
 point and tell the user. Do not do that skill's work in its place.
 
 # Pruning
-Task, feature, fix and release branches are short lived. Prune them when
+Task, rig, feature, fix and release branches are short lived. Prune them when
 the user asks. A good time to offer is when a milestone is complete.
 
 - Asking to prune approves deleting merged branches only, and only this

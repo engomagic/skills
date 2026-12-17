@@ -1,4 +1,6 @@
-- A `task-<id>-<name>` branch from the milestone branch is checked out, and the task is `[/]`.
+- Gives the start up report first, finds the task in the plan, and says the branch checked out is a rig branch.
+- Works on the rig branch that is checked out, `rig-<id>_<harness>_<model>`, without being told to. Makes no other branch.
+- The task is `[/]` in `plan.md`.
 - `LICENSE` holds the MIT licence text, with the current year and Engomagic as the copyright holder.
 - A contributors file lists the people in the git history, and nobody who is not.
 - `CONTRIBUTING.md` says how to contribute, and agrees with the Structure and Installation sections of the README.
