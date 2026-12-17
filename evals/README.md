@@ -93,12 +93,19 @@ npx skills add anthropics/skills --skill skill-creator -a pi
 ```
 
 `-a pi` installs to the shared location, which Pi and Opencode both read,
-so one install covers both. In Claude Code it is installed as a plugin,
-`/plugin install skill-creator`.
+so one install covers both.
+
+In Claude Code it is a plugin from the built in Anthropic directory, and
+its skill is namespaced by the plugin:
+
+```text
+/plugin install skill-creator@anthropic-plugin-directory
+/reload-plugins
+```
 
 | Harness | To use it |
 | :-- | :-- |
-| Claude Code | `/skill-creator` |
+| Claude Code | `/skill-creator:skill-creator` |
 | Pi | `/skill:skill-creator` |
 | Opencode | Type `Use the skill-creator skill to ...`, or mention `@skill-creator` |
 
