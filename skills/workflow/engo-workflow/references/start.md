@@ -17,11 +17,11 @@ nothing else from this skill until the user accepts.
 
 # Setting Up A New Project
 
-1. Set up the branches first, see New Repo Setup in
+1. Set up the branches first, see New Repo in
    [git-workflow.md](git-workflow.md).
 2. Add the settings block to the project's `AGENTS.md`, see
    [settings.md](settings.md).
-3. On a `task-1-<name>` branch from `feature-milestone-1`, create
+3. On a `task-1-<name>` branch from `milestone-1`, create
    `.engomagic/` and copy into it the context files from this skill's
    `assets/` directory: `need.md`, `plan.md`, `tasks.md`, `notes.md`,
    `merges.md` and `releases.md`. Task 1 is normally the initial scope and
@@ -30,7 +30,7 @@ nothing else from this skill until the user accepts.
    need, do not write it for them.
 5. Ask the user for the milestones and write them into `plan.md` with
    their descriptions. Plan the first milestone, see Planning A Milestone
-   in [curate-context.md](curate-context.md).
+   in [project-workflow.md](project-workflow.md).
 6. Carry on from step 2 of Start Up in the skill's `SKILL.md`.
 
 # Older Projects

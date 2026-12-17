@@ -17,15 +17,6 @@ notes hold what the next session needs that the README does not say.
   from before the workflow was set up. The user is to say which task
   commits them.
 
-## engo-workflow restructure
-- The user is reviewing `references/curate-context.md` and may have
-  further notes on it.
-- When that review is done, revisit the `Read @need.md` and
-  `Read @notes.md` lines dropped from the `plan.md` asset, and make sure
-  what they did is captured in the skill.
-- Then identify what in `curate-context.md` belongs to the project
-  workflow and not to curating the context.
-
 # Decisions
 - Skills are named `engo` and `engo-<thing>` as `need.md` says:
   `engo-workflow`, `engo-syseng`, `engo-doco`. Documentation is kept in
