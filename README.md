@@ -92,9 +92,10 @@ There are two ways to install:
   by the plugin, e.g. `/engomagic:engo-workflow`.
 - **The [skills](https://github.com/vercel-labs/skills) CLI.** Installs
   individual skills into any supported harness. Needs Node.js 22.20 or
-  later. The commands below install the `engo` entry point and the
-  `engo-workflow` skill it starts, add the names of any others wanted.
-  Skills are installed by name only, so a skill of the same name from
+  later. The commands below install every skill, with `--skill '*'`. To
+  install only some, name them instead, e.g. `--skill engo engo-workflow`
+  for the entry point and the workflow it starts. Skills are installed by
+  name only, so a skill of the same name from
   another source is overwritten.
 
 After installing, start a new session in the harness and run `/engo`. In a
@@ -115,11 +116,13 @@ to install for each harness in turn.
 | Hermes | Yes, once the project's skills are trusted | Only when added to its config |
 | Claude Code | No, it uses `.claude/skills/` | No, it uses `~/.claude/skills/` |
 
-Installing for `pi` puts the skills in the shared location:
+The skills CLI has no harness name for the shared location itself. `pi` is
+used because Pi's own location is the shared one, at both levels, so
+installing for `pi` puts the skills there for every harness in the table:
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a pi        # .agents/skills/ of the project
-npx skills add engomagic/skills --skill engo engo-workflow -g -a pi     # ~/.agents/skills/ for the user
+npx skills add engomagic/skills --skill '*' -a pi        # .agents/skills/ of the project
+npx skills add engomagic/skills --skill '*' -g -a pi     # ~/.agents/skills/ for the user
 ```
 
 For Hermes to read the user wide location, add it to
@@ -154,19 +157,19 @@ Or with the skills CLI, into `.claude/skills/` of the current project,
 where the entry point is `/engo`:
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a claude-code
+npx skills add engomagic/skills --skill '*' -a claude-code
 ```
 
 ## Cursor
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a cursor
+npx skills add engomagic/skills --skill '*' -a cursor
 ```
 
 ## Pi
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a pi
+npx skills add engomagic/skills --skill '*' -a pi
 ```
 
 Pi reads `.agents/skills/` from the working directory up to the root of
@@ -176,7 +179,7 @@ command, so the entry point is `/skill:engo`.
 ## Opencode
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a opencode
+npx skills add engomagic/skills --skill '*' -a opencode
 ```
 
 Opencode reads `.agents/skills/` and `.claude/skills/` in the project, and
@@ -184,10 +187,27 @@ Opencode reads `.agents/skills/` and `.claude/skills/` in the project, and
 own `.opencode/skills/` and `~/.config/opencode/skills/`. Its own
 locations take precedence when a skill is in both.
 
+Opencode does not make a skill into a command, so `/engo` is not
+recognised on its own. Start the workflow in either of these ways:
+
+- Type the request in the prompt: `Run the engo skill`, or mention the
+  skill as `@engo`.
+- Add a command that does it. Put this in `.opencode/commands/engo.md` for
+  the project, or `~/.config/opencode/commands/engo.md` for the user, and
+  `/engo` then works:
+
+  ```markdown
+  ---
+  description: Start the Engomagic workflow
+  ---
+
+  Run the engo skill. $ARGUMENTS
+  ```
+
 ## Hermes
 
 ```sh
-npx skills add engomagic/skills --skill engo engo-workflow -a hermes-agent
+npx skills add engomagic/skills --skill '*' -a hermes-agent
 ```
 
 Hermes keeps its skills in `~/.hermes/skills/`. In a project it reads
@@ -209,9 +229,9 @@ for the full list.
 
 ```sh
 npx skills add engomagic/skills --list                  # List the skills, install nothing
-npx skills add engomagic/skills --skill '*' -a codex    # Every skill, one harness
+npx skills add engomagic/skills --skill engo engo-workflow -a codex   # Only the skills named
 npx skills add engomagic/skills -a cursor opencode      # Several harnesses, asks which skills
-npx skills add engomagic/skills --skill engo engo-workflow -g -a pi   # User wide, not the project
+npx skills add engomagic/skills --skill '*' -g -a pi   # User wide, not the project
 npx skills list                                         # What is installed in the project
 npx skills list -g                                      # What is installed for the user
 npx skills update                                       # Update installed skills
@@ -256,8 +276,8 @@ With the skills CLI, pass the path to the clone instead of
 
 ```sh
 npx skills add ./skills --list
-npx skills add ./skills --skill engo engo-workflow -a claude-code
-npx skills add ./skills --skill '*' -g -a pi      # Every skill, user wide, in the shared location
+npx skills add ./skills --skill '*' -a claude-code
+npx skills add ./skills --skill '*' -g -a pi      # User wide, in the shared ~/.agents/skills/
 ```
 
 As a Claude Code plugin, add the clone as a marketplace by its path, then
