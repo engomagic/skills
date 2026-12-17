@@ -24,13 +24,14 @@ When creating the block, copy that file exactly, tags included.
 | `syseng` | `off`, `on` | `off`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `on`: the `engo-syseng` skill is used. |
 | `doco` | `off`, `on` | `on`: the `engo-doco` skill is used, with `syseng` `on` or `off`. |
 | `forge` | `off`, `on` | `off`: the repo is the only record. `on`: the `engo-forge` skill syncs the context and the branch rules with the forge. |
+| `curate-context` | `default`, `custom` | `default`: the context files, their formats and when they are updated, in [curate-context.md](curate-context.md), apply. |
 | `git-workflow` | `default`, `custom` | `default`: the branches, merges and messages in [git-workflow.md](git-workflow.md) apply. |
-| `project-workflow` | `default`, `custom` | `default`: the planning, task and context steps in [project-workflow.md](project-workflow.md) and [curate-context.md](curate-context.md) apply. |
+| `project-workflow` | `default`, `custom` | `default`: the planning and task steps in [project-workflow.md](project-workflow.md) apply. |
 | `versions` | `default`, `custom` | `default`: the version numbers and tags in the Versions section of [git-workflow.md](git-workflow.md) apply. |
 
 # Custom Instructions
-`git-workflow`, `project-workflow` and `versions` let a project replace
-parts of this skill with its own. The user sets the value to `custom` and
+`curate-context`, `git-workflow`, `project-workflow` and `versions` let a
+project replace parts of this skill with its own. The user sets the value to `custom` and
 writes their instructions on the lines under the setting, inside the
 block:
 
@@ -54,6 +55,11 @@ Set to custom and write custom instructions to vary the git workflow
   workflow, ask the user before any branch, merge or tag is made.
 - Read them before creating a branch, committing, merging, tagging or
   releasing, and say which settings are `custom` in the start up report.
+- `curate-context` instructions are read before the context is read or
+  updated. They can add a file to `.engomagic/` and say what it holds,
+  when it is updated and when it leaves, or change how a default file is
+  kept. A file they add is part of the context: read it at start up with
+  the others, and do not treat it as stray or from an older version.
 
 # When The Block Is Missing
 At start up:
@@ -91,7 +97,8 @@ change one on your own.
 - **`syseng` or `doco` to `off`.** Stop and ask the user what is to happen
   to that skill's directory before doing anything. Nothing is deleted or
   moved back without the user's word.
-- **`git-workflow`, `project-workflow` or `versions`.** The user writes
+- **`curate-context`, `git-workflow`, `project-workflow` or `versions`.**
+  The user writes
   the instructions under the setting, or puts `default` back. Branches,
   tags, history and context files that already exist are not changed to
   match without the user's word.

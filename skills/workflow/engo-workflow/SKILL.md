@@ -10,7 +10,7 @@ ENGOMAGIC WORKFLOW
 
 - [references/start.md](references/start.md) : Use when the project has no .engomagic/ directory, to offer and set up the workflow for the first time, or when its context files are from an older version.
 - [references/settings.md](references/settings.md) : Use when the <engomagic> settings block in the AGENTS.md file is missing or from an older version, when a setting is custom, and to create or change the settings. The default settings are in [assets/settings-default.md](assets/settings-default.md).
-- [references/curate-context.md](references/curate-context.md) : Use when reading, updating or creating the local context files in .engomagic/
+- [references/curate-context.md](references/curate-context.md) : Use when reading, updating or creating the local context files in .engomagic/, as varied by the curate-context setting when it is custom.
 - [references/git-workflow.md](references/git-workflow.md) : Use when committing, creating or merging branches, working a batch of tasks, applying tags, and managing releases.
 - [references/prune.md](references/prune.md) : Use when the user asks to prune or clean up old branches.
 - [references/project-workflow.md](references/project-workflow.md) : Use when using this workflow, to know when to curate content, manage commits, and manage the project plan and tasks, and how to proceed with work in this project.
@@ -52,7 +52,7 @@ At the start of a session, or when the workflow is first invoked:
    `AGENTS.md` and this skill disagree, `AGENTS.md` wins. If the block is
    missing, see [references/settings.md](references/settings.md).
 3. Read the README, `plan.md` and `notes.md` for the current milestone
-   and task.
+   and task, and any file the `curate-context` instructions add.
 4. `git status`, `git branch -a`, `git tag`. Note branches not merged into
    their parent, and stale ones with no commits beyond their parent.
 5. Hand over to the skills that are switched on, see Hand Over Points.
@@ -81,6 +81,7 @@ between `<engomagic>` and `</engomagic>` tags. The default block is
 | `syseng` | `off` | `on`: the `engo-syseng` skill is used. |
 | `doco` | `off` | `on`: the `engo-doco` skill is used. |
 | `forge` | `off` | `on`: the `engo-forge` skill is used. |
+| `curate-context` | `default` | `custom`: the user's instructions under the setting add to or override how the context is curated. |
 | `git-workflow` | `default` | `custom`: the user's instructions under the setting override the git workflow. |
 | `project-workflow` | `default` | `custom`: the user's instructions under the setting override the project workflow. |
 | `versions` | `default` | `custom`: the user's instructions under the setting override the version numbers and tags. |
@@ -118,6 +119,11 @@ committed with the project, and are up to date when a task's commits are
 made. Status marks: `[ ]` not started, `[/]` in progress, `[x]` complete.
 The format of each file is in
 [references/curate-context.md](references/curate-context.md).
+
+This is the default. When `curate-context` is `custom`, the user's
+instructions under that setting add to it or change it, such as another
+file kept in `.engomagic/`. Read them before reading or updating the
+context.
 
 | File | Holds | Update when |
 | :-- | :-- | :-- |

@@ -5,6 +5,10 @@ When each file is updated is in the Context Files table in the skill's
 `SKILL.md`. This file has the layout, the format of each file, and
 planning. Setting up a new project is in [start.md](start.md).
 
+This file is the default, used when `curate-context` is `default` in the
+settings. Where it is `custom`, the user's instructions under that setting
+add to or override what is here, see [settings.md](settings.md).
+
 # Directory Layout
 
 ```text

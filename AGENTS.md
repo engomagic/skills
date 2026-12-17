@@ -26,16 +26,19 @@ Set to on to auto produce user and engineering documentation
 Set to on to synchronise context and branch rules with GitHub or Gitlab, or others.
 - `forge`: off
 
-Set to custom and write custom instructions to vary the git workflow
-- `git-workflow`: default
-
-Set to custom and write custom instructions to vary the project workflow
-- `project-workflow`: custom
+Set to custom and write custom instructions to vary how the context is curated
+- `curate-context`: custom
 
 `.engomagic/harness-design-notes.md` holds notes for the design of a
 custom harness that will use these skills. It is kept in the `.engomagic/`
 context during the initial harness design, and is moved to the agent
 harness repo once that repo is started.
+
+Set to custom and write custom instructions to vary the git workflow
+- `git-workflow`: default
+
+Set to custom and write custom instructions to vary the project workflow
+- `project-workflow`: default
 
 Set to custom and write custom instructions to vary the release version numbers system
 - `versions`: default
