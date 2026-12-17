@@ -38,7 +38,8 @@ ENGOMAGIC WORKFLOW
 - Never edit `releases.md` outside a release task.
 - Never change a setting in the `<engomagic>` block on your own. The user
     sets them.
-- Stop if there are three errors in a row for the same task and report.
+- Stop if there are three failed attempts in a row at the same task.
+    Record what was tried in `notes.md` and report.
 
 
 Applies to projects with an `.engomagic/` directory in the root. The
@@ -89,7 +90,7 @@ skill named that is switched on. That skill defines what it does there.
 | :-- | :-- | :-- |
 | Start up | At the end of the Start Up Check. | All that are on. |
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
-| Ending a task | After the task's context commit. What each skill changes goes in a commit of its own. | Systems engineering, then documentation. |
+| Ending a task | After the task's implementation and context commit. What each skill changes goes in a commit of its own. | Systems engineering, then documentation. |
 | Merging | When a branch is ready to merge into its parent. | The `engo-forge` skill, which follows the forge's merge request rules in place of the local merge. |
 | Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
 
@@ -129,10 +130,10 @@ The format of each file is in
 | File | Holds | Update when |
 | :-- | :-- | :-- |
 | `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
-| `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its context commit. |
+| `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its complete commit, the final commit before its merge. |
 | `tasks.md` | The task descriptions, each with a `Done when` line. | A milestone is planned, or the user changes a task's scope. |
-| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its context commit: what was built that the next session needs, decisions, open questions, and notes that are no longer true removed. A milestone is marked `[x]` in the context commit of the task that completes it. |
-| `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's context commit, before it is merged. |
+| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its implementation and context commit: what was built that the next session needs, its smoke test, decisions, open questions, and notes that are no longer true removed. A milestone is marked `[x]` in the complete commit of the release that completes it. |
+| `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's final commit, immediately before it is merged. |
 | `releases.md` | Semantic version release notes. | Only on a release task branch. |
 
 - Task marks are in `plan.md` only. Milestone marks are in `notes.md` only,
@@ -153,12 +154,16 @@ The format of each file is in
 Merge order: task -> feature -> milestone feature -> development -> staging -> master
 
 - Each milestone has a feature branch from `development`. Its tasks branch
-  from it and merge back into it, each ending with separate
-  implementation, context and documentation commits.
+  from it and merge back into it. A task ends with one implementation and
+  context commit, then a systems engineering commit and a documentation
+  commit when those are on. It stays `[/]` until a final complete commit
+  marks it `[x]` and records the merge, immediately before the merge.
 - A task with child tasks has a feature branch of its own, which its
   children branch from.
-- The user merges the milestone into `development` when it is ready for
-  release. A release task branch then takes it to `staging`.
+- The merge of the milestone into `development` is the user's review of
+  the whole milestone: implementation, context, systems engineering and
+  documentation in one merge request. A release task branch then takes it
+  to `staging`.
 - One at a time is the default: each commit and merge waits for the user's
   word. In a batch, which the user asks for, commits and merges into a
   feature branch go ahead for the tasks named.

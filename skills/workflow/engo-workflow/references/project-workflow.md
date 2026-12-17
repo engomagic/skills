@@ -6,7 +6,8 @@ parent. Its purpose is to leave `notes.md` clean and `plan.md` marked off,
 so the parent branch receives current context and not the working notes of
 the task.
 
-The context update here goes in the task's context commit. The
+The context update here goes in the task's implementation and context
+commit, with the task's file changes. The
 Task Commits, the merge, and the working modes that decide what waits for
 the user are in [git-workflow.md](git-workflow.md).
 
@@ -51,8 +52,9 @@ The headings and format of `notes.md` are in
 [curate-context.md](curate-context.md).
 
 # Plan And Other Files
-- Mark the task `[x]` in `plan.md` when its `Done when` line is met or the
-  user has called it complete. Otherwise leave it `[/]` and say why.
+- Leave the task `[/]` in `plan.md`. It is marked `[x]` in the complete
+  commit, see The Commits. If its `Done when` line is not met and the
+  user has not called it complete, say why.
 - Check every other mark against reality and fix any that are wrong.
 - Remove plan text that described work now done differently, and add work
   carried forward to the milestone that will do it.
@@ -69,16 +71,21 @@ The headings and format of `notes.md` are in
 - The build or checks still pass.
 
 # The Commits
-The task's file changes are the implementation commit. Everything above
-goes in the context commit that follows it. Also in the context commit:
-- Write the entry for this branch in `merges.md`, newest at the top.
-- If this task completes its milestone, every task in it now `[x]` and its
-  release included, mark the milestone `[x]` under Current Status in
-  `notes.md`.
+Everything above goes in one commit with the task's file changes, the
+implementation and context commit. The task is still `[/]`.
 
 Then follow the Task Commits in [git-workflow.md](git-workflow.md): the
 hand over to the skills that are switched on, each with a commit of its
-own.
+own. Those skills can change the notes in their own commits.
+
+The complete commit is the final commit, made immediately before the
+merge once the merge is going ahead. It holds only:
+- The task marked `[x]` in `plan.md`.
+- The entry for this branch in `merges.md`, newest at the top, which
+  records the merge into its parent.
+- On a release task, the release marked under Current Status in
+  `notes.md`, and the milestone marked `[x]` there when the release
+  completes it.
 
 # After the Merge
 Once the merge is done, move straight on to the next task. Pushing waits

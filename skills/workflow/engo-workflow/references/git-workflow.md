@@ -103,9 +103,8 @@ that of its parent task.
    git checkout -b task-<id>-<name>
    ```
 2. Do the work, until the task's `Done when` line in `tasks.md` is met or
-   the user says the task is complete. Work in progress can be committed
-   on the branch as `Task <id>: <summary>`, when the user says so one at a
-   time, or freely in a batch.
+   the user says the task is complete. An attempt that fails can be committed
+   before trying again, see Failed Attempts.
 3. End the task with the Task Commits below, in order.
 4. Merge into the parent:
    - `forge` is `on`: hand over to the `engo-forge` skill, which follows
@@ -125,36 +124,89 @@ as you go. The task is complete when the user says so. An iterative task
 is never part of a batch.
 
 ## Task Commits
-Each is a commit of its own, so the merge shows the implementation, the
-context and the documentation separately and each can be reviewed.
+A task ends with these commits on its branch, in this order. Each is a
+commit of its own so each can be read on its own.
 
 | Order | Commit | Holds | Message |
 | :-- | :-- | :-- | :-- |
-| 1 | Implementation | The task's file changes. | `Task <id>: <summary>` |
-| 2 | Context | The context updated as in [project-workflow.md](project-workflow.md): the notes cleaned up, the task marked `[x]` in `plan.md`, the smoke test, and the task's entry in `merges.md`. | `Task <id>: context` |
-| 3 | Systems engineering | Only when `syseng` is `on`. What the `engo-syseng` skill changes at the hand over. | `Task <id>: systems engineering` |
-| 4 | Documentation | Only when `doco` is `on`. What the `engo-doco` skill changes at the hand over. | `Task <id>: documentation` |
+| 1 | Implementation and context | The task's file changes together with its context update, as in [project-workflow.md](project-workflow.md): the notes cleaned up and the smoke test. The task is still `[/]` in `plan.md`. | `Task <id>: <summary>` |
+| 2 | Systems engineering | Only when `syseng` is `on`. What the `engo-syseng` skill changes in `.engomagic/syseng/` at the hand over, with any changes it makes to the notes. | `Task <id>: systems engineering` |
+| 3 | Documentation | Only when `doco` is `on`. What the `engo-doco` skill changes in `.engomagic/doco/` at the hand over, with any changes it makes to the notes. | `Task <id>: documentation` |
+| 4 | Complete | The task marked `[x]` in `plan.md`, and its entry in `merges.md`, which records the merge of this branch into its parent. Nothing else. | `Task <id>: complete` |
+
+The implementation and context are one commit on purpose. Someone reading
+that one commit sees what the task changed in the project, which files
+changed, and from the smoke test in the notes how to check it. Do not
+split the context update into a commit of its own.
+
+The task stays `[/]` in every commit before the last, because until then
+it is not done: an attempt can fail, and the hand overs can find more to
+do. The complete commit is the final commit on the branch and is made
+immediately before the merge, once the merge is going ahead: one at a
+time, when the user gives the word to merge. If the merge does not go
+ahead, do not make it.
+
+## Failed Attempts
+The implementation and context commit is made once the work passes: the
+build, the checks and the task's `Done when` line. When an attempt fails,
+it can be committed as it stands before trying again, as
+`Task <id>: attempt <n>, <what failed>`, so the branch shows what was
+tried. These commits come before the Task Commits.
+
+Three failed attempts in a row at the same task is the limit in the Hard
+Rules. Stop, write what was tried and why each attempt failed under the
+task in Carried Forward in `notes.md`, commit that with the last attempt,
+and report to the user. Leave the branch unmerged.
 
 ## Ending A Feature
 A feature branch is ended once every child of it is merged into it.
 
-1. Make one context commit on the feature branch. It holds the feature's
-   entry in `merges.md`, which summarises its children's entries, and the
-   parent task marked `[x]` in `plan.md`. The message is
-   `Task <id>: context`, or `Milestone <n>: context` on a milestone's
-   feature branch.
+1. Make the final commit on the feature branch, immediately before its
+   merge. It holds the feature's entry in `merges.md`, which summarises
+   its children's entries, and the parent task marked `[x]` in `plan.md`.
+   The message is `Task <id>: complete`. On a milestone's feature branch
+   it is `Milestone <n>: merge notes` and holds the entry only: the
+   milestone is marked complete by its release.
 2. A nested feature merges into its parent's feature branch as in step 4
    of the Task Flow, and follows the working mode.
-3. A milestone's feature branch waits. Tell the user it is ready and what
-   it holds. The user merges it into `development` when the milestone is
-   ready for release, and it is merged only with their approval:
-   ```sh
-   git checkout development
-   git merge --no-ff feature-milestone-<n>-<thing> -m "Merge feature-milestone-<n>-<thing> into development"
-   ```
+3. A milestone's feature branch waits for the Milestone Review below.
 
 Bring a long running feature branch up to date by merging its parent into
 it. Never rebase it.
+
+## Milestone Review
+The merge of a milestone's feature branch into `development` is the merge
+request for the milestone, and the user's point of review. In that one
+request the user sees every implementation change, the project context at
+its latest, the systems engineering and the documentation, and decides
+whether the milestone is fit to be on `development` and ready for release.
+
+When the feature branch is ended, tell the user it is ready for review and
+give them what they need to decide:
+- The milestone's entry in `merges.md`, which is the description of the
+  merge request.
+- Tested: the smoke test of each task, and the test records when `syseng`
+  is `on`.
+- Traceable: what the `engo-syseng` skill reports, when `syseng` is `on`.
+- Documented: what the `engo-doco` skill produced, when `doco` is `on`.
+- Anything not done: tasks left `[/]`, failed attempts, and what is
+  carried forward.
+- How to see it: `git diff development...feature-milestone-<n>-<thing>`
+  for the changes, and `git log --first-parent` on the feature branch for
+  one merge commit for each task.
+
+The merge is made only with the user's approval:
+```sh
+git checkout development
+git merge --no-ff feature-milestone-<n>-<thing> -m "Merge feature-milestone-<n>-<thing> into development"
+```
+
+This is the point a forge is expected to be used. When `forge` is `on`,
+the `engo-forge` skill opens the merge request on the forge, and the
+forge's own merge rules are the guard rails for the review, the merge and
+the deployment that follows. The forge then holds every branch, not only
+this one. When `forge` is `off`, the review is made locally from the same
+information.
 
 ## Fix Branches
 A fix is small unplanned work found outside a milestone's feature branch,
@@ -187,7 +239,8 @@ A batch stops, and the user is told why, when:
   part of a batch.
 - A task fails: its `Done when` line cannot be met or is missing, the
   build or checks break, a Hard Rule would be broken, or there are three
-  errors in a row for the same issue. Leave the branch as it is, unmerged.
+  failed attempts in a row, see Failed Attempts. Leave the branch as it
+  is, unmerged.
 - `forge` is `on` and a merge request is waiting. The batch pauses until
   the `engo-forge` skill reports the request merged, or reports that it
   will not merge on its own.
@@ -225,11 +278,15 @@ step is made at the user's direction.
      `-rcN`.
 3. Review. The release branch is NOT merged until the user has reviewed the
    release.
-4. After review, make the Task Commits. The implementation commit is
-   `Task <id>: release notes for vX.Y.Z-rcN`. The hand over is the Release
-   point. The context commit marks the milestone `[x]` in `notes.md` when
-   the release completes it.
-5. With human approval, merge and tag:
+4. After review, make the Task Commits. The implementation and context
+   commit is `Task <id>: release notes for vX.Y.Z-rcN`. The hand over is
+   the Release point. The release task is still `[/]`.
+5. With human approval for the merge, make the final commit on the release
+   branch, `Task <id>: complete`. It marks the release: the release task
+   `[x]` in `plan.md`, the release's line under its milestone in Current
+   Status in `notes.md`, the milestone `[x]` there when the release
+   completes it, and the one line entry in `merges.md`.
+6. Then merge and tag:
    ```sh
    git checkout development
    git merge --no-ff release-task-<id>-<name> -m "Merge release-task-<id>-<name> into development"
@@ -237,11 +294,11 @@ step is made at the user's direction.
    git merge --no-ff development -m "Merge development into staging for vX.Y.Z-rcN"
    git tag -a vX.Y.Z-rcN -m "vX.Y.Z-rcN <release title>"
    ```
-6. A failed review or a fault found after tagging means a new release
+7. A failed review or a fault found after tagging means a new release
    candidate. Fix it on a fix branch and merge that to `development`. Then
    a new release task, added to the plan with the user's word, writes the
    entry for `vX.Y.Z-rc(N+1)` and follows this flow again.
-7. Production, with human approval and only once the release candidate has
+8. Production, with human approval and only once the release candidate has
    been accepted on staging:
    ```sh
    git checkout master

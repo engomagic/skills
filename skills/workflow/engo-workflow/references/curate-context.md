@@ -194,8 +194,8 @@ MERGES
 - A fix branch is headed `# Fix <id>: <Title>`, the feature branch of a
   parent task `# Task <id>: <Title>`, and a milestone's feature branch
   `# Milestone <n>: <Title>`.
-- The entry is written in the branch's context commit, so it is merged
-  with the work it describes.
+- The entry is written in the branch's final commit, immediately before
+  the merge, so it is merged with the work it describes.
 - The entries build up in layers, each summarising the one below. Each
   task merged into a feature branch has its entry. The feature's entry,
   written when the feature is ended, summarises its children's entries.
