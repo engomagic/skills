@@ -7,7 +7,9 @@ only part of it.
 
 # No .engomagic/ Directory
 The project does not use the workflow yet. Offer to set it up, and do
-nothing else from this skill until the user accepts.
+nothing else from this skill until the user accepts. This is the same
+when the project is not a git repository yet: say so in the offer, and
+the set up creates the repository first.
 
 - Do not offer if the project's `AGENTS.md` says not to ask.
 - If the user declines, do not offer again in the session. Tell them that
@@ -30,8 +32,9 @@ as above.
 
 # Setting Up A New Project
 
-1. Set up the branches first, see New Repo in
-   [git-workflow.md](git-workflow.md).
+1. Set up the repository and the branches first, see New Repo in
+   [git-workflow.md](git-workflow.md). If the project is not a git
+   repository, this is where `git init` is run.
 2. Add the settings block to the project's `AGENTS.md`, see
    [settings.md](settings.md).
 3. On a `task-1-<name>` branch from `milestone-1`, create

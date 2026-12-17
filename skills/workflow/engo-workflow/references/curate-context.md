@@ -42,7 +42,7 @@ project, and are up to date when a task's commits are made.
 | `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
 | `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its final commit before its merge. |
 | `tasks.md` | The task descriptions, each with a `Done when` line. | A milestone is planned, or the user changes a task's scope. |
-| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its implementation and context commit, see Ending A Task. A milestone is marked `[x]` in the final commit of the release that completes it. |
+| `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its implementation and context commit, and again when a parent task is ended or a milestone is merged into `development`, see Ending A Task. A milestone is marked `[x]` in the final commit of the release that completes it. |
 | `merges.md` | Merge notes, one entry for each merge of a branch into its parent. | In the branch's final commit, immediately before it is merged. |
 | `releases.md` | Semantic version release notes. | Only on a release task branch. |
 
@@ -304,6 +304,23 @@ good as the last time it was true.
 - Read the README top to bottom once. It must still read as one document,
   with nothing stated twice.
 - Do not delete source files. List unused files for the user.
+
+## Ending A Parent Task Or A Milestone
+The same clean up is made once more when a parent task is ended, and each
+time a milestone is merged into `development`, over everything that has
+been merged into the branch. It goes in the branch's final commit, with
+its `merges.md` entry, so `development` receives notes that describe the
+milestone and not each task in it.
+
+- Compress the summaries of its tasks under Completed Work into one
+  summary, headed for the parent task or the milestone. Keep what future
+  work needs, and one smoke test that covers the whole.
+- For a milestone merged before it is complete, the one summary covers
+  what has been merged so far, and is added to at the next merge.
+- Go through the rest of `notes.md` as in Notes: move what is now settled
+  to the README, delete what is no longer true or is recorded elsewhere,
+  and turn answered questions into decisions.
+- Read the README top to bottom once, as in Plan And Other Files.
 
 ## Checks
 - Every note in the old `notes.md` went to exactly one of the four places.

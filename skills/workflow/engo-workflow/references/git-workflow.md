@@ -46,14 +46,20 @@ Merge order: [rig ->] task -> [feature ->] milestone -> development -> staging -
   `release-task-14-v0.2.0-rc1`.
 
 # New Repo
-When the repo has only its first branch:
+When the project is not a git repository yet, or the repo has only its
+first branch:
 
-1. Check the tree is clean and the branch has a commit. If it has none,
+1. If the project is not a git repository, which is when
+   `git rev-parse --git-dir` fails, make it one with the user's approval:
+   ```sh
+   git init -b master
+   ```
+2. Check the tree is clean and the branch has a commit. If it has none,
    make an initial commit of what exists with the user's approval.
-2. The production branch is `master`. If the repo's branch has another
+3. The production branch is `master`. If the repo's branch has another
    name, such as `main`, ask the user whether to rename it or to record
    the name as a custom instruction under `git-workflow`.
-3. Create the branches:
+4. Create the branches:
    ```sh
    git branch staging master
    git branch development master
@@ -91,12 +97,13 @@ A task branch holds these commits, in this order:
 
 - A fix branch uses `Fix <id>:` in place of `Task <id>:`.
 - A feature branch ends with one commit of its own, `Task <id>: complete`,
-  for its parent task.
+  for its parent task, with the notes cleaned up over its children.
 - A rig branch holds the task's commits 0 to 3 and stops. It has no
   complete commit. That is made on the task's branch, after the rig the
   user picks is merged into it.
 - A milestone branch has `Milestone <n>: merge notes` before each merge
-  into `development`.
+  into `development`. It holds the milestone's `merges.md` entry and the
+  notes cleaned up over the milestone.
 - A release task's implementation and context commit is
   `Task <id>: release notes for vX.Y.Z-rcN`.
 
@@ -109,17 +116,36 @@ git checkout <parent>
 git merge --no-ff <branch> -m "Merge <branch> into <parent>"
 ```
 
-When `forge` is `on`, the `engo-forge` skill makes the merge through the
-forge's merge request. Do not merge locally. Once it reports the request
-merged, update the parent from the remote.
-
 To review a milestone before it is merged:
 ```sh
 git diff development...milestone-<n>-<thing>     # every change
 git log --first-parent milestone-<n>-<thing>     # one merge commit for each task
 ```
 
+## With A Forge
+When `forge` is `on`, a merge that goes through the forge is made by the
+`engo-forge` skill as a merge request, in place of the local commands. Do
+not make that merge locally. Once the skill reports the request merged,
+update the parent from the remote.
+
+Which merges go through the forge:
+
+| Merge | With `forge` `on` |
+| :-- | :-- |
+| Into `development`, `staging` or `master`: a milestone, a fix and every merge of a release, with the release tags. | Always through the forge. These are the merges the forge's rules are there to guard. |
+| Into a milestone, feature or task branch: a task, a feature or a rig. | Local, as above, so that task and batch work does not wait on merge requests. Through the forge only when the user asks for it. |
+
+So with `forge` `on`, a batch of tasks is still committed and merged
+locally into its milestone branch, and the forge comes in at the milestone
+review and the release.
+
 # Release
+When `forge` is `on`, none of the merges and tags in this section are made
+locally. Each one goes through the `engo-forge` skill: the release branch
+into `development`, `development` into `staging`, `staging` into `master`,
+and both tags. The user's approval for each is given on the forge. The
+commands below are for `forge` `off`.
+
 After the release branch's final commit, with the user's approval:
 ```sh
 git checkout development
@@ -137,8 +163,7 @@ git tag -a vX.Y.Z -m "vX.Y.Z <release title>"
 ```
 
 The `releases.md` entry for a version must be in the commit that is
-tagged. When `forge` is `on`, these merges and tags are made through the
-`engo-forge` skill.
+tagged, with `forge` `on` or `off`.
 
 ## Versions
 Semantic versions: `v[major].[feature].[patch]`.

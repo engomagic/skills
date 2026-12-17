@@ -13,7 +13,7 @@ Read the reference before doing the work it covers.
 - [references/git-workflow.md](references/git-workflow.md) : How to use git. Use when creating a branch, committing, merging, tagging or deleting branches, for the branch names, commit messages, commands and version numbers.
 - [references/curate-context.md](references/curate-context.md) : How to read and update files. Use when reading, updating or creating the local context files in .engomagic/, for how much of the context to read for the work in hand, when handing work to a subagent, and for the clean up at the end of a task.
 - [references/settings.md](references/settings.md) : Use when the <engomagic> settings block in the AGENTS.md file is missing, when a setting is custom, and to create or change the settings. The default settings are in [assets/settings-default.md](assets/settings-default.md).
-- [references/start.md](references/start.md) : Use when the project has no .engomagic/ directory, or the directory is missing context files, to offer and set up the workflow for the first time.
+- [references/start.md](references/start.md) : Use when the project is not a git repository, has no .engomagic/ directory, or the directory is missing context files, to offer and set up the workflow for the first time.
 
 # Hard Rules
 - Merging into `development`, `staging` or `master`, releasing (tagging) and
@@ -44,8 +44,8 @@ Read the reference before doing the work it covers.
 # Start Up
 At the start of a session, or when the workflow is first invoked:
 
-1. If the project has no `.engomagic/` directory, or the directory is
-   missing any of its context files, follow
+1. If the project is not a git repository, has no `.engomagic/`
+   directory, or the directory is missing any of its context files, follow
    [references/start.md](references/start.md) and do nothing else from
    this skill until the user accepts the set up.
 2. Read the project's `AGENTS.md` and its `<engomagic>` settings. Where

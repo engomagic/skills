@@ -74,7 +74,8 @@ user is told why, when:
 - A task fails: its `Done when` line cannot be met or is missing, the
   build or checks break, a Hard Rule would be broken, or there are three
   failed attempts in a row. Leave the branch as it is, unmerged.
-- `forge` is `on` and a merge request is waiting. The batch pauses until
+- `forge` is `on`, the user has asked for task merges to go through it,
+  and a merge request is waiting. The batch pauses until
   the `engo-forge` skill reports the request merged, or reports that it
   will not merge on its own.
 
@@ -115,8 +116,9 @@ feature branch of its parent task.
    when the user gives the word, make the final commit. It marks the task
    `[x]` in `plan.md` and writes its entry in `merges.md`, and holds
    nothing else. If the merge does not go ahead, do not make it.
-7. **Merge** into the parent. When `forge` is `on`, hand over to the
-   `engo-forge` skill in place of the local merge.
+7. **Merge** into the parent. This merge is local, with `forge` `on` or
+   `off`, unless the user has asked for task merges to go through the
+   forge. See With A Forge in [git-workflow.md](git-workflow.md).
 8. **After the merge.** Run the build or checks on the parent to confirm
    the merge is sound, then go on to the next task. Pushing waits for the
    user's word. The finished branch can be deleted with their approval.
@@ -129,9 +131,12 @@ A task with child tasks is a parent, and has a feature branch that its
 children branch from and merge into. A task can become a parent as the
 work grows: add the children to the plan with the user's word.
 
-A parent is ended once every child is merged into its feature branch. Make
-its final commit, which marks it `[x]` and writes its `merges.md` entry
-summarising its children, then merge it into its own parent. This follows
+A parent is ended once every child is merged into its feature branch.
+Clean up the notes over all its children, see Ending A Parent Task Or A
+Milestone in [curate-context.md](curate-context.md). Make its final
+commit, which holds that clean up, marks it `[x]` and writes its
+`merges.md` entry summarising its children, then merge it into its own
+parent. This follows
 the mode, the same as a task.
 
 ## Rigs
@@ -160,8 +165,11 @@ see every implementation change, the context at its latest, the systems
 engineering and the documentation, and decide whether it is fit to be on
 `development` and ready for release.
 
-When the milestone's tasks are merged, make the milestone's merge notes
-commit, tell the user it is ready, and give them what they need to decide:
+When the milestone's tasks are merged, clean up the notes over the whole
+milestone, see Ending A Parent Task Or A Milestone in
+[curate-context.md](curate-context.md). Make the milestone's merge notes
+commit, which holds that clean up and the milestone's `merges.md` entry.
+Then tell the user it is ready, and give them what they need to decide:
 - The milestone's entry in `merges.md`, which is the description of the
   merge request.
 - Tested: the smoke test of each task, and the test records when `syseng`
@@ -185,8 +193,8 @@ reason. Each such merge is a Milestone Review of its own.
 
 - Only what is merged into the milestone branch goes out. Tell the user
   which tasks are included and which are not.
-- The `merges.md` entry covers what was merged into the milestone branch
-  since its last merge into `development`.
+- The `merges.md` entry and the notes clean up cover what was merged into
+  the milestone branch since its last merge into `development`.
 - The milestone branch is kept and work carries on from it. After a
   release, merge `development` into it so the work that continues has the
   release notes and version.
@@ -211,7 +219,8 @@ milestone is a task on that milestone.
 A release is a task in the plan, normally the last of its milestone. It is
 worked as a task on a release branch, with `development` as its parent and
 the differences below. It is never part of a batch: each step is made at
-the user's direction.
+the user's direction. When `forge` is `on`, every merge and tag of a
+release goes through the `engo-forge` skill, and none is made locally.
 
 1. Start once the user has merged into `development` what the release is
    to hold: the milestone, or the fixes since the last release.
@@ -244,7 +253,7 @@ named that is switched on. That skill defines what it does there.
 | Start up | At the hand over step of Start Up in `SKILL.md`. | All that are on. |
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
 | Ending a task | After the task's implementation and context commit. | Systems engineering, then documentation. |
-| Merging | When a branch is ready to merge into its parent. | The `engo-forge` skill. |
+| Merging | When a branch is ready to merge into `development`, `staging` or `master`, and for a tag. For a merge into any other branch, only when the user has asked for it to go through the forge. | The `engo-forge` skill. |
 | Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
 
 If a setting is `on` and its skill is not available, stop at the hand over
