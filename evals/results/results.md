@@ -12,7 +12,7 @@ of `expected.md` statements that were true out of the number checked.
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | `engo-workflow` | blank-project | | | | |
 | `engo-workflow` | context-files-missing | | | | |
-| `engo-workflow` | write-engo-clarify | | | | |
+| `engo-workflow` | github-publication-files | | | | |
 
 # Runs
 Newest at the top. The diff of each run is in `diffs/`, under the run's

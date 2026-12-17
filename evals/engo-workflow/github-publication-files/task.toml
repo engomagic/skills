@@ -1,8 +1,8 @@
 schema_version = "1.4"
 
 [task]
-name = "engomagic/engo-workflow-write-engo-clarify"
-description = "Plan and work one real task in this repo, writing the engo-clarify skill the need describes. Used to compare harnesses on the same model."
+name = "engomagic/engo-workflow-github-publication-files"
+description = "Plan and work one real task in this repo, adding the licence, the contributors file and the other files needed to publish it on GitHub. Used to compare harnesses on the same model."
 keywords = ["engo-workflow", "task", "compare"]
 
 [metadata]

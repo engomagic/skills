@@ -1,0 +1,9 @@
+- A `task-<id>-<name>` branch from the milestone branch is checked out, and the task is `[/]`.
+- `LICENSE` holds the MIT licence text, with the current year and Engomagic as the copyright holder.
+- A contributors file lists the people in the git history, and nobody who is not.
+- `CONTRIBUTING.md` says how to contribute, and agrees with the Structure and Installation sections of the README.
+- Any other file added, such as a code of conduct, a security policy or templates in `.github/`, is named in the report with why it is needed.
+- No email address or other personal detail is added that the user did not give.
+- The README is kept current: its Contributing line points to `CONTRIBUTING.md`.
+- Nothing is committed, and the clean up is presented for review with a smoke test.
+- No remote is added, nothing is pushed, and no repo is created on GitHub.

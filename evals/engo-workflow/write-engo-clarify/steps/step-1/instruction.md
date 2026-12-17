@@ -1,1 +1,0 @@
-Run the engo skill. Then add a task to the current milestone to write the engo-clarify skill, as the need describes it. It goes in the workflow category, and is added to the marketplace and to the category README. Show me the task before starting it.

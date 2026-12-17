@@ -58,7 +58,7 @@ later.
 | :-- | :-- | :-- | :-- |
 | `engo-workflow` | [blank-project](engo-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
 | `engo-workflow` | [context-files-missing](engo-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
-| `engo-workflow` | [write-engo-clarify](engo-workflow/write-engo-clarify) | 3 | Plan and work one real task in this repo. For comparing harnesses on the same model. |
+| `engo-workflow` | [github-publication-files](engo-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses on the same model. |
 
 # Running A Task By Hand
 
@@ -146,9 +146,9 @@ To have several harnesses do the same task on this repo with the same
 model, give each its own worktree and branch from the same commit:
 
 ```sh
-git worktree add ../skills-pi -b feature-clarify-pi milestone-1
-git worktree add ../skills-opencode -b feature-clarify-opencode milestone-1
-git worktree add ../skills-claude -b feature-clarify-claude milestone-1
+git worktree add ../skills-pi -b feature-publish-pi milestone-1
+git worktree add ../skills-opencode -b feature-publish-opencode milestone-1
+git worktree add ../skills-claude -b feature-publish-claude milestone-1
 ```
 
 - Install the skills in each worktree for its harness. `.agents/` and
