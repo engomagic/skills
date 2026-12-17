@@ -2,8 +2,8 @@ Context Files
 =============
 
 When each file is updated is in the Context Files table in the skill's
-`SKILL.md`. This file has the layout, the format of each file, new project
-setup and planning.
+`SKILL.md`. This file has the layout, the format of each file, and
+planning. Setting up a new project is in [start.md](start.md).
 
 # Directory Layout
 
@@ -250,19 +250,6 @@ to be read in full to find one part of it.
 - This does not apply to `.engomagic/syseng/` and `.engomagic/doco/`. The
   skills that own them control how their files expand.
 
-# Setting Up A New Project
-
-1. Set up the branches first, see New Repo Setup in
-   [git-workflow.md](git-workflow.md).
-2. Add the settings block to the project's `AGENTS.md`, see
-   [settings.md](settings.md).
-3. Create the context files on a `task-1-<name>` branch from
-   `feature-milestone-1`. Task 1 is normally the initial scope and plan.
-4. `need.md` records what the user states. Ask the user to describe the
-   need, do not write it for them.
-5. Ask the user for the milestones and write them into `plan.md` with
-   their descriptions. Plan the first milestone as below.
-
 # Planning A Milestone
 A milestone has no tasks until it is planned. Planning is normally the
 first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
@@ -282,9 +269,3 @@ first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
    the skill's `SKILL.md`.
 6. Present the plan to the user. No task in it is started until the user
    agrees to the plan.
-
-# Older Projects
-A project set up with an earlier version of this workflow can have
-`needs.md` in place of `need.md`, a `tests.md`, or task checklists in
-`notes.md`. Tell the user what differs from the layout here and ask before
-renaming, moving or removing anything.

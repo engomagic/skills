@@ -8,8 +8,8 @@ ENGOMAGIC WORKFLOW
 
 # Reference Files
 
-- [references/start.md](references/start.md) : Use when starting the workflow for the first time in this session to give a project status, and continue the work or to setup the workflow for the first time.
-- [references/settings.md](references/settings.md) : Use when starting the workflow for the first time to read the settings for the workflow defined in the AGENTS.md file between the <engomagic> tags, and to create or update them. The default settings are in [assets/settings-default.md](assets/settings-default.md).
+- [references/start.md](references/start.md) : Use when the project has no .engomagic/ directory, to offer and set up the workflow for the first time, or when its context files are from an older version.
+- [references/settings.md](references/settings.md) : Use when the <engomagic> settings block in the AGENTS.md file is missing or from an older version, when a setting is custom, and to create or change the settings. The default settings are in [assets/settings-default.md](assets/settings-default.md).
 - [references/curate-context.md](references/curate-context.md) : Use when reading, updating or creating the local context files in .engomagic/
 - [references/git-workflow.md](references/git-workflow.md) : Use when committing, creating or merging branches, working a batch of tasks, applying tags, and managing releases.
 - [references/prune.md](references/prune.md) : Use when the user asks to prune or clean up old branches.
@@ -42,16 +42,23 @@ ENGOMAGIC WORKFLOW
     Record what was tried in `notes.md` and report.
 
 
-Applies to projects with an `.engomagic/` directory in the root. The
-project's `AGENTS.md` overrides anything here, or in the reference files,
-if they disagree.
+# Start Up
+At the start of a session, or when the workflow is first invoked:
 
-If the project has no `.engomagic/` directory, offer to set the workflow
-up, and do nothing else from this skill until the user accepts. Do not
-offer if the project's `AGENTS.md` says not to ask. If the user accepts,
-see [references/curate-context.md](references/curate-context.md). If the
-user declines, do not offer again in the session, and tell them that a
-line in `AGENTS.md` saying not to ask stops the offer in later sessions.
+1. If the project has no `.engomagic/` directory, follow
+   [references/start.md](references/start.md) and do nothing else from
+   this skill until the user accepts the set up.
+2. Read the project's `AGENTS.md` and its `<engomagic>` settings. Where
+   `AGENTS.md` and this skill disagree, `AGENTS.md` wins. If the block is
+   missing, see [references/settings.md](references/settings.md).
+3. Read the README, `plan.md` and `notes.md` for the current milestone
+   and task.
+4. `git status`, `git branch -a`, `git tag`. Note branches not merged into
+   their parent, and stale ones with no commits beyond their parent.
+5. Hand over to the skills that are switched on, see Hand Over Points.
+6. Report, in this order: what the project is, its settings and any that
+   are `custom`, where it is up to, anything this check created and what
+   it means, and any unmerged or stale branches.
 
 # Forge Agnostic
 Everything needed to run the project is kept in the repo. The context
@@ -78,8 +85,7 @@ between `<engomagic>` and `</engomagic>` tags. The default block is
 | `project-workflow` | `default` | `custom`: the user's instructions under the setting override the project workflow. |
 | `versions` | `default` | `custom`: the user's instructions under the setting override the version numbers and tags. |
 
-If the block is missing, create it from the default block and tell the
-user. How the settings are read, created and changed is in
+How the settings are read, created and changed is in
 [references/settings.md](references/settings.md).
 
 # Hand Over Points
@@ -88,7 +94,7 @@ skill named that is switched on. That skill defines what it does there.
 
 | Point | When | Hand over to |
 | :-- | :-- | :-- |
-| Start up | At the end of the Start Up Check. | All that are on. |
+| Start up | At step 5 of Start Up. | All that are on. |
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
 | Ending a task | After the task's implementation and context commit. What each skill changes goes in a commit of its own. | Systems engineering, then documentation. |
 | Merging | When a branch is ready to merge into its parent. | The `engo-forge` skill, which follows the forge's merge request rules in place of the local merge. |
@@ -105,20 +111,6 @@ skill named that is switched on. That skill defines what it does there.
   such as links to requirements. Keep those lines and do not change them.
 - If a setting is `on` and its skill is not available, stop at the hand
   over point and tell the user. Do not do that skill's work in its place.
-
-# Start Up Check
-At the start of a session:
-- Read the project's `AGENTS.md` and the settings between the `<engomagic>`
-  tags. If the block is missing, create it from
-  [assets/settings-default.md](assets/settings-default.md).
-- `git status`, `git branch -a`, `git tag`, and the current branch.
-- Note any task or feature branches not merged into their parent, and any
-  branches with no commits beyond `development` that look stale.
-- Read `plan.md` and `notes.md` to find the current milestone and task.
-- Hand over to the skills that are switched on, see Hand Over Points.
-- Report to the user: the settings and any that are `custom`, anything
-  this check created and what it means, the current branch, the current
-  milestone and task, and any unmerged or stale branches.
 
 # Context Files
 The files in `.engomagic/` carry the context between sessions. They are

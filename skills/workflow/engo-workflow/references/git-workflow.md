@@ -79,7 +79,7 @@ When the repo has only its first branch:
    git branch feature-milestone-1 development
    ```
 4. Set up the context files, see Setting Up A New Project in
-   [curate-context.md](curate-context.md).
+   [start.md](start.md).
 5. Push the new branches only if the user asks.
 
 # Working Modes
