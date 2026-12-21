@@ -586,6 +586,12 @@ for model development.
 Opinionated because they are going to produce them in a manner tailored to the
 ecosystem, and will be used by the extend skills
 
+### engo-ai-talks
+
+Need a skill that get set up lightweight local TTS and STT like for the knowedge
+base and RAG this runs in docker and can be used by any instance harness
+using this skill. (Security Issues)
+
 ### /engo-python
 
 This needs to be about setting up python venvs and jupyter, and about how to
