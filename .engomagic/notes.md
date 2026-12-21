@@ -25,6 +25,17 @@ Smoke test: `git branch` lists `development`, `staging` and
 `.engomagic/plan.md` lists Tasks 1 to 10 under Milestone 1.
 
 # Carried Forward
+## Task 2 - Initial Manual Tests on Blank Projects
+- Started on 2026-12-21 and paused, to be picked up in another session.
+  Its branch is `task-2-manual-tests-blank-projects`.
+- The three Opus 5.5 run directories beside the repo, for `claude-code`,
+  `opencode` and `pi`, each have `git init` and an empty initial commit.
+  The skills are not installed in them and no run has been made.
+- The local Qwen run has no directory yet, it waits on the model's name.
+- To decide with the user: whether they type the prompts or the harnesses
+  are driven from their command lines, and whether to install the skills
+  with `npx skills add`. Note the skills commit the install is made from.
+
 ## Task 8 - User Documentation
 - It is planned as written directly, not through `engo-doco`, which is a
   placeholder. The user has not confirmed this.
