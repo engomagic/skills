@@ -10,7 +10,7 @@ Several skills including the workflow, the forge adaptor, the extender,
 and the need clarifier, and the test harness, and licence and CONTRIBUTORS
 in place. This is defined as the MVP for release. 
 
-- Task 1: Initial Scope and Plan [/]
+- Task 1: Initial Scope and Plan [x]
 - Task 2: Initial Manual Tests on Blank Projects [ ]
 - Task 3: Rig Testing While Producing engo-extend [ ]
 - Task 4: Test Harness Isolation [ ]
