@@ -63,9 +63,25 @@ At the start of a session, or when the workflow is first invoked:
    say so: the task is worked on it, see Rigs in
    [references/project-workflow.md](references/project-workflow.md).
 5. Hand over to the skills that are switched on.
-6. Report, in this order: what the project is, its settings and any that
-   are `custom`, where it is up to, anything this check created and what
-   it means, and any unmerged or stale branches.
+6. Report, in this order. Start with a short summary: what the project
+   is, then its settings and any that are `custom`. The rest is lists
+   under titles, with the status marks as check boxes, `[ ]`, `[/]` and
+   `[x]`. Leave out a title that has nothing under it.
+   - **Milestones.** Each milestone with its mark.
+   - **Releases.** Only those that exist: the current `master` release,
+     the newest `vX.Y.Z` tag; the current `staging` release, the newest
+     `vX.Y.Z-rcN` tag, when it is not yet on `master`; and the planned
+     `staging` release, the next release task in `plan.md` that is not
+     complete.
+   - **Tasks.** Each task of the current milestone with its mark.
+   - **The current task.** Its branch and state, its `Done when` line,
+     then check boxes for what is done and what is left, and for what is
+     to be decided with the user. Where there is more than one task in
+     progress, one for each.
+   - **Other notes.** Open questions and work carried forward for other
+     tasks, anything this check created and what it means, any unmerged
+     or stale branches, and anything in the repository that disagrees
+     with the context.
 
 # The Workflow
 need -> milestones -> plan a milestone -> tasks -> milestone review -> release
