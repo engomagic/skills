@@ -46,8 +46,11 @@ Smoke test: `git branch` lists `development`, `staging` and
 - `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
   It is only changed at the user's direction.
 - Milestone 1 is the MVP and is completed by a release, Task 10.
-- The remote is to be a private GitHub repo. The user may set it up before
-  the release. None is added until they say.
+- The remote `origin` is a private GitHub repo,
+  `git@github.com:engomagic/skills.git`, set up by the user on
+  2026-12-22 with `master` pushed. It is used as a plain git remote while
+  the workflow is worked. `forge` stays `off`, so nothing is synced with
+  GitHub beyond the branches pushed.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
   with Opus 5.5, and Pi with a local Qwen model on localhost, on a 3090
   with 24GB, to limit the cost.
