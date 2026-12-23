@@ -40,7 +40,20 @@ Done when every harness and model of the milestone's rules has a recorded
 run of `blank-project` in `evals/results/results.md`, and each fault
 found is fixed or listed under Carried Forward in `notes.md`.
 
-## Task 3 - Rig Testing While Producing engo-extend
+## Task 3 - Set Up for Other Plugins
+Decide with the user how the repo is structured to hold more than one
+plugin, and set it up. The options are a single directory for each
+plugin that holds its skills, or the skills kept where they are under
+`skills/<category>/` with a `plugins/<name>/` directory for each plugin
+and the JSON naming where each plugin's skills are, if the plugin format
+allows that. Change the install for whatever the skills CLI, `npx
+skills`, needs when the repo has plugins.
+
+Done when the user has chosen the structure, the repo is set up for it,
+the `engomagic` plugin and the skills CLI both install from a local copy
+of it, and the README gives the structure and the install.
+
+## Task 4 - Rig Testing While Producing engo-extend
 Write the `engo-extend` skill, in a new `extension` category, with
 rigs: each harness and model of the milestone's rules makes its own
 attempt at the skill on a rig branch, and the user compares them and
@@ -54,7 +67,7 @@ is merged, `engo-extend` is installable with its eval task, the
 comparison of the rigs is recorded in `evals/results/`, and what the
 rigs showed about `engo-workflow` is fixed or carried forward.
 
-## Task 4 - Test Harness Isolation
+## Task 5 - Test Harness Isolation
 Make a run of an eval task isolated: it starts from a clean project and a
 clean harness set up, holding only the skills under test and the
 supporting skills, and nothing of the user's own harness configuration,
@@ -68,7 +81,7 @@ rules in isolation on a prepared project, with only the chosen skills
 installed, and a run by hand in it is shown to leave the user's own set
 up untouched.
 
-## Task 5 - Test Harness Automation
+## Task 6 - Test Harness Automation
 Run the eval tasks in the isolated set up without a person typing the
 prompts. Runs are selected by skill, task, harness and model, never all
 by default, and a task that needs hardware can be left out. Each
@@ -80,9 +93,9 @@ model in isolation, with no prompts typed by hand, and writes a pass or
 fail for each check into the results matrix, shown working for at least
 two harnesses and two models.
 
-## Task 6 - Rig Testing While Producing engo-clarify
+## Task 7 - Rig Testing While Producing engo-clarify
 Write the `engo-clarify` skill with rigs, using `engo-extend`, as in
-Task 3. Its eval task runs in the test harness. The skill is then tried
+Task 4. Its eval task runs in the test harness. The skill is then tried
 on this project's own draft `need.md`, at the user's direction.
 
 Done when each rig has made its attempt, the user has picked one and it
@@ -90,9 +103,9 @@ is merged, `engo-clarify` is installable, its eval task runs in the test
 harness with the results in the matrix, and the comparison of the rigs is
 recorded in `evals/results/`.
 
-## Task 7 - Rig Testing While Producing engo-forge
+## Task 8 - Rig Testing While Producing engo-forge
 Write the `engo-forge` skill with rigs, using `engo-extend`, as in
-Task 3: the adaptor between the `.engomagic/` context and a forge, with
+Task 4: the adaptor between the `.engomagic/` context and a forge, with
 one reference for each of GitHub and GitLab. `engo-workflow` hands over to it when
 `forge` is `on`. Eval tasks that write to a real forge can be left out
 of a run.
@@ -103,7 +116,7 @@ GitLab, its eval task runs in the test harness with the results
 in the matrix, the README no longer says the skill is not written, and
 the comparison of the rigs is recorded in `evals/results/`.
 
-## Task 8 - User Documentation
+## Task 9 - User Documentation
 Write the user documentation for the skills of this milestone: what each
 skill is for, how to start with `/engo`, the settings, and how the
 workflow, the clarifier, the extender and the forge adaptor are used
@@ -113,7 +126,7 @@ in place of "Documentation - TBA".
 Done when the documentation covers each skill of the milestone and the
 test harness, the README links to it, and the user has reviewed it.
 
-## Task 9 - Publication Preparations
+## Task 10 - Publication Preparations
 Get the repo ready to publish: the licence, the CONTRIBUTORS file and the
 other files a published repo needs, and the README brought up to date for
 a published repo with its skills and their test results. The remote is a
@@ -124,7 +137,7 @@ Done when the licence and CONTRIBUTORS files are in place, the README
 reads correctly for the published repo, and the user confirms the private
 repo holds the pushed branches.
 
-## Task 10 - Release v0.1.0-rc1
+## Task 11 - Release v0.1.0-rc1
 The release of Milestone 1, the MVP: the release notes in `releases.md`,
 the version set, `development` merged into `staging` and tagged, each
 step at the user's direction.

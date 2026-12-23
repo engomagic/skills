@@ -22,7 +22,7 @@ description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 10 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 11 under Milestone 1.
 
 # Carried Forward
 ## Task 2 - Initial Manual Tests on Blank Projects
@@ -36,7 +36,7 @@ Smoke test: `git branch` lists `development`, `staging` and
   are driven from their command lines, and whether to install the skills
   with `npx skills add`. Note the skills commit the install is made from.
 
-## Task 8 - User Documentation
+## Task 9 - User Documentation
 - It is planned as written directly, not through `engo-doco`, which is a
   placeholder. The user has not confirmed this.
 
@@ -45,7 +45,10 @@ Smoke test: `git branch` lists `development`, `staging` and
   `need.md`, which was kept as it is.
 - `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
   It is only changed at the user's direction.
-- Milestone 1 is the MVP and is completed by a release, Task 10.
+- Milestone 1 is the MVP and is completed by a release, Task 11.
+- On 2026-12-22 the user added Task 3, Set Up for Other Plugins, and the
+  tasks after it moved down one, so the old Tasks 3 to 10 are now Tasks 4
+  to 11.
 - The remote `origin` is a private GitHub repo,
   `git@github.com:engomagic/skills.git`, set up by the user on
   2026-12-22 with `master` pushed. It is used as a plain git remote while
@@ -55,7 +58,7 @@ Smoke test: `git branch` lists `development`, `staging` and
   with Opus 5.5, and Pi with a local Qwen model on localhost, on a 3090
   with 24GB, to limit the cost.
 - `engo-forge` covers both GitHub and GitLab in Milestone 1.
-- User documentation is in Milestone 1, Task 8.
+- User documentation is in Milestone 1, Task 9.
 
 # Open Questions
 - Which Qwen model does Pi run on the 3090? TBA by the user.
