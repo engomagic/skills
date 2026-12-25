@@ -245,8 +245,11 @@ release goes through the `engo-forge` skill, and none is made locally.
    to hold: the milestone, or the fixes since the last release.
 2. Write the release's entry in `releases.md`, and set the version in the
    project's version file.
-3. Review. The release branch is not merged until the user has reviewed
-   the release. When presenting it, say what the approval will cover.
+3. Review. Stop here, with nothing committed, and present the release
+   for review. Being told to do or to start the release is not its
+   approval: the approval comes after the user has seen the release
+   notes and the version. When presenting it, say what the approval will
+   cover.
 4. The user's approval of the reviewed release, such as "go ahead",
    covers the whole of the release candidate: steps 5 to 7, the commits,
    the merges into `development` and `staging` and the release candidate
