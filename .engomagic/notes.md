@@ -24,6 +24,19 @@ Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
 `.engomagic/plan.md` lists Tasks 1 to 11 under Milestone 1.
 
+## Task 3 - Set Up for Other Plugins
+The repo holds more than one plugin, see Structure in the README. The
+`obo` plugin is in place with no skills, so installing it is untested.
+The skills CLI has no switch for a plugin: it finds the skills of every
+plugin, and one plugin's skills are selected by the prefix of their
+names. The user rewrote the top of `need.md` for the plugins, and the old
+description is kept under Engomagic Description.
+
+Smoke test: `npx skills add ./ --list` in the repo lists the four
+`engo` skills under Engomagic, `claude plugin validate .` passes, and
+`claude plugin list` shows `engomagic@engomagic-skills` read from
+`skills/`.
+
 # Carried Forward
 ## Task 2 - Initial Manual Tests on Blank Projects
 - Started on 2026-12-21 and paused, to be picked up in another session.
@@ -35,32 +48,22 @@ Smoke test: `git branch` lists `development`, `staging` and
 - To decide with the user: whether they type the prompts or the harnesses
   are driven from their command lines, and whether to install the skills
   with `npx skills add`. Note the skills commit the install is made from.
-
-## Task 3 - Set Up for Other Plugins
-- Started on 2026-12-24. Its branch is `task-3-other-plugins`, made from
-  the Task 2 branch and not from `milestone-1`, since Task 3 is defined
-  in a commit on the Task 2 branch.
-- `plugins/obo/` and its entry in `marketplace.json` are in place, with
-  no skills. The `engomagic` plugin's source is now `./skills`, with its
-  skill paths from there.
-- On 2026-12-25 the user gave the words for the plugins, and `need.md`,
-  the README, the `obo` README and the descriptions in
-  `marketplace.json` were rewritten for them. `# Obo Description` in
-  `need.md` has a `<TODO>` for its categories and skills, which wait on
-  the user.
-- Checked on a scratch copy with a dummy `obo` skill, skills CLI 1.12.2:
-  the CLI reads `marketplace.json` and finds the skills of every plugin,
-  `--skill 'engo*'` and `--skill 'obo*'` install one plugin's skills, and
-  `claude plugin validate` passes with the `./skills` source.
-- Still to do: install the `engomagic` plugin in Claude Code from the
-  local copy with the `./skills` source, which needs the change
-  committed, and install `obo` once it has a skill.
-- `need.md` is above 500 lines, to be checked for splitting when the task
-  is ended.
+- The Task 3 branch was made from this branch, so `milestone-1` holds
+  this task's first commits. After Task 3 was merged this branch was
+  fast forwarded to the tip of `milestone-1`, and the task goes on from
+  there.
 
 ## Task 9 - User Documentation
 - It is planned as written directly, not through `engo-doco`, which is a
   placeholder. The user has not confirmed this.
+
+## Not Yet Planned
+- `# Obo Description` in `need.md` has a `<TODO>` for the Obo categories
+  and skills, which wait on the user. No task makes an `obo` skill yet.
+- The install script, for everything or for one plugin, is deferred until
+  it is needed.
+- `need.md` is above 500 lines. It is not split, since it is only changed
+  at the user's direction.
 
 # Decisions
 - The workflow was set up in this repo on 2026-12-21 from an existing
