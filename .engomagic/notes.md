@@ -22,26 +22,78 @@ description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 10 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 11 under Milestone 1.
+
+## Task 3 - Set Up for Other Plugins
+The repo holds more than one plugin, see Structure in the README. The
+`obo` plugin is in place with no skills, so installing it is untested.
+The skills CLI has no switch for a plugin: it finds the skills of every
+plugin, and one plugin's skills are selected by the prefix of their
+names. The user rewrote the top of `need.md` for the plugins, and the old
+description is kept under Engomagic Description.
+
+Smoke test: `npx skills add ./ --list` in the repo lists the four
+`engo` skills under Engomagic, `claude plugin validate .` passes, and
+`claude plugin list` shows `engomagic@engomagic-skills` read from
+`skills/`.
 
 # Carried Forward
-## Task 8 - User Documentation
+## Task 2 - Initial Manual Tests on Blank Projects
+- Started on 2026-12-21 and paused, to be picked up in another session.
+  Its branch is `task-2-manual-tests-blank-projects`.
+- The three Opus 5.5 run directories beside the repo, for `claude-code`,
+  `opencode` and `pi`, each have `git init` and an empty initial commit.
+  The skills are not installed in them and no run has been made.
+- The local Qwen run has no directory yet, it waits on the model's name.
+- To decide with the user: whether they type the prompts or the harnesses
+  are driven from their command lines, and whether to install the skills
+  with `npx skills add`. Note the skills commit the install is made from.
+- The Task 3 branch was made from this branch, so `milestone-1` holds
+  this task's first commits. After Task 3 was merged this branch was
+  fast forwarded to the tip of `milestone-1`, and the task goes on from
+  there.
+
+## Task 9 - User Documentation
 - It is planned as written directly, not through `engo-doco`, which is a
   placeholder. The user has not confirmed this.
+
+## Not Yet Planned
+- `# Obo Description` in `need.md` has a `<TODO>` for the Obo categories
+  and skills, which wait on the user. No task makes an `obo` skill yet.
+- The install script, for everything or for one plugin, is deferred until
+  it is needed.
+- `need.md` is above 500 lines. It is not split, since it is only changed
+  at the user's direction.
 
 # Decisions
 - The workflow was set up in this repo on 2026-12-21 from an existing
   `need.md`, which was kept as it is.
 - `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
   It is only changed at the user's direction.
-- Milestone 1 is the MVP and is completed by a release, Task 10.
-- The remote is to be a private GitHub repo. The user may set it up before
-  the release. None is added until they say.
+- Milestone 1 is the MVP and is completed by a release, Task 11.
+- On 2026-12-22 the user added Task 3, Set Up for Other Plugins, and the
+  tasks after it moved down one, so the old Tasks 3 to 10 are now Tasks 4
+  to 11.
+- The remote `origin` is a private GitHub repo,
+  `git@github.com:engomagic/skills.git`, set up by the user on
+  2026-12-22 with `master` pushed. It is used as a plain git remote while
+  the workflow is worked. `forge` stays `off`, so nothing is synced with
+  GitHub beyond the branches pushed.
+- On 2026-12-24 the user chose the structure for more than one plugin:
+  `engomagic` stays the default with its skills in `skills/` at the root,
+  and every other plugin is a directory under `plugins/` with its own
+  `skills/<category>/`. `obo` is the first. Each plugin's source in
+  `marketplace.json` is its own directory, `./skills` for `engomagic`,
+  so an install of it holds only its files.
+- On 2026-12-25 the user chose a prefix for each plugin's skill names,
+  `engo` for `engomagic` and `obo` for `obo`, and deferred the install
+  script until it is needed. One plugin's skills are selected in the
+  skills CLI by the prefix.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
   with Opus 5.5, and Pi with a local Qwen model on localhost, on a 3090
   with 24GB, to limit the cost.
 - `engo-forge` covers both GitHub and GitLab in Milestone 1.
-- User documentation is in Milestone 1, Task 8.
+- User documentation is in Milestone 1, Task 9.
 
 # Open Questions
 - Which Qwen model does Pi run on the 3090? TBA by the user.

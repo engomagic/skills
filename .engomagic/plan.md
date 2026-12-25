@@ -11,15 +11,16 @@ and the need clarifier, and the test harness, and licence and CONTRIBUTORS
 in place. This is defined as the MVP for release. 
 
 - Task 1: Initial Scope and Plan [x]
-- Task 2: Initial Manual Tests on Blank Projects [ ]
-- Task 3: Rig Testing While Producing engo-extend [ ]
-- Task 4: Test Harness Isolation [ ]
-- Task 5: Test Harness Automation [ ]
-- Task 6: Rig Testing While Producing engo-clarify [ ]
-- Task 7: Rig Testing While Producing engo-forge [ ]
-- Task 8: User Documentation [ ]
-- Task 9: Publication Preparations [ ]
-- Task 10: Release v0.1.0-rc1 [ ]
+- Task 2: Initial Manual Tests on Blank Projects [/]
+- Task 3: Set Up for Other Plugins [x]
+- Task 4: Rig Testing While Producing engo-extend [ ]
+- Task 5: Test Harness Isolation [ ]
+- Task 6: Test Harness Automation [ ]
+- Task 7: Rig Testing While Producing engo-clarify [ ]
+- Task 8: Rig Testing While Producing engo-forge [ ]
+- Task 9: User Documentation [ ]
+- Task 10: Publication Preparations [ ]
+- Task 11: Release v0.1.0-rc1 [ ]
 
 # Milestone 2 - Knowledge Base MVP
 Implement the knowledge base as a docker image with rag, with self growing

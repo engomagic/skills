@@ -3,6 +3,74 @@ NEED
 
 # Description
 
+Need a repository for collecting and categorising skills, and for testing
+and evaluating them across multiple models and harnesses.
+
+The skills need to be divided by plugins, and by categories within those
+plugins. The default plugin is for the Engomagic skills. Each plugin needs
+to be installable on its own.
+
+A skill's name needs to start with the prefix of its plugin, `engo` for
+the `engomagic` plugin and `obo` for the `obo` plugin, and to be unique
+across the repository.
+
+## Engomagic
+
+The `engomagic` plugin's collection of skills needs to provide a workflow
+for robust engineering.
+
+It needs to take a project from a stated need, through planned milestones
+and tasks, to reviewed merges and releases, keeping the project's context
+in the repository so the work is traceable and carries from one session to
+the next. Systems engineering traceability, generated documentation, a
+knowledge base and skills for engineering tools need to be optional, so a
+project can start with light weight control and grow to full rigor as it
+needs it. It leans toward electronics hardware, FPGA and embedded design,
+and needs to be extendable for any engineering domain. The full
+description is under Engomagic Description.
+
+## Obo
+
+The `obo` plugin's collection of skills needs to provide an operational
+workflow for a business, club, organization or individual. It needs to
+provide a workflow that is created dynamically, with data storage and the
+capability to view that data. The full description is under Obo
+Description.
+
+# Install
+
+The skills need to be installable as Claude plugins, one for each plugin
+in the repository, or using the vercel-labs/skills npx installer, for every
+skill or for the skills of one plugin. MCPs are installed separately, but
+where skills need them the documentation or installation method needs to
+include this. A hosted install script that installs all the skills and
+MCPs, or only those of one plugin, is desirable.
+
+# Testing
+
+The repository needs to implement a testing framework and the preferred example
+is docs.harborframework.com (github harbor-framework/harbor), but a better
+equivalent may be used so long as it can test skills across different models
+with different harnesses with predefined evaluation prompts, and test cases. 
+
+It does not need to be overly elaborate at first, but needs to operate
+in an equivalent ways as to how Claude tests skills with different evaluation
+cases but work with open router and isolated harness set ups.
+
+For each skill there should be inputs as files and / or prompts or chains of
+prompts and should be expected results with something objective that can be
+assessed as having being complete.
+
+The test automation scripts need to be controllable. Tests cost tokens so
+running all tests should be rare, tests should be selectively run for a range
+of models or harnesses and can be exuded if they require MCP calls to external
+hardware, as that hardware may not be available.
+
+Test results will be published using the internal documentation skills, but
+the intent is to present them as a matrix for each skill with model and harness.
+
+# Engomagic Description
+
 Need a Collection of different skills that can be installed in various
 harnesses that provides for robust engineering, or can be used for light weight
 project control for anything requiring general repository control, and task and
@@ -41,38 +109,7 @@ These skills needs to be tested across different models and harnesses. An
 objective of these skills is that they improve performance of smaller or
 cheaper models for these types of tasks. This needs to be measurable.
 
-# Install
-
-The skills need to be installable as a single Claude plugin, or using
-vercel-labs/skills npx installer. MCPs are installed separately, but where
-skills need them the documentation or installation method needs to include
-this. A hosted install script that installs all the skills and MCPs is
-desirable.
-
-# Testing
-
-The repository needs to implement a testing framework and the preferred example
-is docs.harborframework.com (github harbor-framework/harbor), but a better
-equivalent may be used so long as it can test skills across different models
-with different harnesses with predefined evaluation prompts, and test cases. 
-
-It does not need to be overly elaborate at first, but needs to operate
-in an equivalent ways as to how Claude tests skills with different evaluation
-cases but work with open router and isolated harness set ups.
-
-For each skill there should be inputs as files and / or prompts or chains of
-prompts and should be expected results with something objective that can be
-assessed as having being complete.
-
-The test automation scripts need to be controllable. Tests cost tokens so
-running all tests should be rare, tests should be selectively run for a range
-of models or harnesses and can be exuded if they require MCP calls to external
-hardware, as that hardware may not be available.
-
-Test results will be published using the internal documentation skills, but
-the intent is to present them as a matrix for each skill with model and harness.
-
-# Categories
+# Engomagic Categories
 
 The skills need to be divided into different categories, this is both to help
 maintain and test them as they grow in number and to aid in separating them
@@ -187,8 +224,7 @@ in the ecosystem.
 The idea is that if someone has a new tool or device, or even a utility
 that they want to add, it can be made for them locally, and they can
 be encouraged to publish and share it.
-
-# Skills
+# Engomagic Skills
 
 The needed skills are summarized below, in some cases the name and description
 is given, and a summary which is not literal, but should be better designed
@@ -752,6 +788,18 @@ perhaps documentation, but is intended for a completely different application,
 and is father customized.
 
 It is the intent to use this to make the custom harness using these skills.
+
+# Obo Description
+
+The `obo` plugin needs to provide an operational workflow for a business,
+club, organization or individual.
+
+The workflow needs to be created dynamically, to suit whoever is using it,
+and needs to come with data storage and the capability to view the data.
+
+Its skills are named `obo` and `obo-*`, in categories of its own.
+
+<TODO>The Obo categories and skills are to be described here.</TODO>
 
 ---
 

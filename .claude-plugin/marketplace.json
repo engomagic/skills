@@ -4,19 +4,25 @@
     "name": "Engomagic"
   },
   "metadata": {
-    "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base."
+    "description": "Agent skills collected and categorised into plugins, and tested and evaluated across multiple models and harnesses."
   },
   "plugins": [
     {
       "name": "engomagic",
-      "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base.",
-      "source": "./",
+      "description": "The default plugin. A workflow for robust engineering: a project and git workflow with a local context committed with the project, and optional systems engineering traceability and generated documentation. Also suits light weight project, task and milestone control.",
+      "source": "./skills",
       "skills": [
-        "./skills/workflow/engo",
-        "./skills/workflow/engo-workflow",
-        "./skills/engineering/engo-syseng",
-        "./skills/documentation/engo-doco"
+        "./workflow/engo",
+        "./workflow/engo-workflow",
+        "./engineering/engo-syseng",
+        "./documentation/engo-doco"
       ]
+    },
+    {
+      "name": "obo",
+      "description": "An operational workflow for a business, club, organization or individual, created dynamically, with data storage and the capability to view that data.",
+      "source": "./plugins/obo",
+      "skills": []
     }
   ]
 }
