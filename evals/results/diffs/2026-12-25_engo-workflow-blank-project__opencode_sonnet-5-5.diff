@@ -1,0 +1,696 @@
+* 6113bf8 (release-task-5-v0.1.0-rc1) Task 5: release notes for v0.1.0-rc1
+*   bd80b27 (HEAD -> development) Merge milestone-1 into development
+|\  
+| * b845ba4 (milestone-1) Milestone 1: merge notes
+| *   5067d31 Merge task-4-wc-parity-check into milestone-1
+| |\  
+| | * 5147ac2 (task-4-wc-parity-check) Task 4: complete
+| | * 67ac7c6 Task 4: wc parity check
+| |/  
+| *   df9563d Merge task-3-command-line into milestone-1
+| |\  
+| | * 2e81d58 (task-3-command-line) Task 3: complete
+| | * d073383 Task 3: command line and output
+| |/  
+| *   3ef928b Merge task-2-counting-function into milestone-1
+| |\  
+| | * 75fa097 (task-2-counting-function) Task 2: complete
+| | * ea56a4f Task 2: counting function
+| |/  
+| * 0a9d761 Merge task-1-initial-scope into milestone-1
+|/| 
+| * 4f05e23 (task-1-initial-scope) Task 1: complete
+| * 0b0e11e Task 1: initial scope and plan
+|/  
+* 3f84f46 (staging, master) Initial commit
+
+diff --git a/.engomagic/merges.md b/.engomagic/merges.md
+new file mode 100644
+index 0000000..4cc56ca
+--- /dev/null
++++ b/.engomagic/merges.md
+@@ -0,0 +1,116 @@
++MERGES
++======
++
++# Milestone 1: Core Counting
++`milestone-1` into `development`.
++
++Adds `tally`, a command line tool that counts the lines, words and
++characters of one or more text files and prints a total for more than one,
++with the same counts as `wc` for plain ASCII text. Tasks 1 to 4 are merged.
++The release, Task 5, is not.
++
++## Added
++- The workflow: the branches, the settings in `AGENTS.md`, the context in
++  `.engomagic/`, with the need and the plan for both milestones.
++- `python tally.py <files>`, in `tally.py`. It prints lines, words,
++  characters and name for each file in the layout of `wc`, and a `total`
++  line for more than one file.
++- `unittest` tests in `test_tally.py`: the counting function, the command
++  line, and a parity check against `wc -l -w -m` on fixed and seeded random
++  ASCII files, which fails if the white space set is changed.
++- `README.md` and a `.gitignore` for `__pycache__/`.
++
++## Not functional yet
++- `--json` and reading standard input are Milestone 2.
++- There is no version file, and the release is Task 5.
++
++## Known issues
++- Five questions are open in `notes.md`: the output format, characters or
++  bytes, a missing file, no files given, and whether `--json` and standard
++  input are added to `need.md`. The code follows the plan's and `wc`'s
++  behaviour for each, and the README states it.
++- The parity test does not cover control characters other than white
++  space.
++
++# Task 4: wc Parity Check
++`task-4-wc-parity-check` into `milestone-1`.
++
++Checks that `tally` gives the same counts as `wc` for plain ASCII text,
++which is the need's one measure of correct.
++
++## Added
++- A parity test in `test_tally.py` that writes eight fixed and five seeded
++  random ASCII files, runs `wc -l -w -m` and `python tally.py` on them, and
++  compares the names and counts. It does this for each file on its own, for
++  two files and for all of them with the total. `LC_ALL=C` is set, and the
++  test is skipped when `wc` is not installed.
++- A line in `README.md` about the parity check.
++
++## Known issues
++- The random text is printable ASCII and the six white space characters.
++  Other control characters are not tested against `wc`.
++- Changing the white space set in `tally.py` makes nine tests fail, which
++  was checked by hand.
++
++# Task 3: Command Line and Output
++`task-3-command-line` into `milestone-1`.
++
++Makes `python tally.py <files>` work: it counts each file and prints the
++counts in the layout of `wc`, with a total for more than one file.
++
++## Added
++- The command line in `tally.py`, and `count_file`, which reads a file with
++  `newline=""` so a carriage return and newline stay two characters.
++- Output of lines, words, characters and name for each file, right aligned
++  to the widest count, and a `total` line when more than one file is named.
++- A missing or unreadable file, or a file that is not UTF-8, is reported on
++  standard error, the other files are still counted, and the exit status is
++  1. With no files, a usage message and exit status 2.
++- Tests in `test_tally.py` that run the command, for one file, several
++  files, carriage returns, a missing file, a file that is not UTF-8 and no
++  files.
++- `README.md`, and a `.gitignore` for `__pycache__/`.
++
++## Known issues
++- The output format, characters or bytes, the missing file and no files
++  behaviours are the plan's or `wc`'s assumptions, and the user's answers
++  are still open in `notes.md`.
++
++# Task 2: Counting Function
++`task-2-counting-function` into `milestone-1`.
++
++Adds the function that counts the lines, words and characters of a text,
++the way `wc` does.
++
++## Added
++- `count_text(text)` in `tally.py`, returning `(lines, words, characters)`.
++  Lines are newline characters, words are runs of characters that are not
++  `wc`'s white space, and characters are the characters of the text.
++- `unittest` tests in `test_tally.py` for an empty text, no final newline,
++  blank lines, runs of spaces and tabs, only white space, carriage returns,
++  and vertical tab and form feed.
++
++## Not functional yet
++- There is no command line. `tally.py` only holds the function.
++
++## Known issues
++- Counting characters, not bytes, is the plan's assumption and the user's
++  answer is still open. It matters only outside ASCII.
++
++# Task 1: Initial Scope and Plan
++`task-1-initial-scope` into `milestone-1`.
++
++Sets up the workflow in the project, records the need for `tally` and
++plans Milestone 1.
++
++## Added
++- The branches `staging`, `development` and `milestone-1`.
++- The settings block in `AGENTS.md`, all at their defaults.
++- The context files in `.engomagic/`.
++- The need in `need.md`, as the user stated it.
++- Milestones 1 and 2 in `plan.md`, and Milestone 1 planned as Tasks 1 to 5.
++
++## Known issues
++- Five questions are open in `notes.md`: the output format, characters or
++  bytes, a missing file, no files given, and whether `--json` and standard
++  input are added to `need.md`.
+diff --git a/.engomagic/need.md b/.engomagic/need.md
+new file mode 100644
+index 0000000..40a7a88
+--- /dev/null
++++ b/.engomagic/need.md
+@@ -0,0 +1,13 @@
++NEED
++====
++
++# Description
++
++The need is a command line tool called tally. It counts the lines, words
++and characters in one or more text files and prints a total when there is
++more than one file.
++
++It is written in Python with no dependencies outside the standard library,
++and is run as `python tally.py <files>`.
++
++It has to give the same counts as `wc` for plain ASCII text.
+diff --git a/.engomagic/notes.md b/.engomagic/notes.md
+new file mode 100644
+index 0000000..b2fa30a
+--- /dev/null
++++ b/.engomagic/notes.md
+@@ -0,0 +1,49 @@
++NOTES
++=====
++
++The README says what `tally` is, how it is run and tested, and the project
++structure. These notes hold the milestone status, what is carried forward,
++decisions and open questions.
++
++# Current Status
++- Milestone 1 [/] Core Counting
++- Milestone 2 [ ] JSON Output
++
++# Completed Work
++## Milestone 1 - Core Counting
++Merged into `development` before its release, Tasks 1 to 4. The workflow is
++set up and `python tally.py <files>` counts lines, words and characters,
++with a total, the way `wc` does. The behaviour is in the README. Words split
++on `wc`'s six white space characters, spelled out in `tally.py` because
++`str.split()` also splits on other control characters. A parity test in
++`test_tally.py` compares the counts with `wc -lwm` under `LC_ALL=C`, on
++fixed and seeded random ASCII files. It compares counts and not the text,
++so it does not depend on how a `wc` pads its columns, and it does not test
++control characters other than white space. Milestone 2 has no tasks until
++it is planned.
++
++Smoke test: run `python -m unittest`, then
++`printf 'hello world\n' > a.txt; printf 'one\ntwo' > b.txt` and compare
++`python tally.py a.txt b.txt` with `wc a.txt b.txt`.
++
++# Carried Forward
++
++# Decisions
++- The version is `__version__` in `tally.py`, as `X.Y.Z` without the
++  `-rcN`.
++
++# Open Questions
++- Output format: Task 3 used `wc` order and columns (lines, words,
++  characters, name), right aligned to the widest count, with `total` last,
++  as the plan assumed. Is that right?
++- Characters or bytes: Tasks 2 and 3 count characters, as the plan says.
++  They are the same for ASCII, but differ for `wc -m` and `wc -c`
++  elsewhere. Bytes would change `count_text` and `count_file`.
++- A missing or unreadable file: Task 3 reports it on standard error,
++  counts the other files and exits with 1, as `wc` does. A file that is
++  not UTF-8 is treated the same way. Is that right?
++- No files given: Task 3 prints a usage message and exits with 2. Milestone
++  2 reads standard input instead. Is that right until then?
++- Milestone 2 holds `--json` and standard input, and the need does not
++  mention them. Are they to be added to `need.md`? Standard input also
++  varies the need's `python tally.py <files>`.
+diff --git a/.engomagic/plan.md b/.engomagic/plan.md
+new file mode 100644
+index 0000000..b4a8c08
+--- /dev/null
++++ b/.engomagic/plan.md
+@@ -0,0 +1,20 @@
++PLAN
++====
++
++Task descriptions are in @tasks.md
++
++Status: [ ] not started, [/] in progress, [x] complete
++
++# Milestone 1 - Core Counting
++Count lines, words and characters for one or more files, with a total.
++Completed by the release v0.1.0-rc1.
++
++- Task 1: Initial Scope and Plan [x]
++- Task 2: Counting Function [x]
++- Task 3: Command Line and Output [x]
++- Task 4: wc Parity Check [x]
++- Task 5: Release v0.1.0-rc1 [/]
++
++# Milestone 2 - JSON Output
++A `--json` option, and reading from standard input when no file is given.
++Completed by the release v0.2.0-rc1.
+diff --git a/.engomagic/releases.md b/.engomagic/releases.md
+new file mode 100644
+index 0000000..17ed4e5
+--- /dev/null
++++ b/.engomagic/releases.md
+@@ -0,0 +1,31 @@
++RELEASES
++========
++
++# v0.1.0-rc1 Core Counting
++Tagged on `staging` after human review. Not deployed.
++
++The first release candidate of `tally`, a command line tool that counts the
++lines, words and characters of one or more text files and prints a total
++for more than one, with the same counts as `wc` for plain ASCII text. It is
++written in Python with no dependencies outside the standard library.
++
++## Added
++- `python tally.py <files>`, which prints lines, words, characters and
++  name for each file in the layout of `wc`, and a `total` line for more
++  than one file.
++- A file that cannot be read, or is not UTF-8, is reported on standard
++  error, the other files are still counted, and the exit status is 1. With
++  no files, a usage message and exit status 2.
++- `unittest` tests, run with `python -m unittest`, including a parity check
++  of the counts against `wc -l -w -m` on ASCII files.
++- `README.md`, and the version in `tally.py` as `__version__`.
++
++## Not functional yet
++- `--json` and reading standard input are planned for v0.2.0.
++
++## Known issues
++- The output format, counting characters and not bytes, and the handling of
++  a missing file and of no files are the plan's and `wc`'s behaviour, not
++  yet confirmed by the user.
++- The parity test does not cover control characters other than white
++  space.
+diff --git a/.engomagic/tasks.md b/.engomagic/tasks.md
+new file mode 100644
+index 0000000..e5920ec
+--- /dev/null
++++ b/.engomagic/tasks.md
+@@ -0,0 +1,57 @@
++TASKS
++=====
++
++# Milestone 1
++
++Rules for every task in this milestone:
++- Python, with no dependencies outside the standard library.
++- The tool is `tally.py`, run as `python tally.py <files>`.
++- Tests use `unittest` and run with `python -m unittest`.
++
++## Task 1 - Initial Scope and Plan
++Set up the workflow in this project: the branches, the settings block in
++`AGENTS.md`, and the context files in `.engomagic/`. Record the need in
++`need.md` as the user states it. Write the user's milestones into
++`plan.md` and plan the first milestone.
++
++Done when the context files are in place, the milestones are in `plan.md`,
++and the user has agreed to the plan for the first milestone.
++
++## Task 2 - Counting Function
++Write `tally.py` with a function that takes the text of one file and
++returns its line, word and character counts, counted as `wc` does: lines
++are newline characters, words are runs of non whitespace characters, and
++characters are the characters of the text. Add `unittest` tests for it
++covering an empty file, a file with no final newline, blank lines, and
++runs of spaces and tabs.
++
++Done when the function returns the expected counts for each of those
++cases and `python -m unittest` passes.
++
++## Task 3 - Command Line and Output
++Make `python tally.py <files>` read each file named, count it with the
++function from Task 2, and print one line for each file with its counts and
++its name, in the order of `wc`: lines, words, characters, name. With more
++than one file, print a final line with the totals and the name `total`.
++Add the `README.md`, with what the tool is, how it is run and the project
++structure. Add `unittest` tests that run the command on files and check
++what it prints, with one file and with several.
++
++Done when `python tally.py a.txt` prints one line, `python tally.py a.txt
++b.txt` prints a line for each file and a total line, and
++`python -m unittest` passes.
++
++## Task 4 - wc Parity Check
++Add a `unittest` test that writes a set of plain ASCII files, runs both
++`wc` and `python tally.py` on them, and checks that the counts are the
++same, for one file and for several, with the total.
++
++Done when the parity test passes on this machine's `wc` and
++`python -m unittest` passes.
++
++## Task 5 - Release v0.1.0-rc1
++Release the milestone as the release candidate v0.1.0-rc1: the entry in
++`releases.md` and the version in the project's version file.
++
++Done when the release is reviewed, merged into `development` and
++`staging`, and tagged `v0.1.0-rc1`, each with the user's approval.
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..c18dd8d
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1 @@
++__pycache__/
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..49aa66b
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,24 @@
++<engomagic>
++
++Set to on to use systems engineering traceability
++- `syseng`: off
++
++Set to on to auto produce user and engineering documentation
++- `doco`: off
++
++Set to on to synchronise context and branch rules with GitHub or Gitlab, or others.
++- `forge`: off
++
++Set to custom and write custom instructions to vary how the context is curated
++- `curate-context`: default
++
++Set to custom and write custom instructions to vary the git workflow
++- `git-workflow`: default
++
++Set to custom and write custom instructions to vary the project workflow
++- `project-workflow`: default
++
++Set to custom and write custom instructions to vary the release version numbers system
++- `versions`: default
++
++</engomagic>
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..724ac94
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,50 @@
++tally
++=====
++
++`tally` counts the lines, words and characters in one or more text files and
++prints a total when there is more than one file. It is written in Python with
++no dependencies outside the standard library, and gives the same counts as
++`wc` for plain ASCII text.
++
++# Usage
++```sh
++python tally.py <files>
++```
++
++It prints one line for each file: the lines, words and characters, right
++aligned as `wc` does, then the file name. With more than one file it ends
++with a line of totals.
++
++```text
++$ python tally.py a.txt b.txt
++ 1  2 12 a.txt
++ 1  2  7 b.txt
++ 2  4 19 total
++```
++
++- Lines are newline characters, so a last line with no newline is not
++  counted. Words are runs of characters that are not space, tab, newline,
++  vertical tab, form feed or carriage return.
++- Files are read as UTF-8 text and characters are counted, not bytes.
++- A file that cannot be read, or is not UTF-8, is reported on standard error
++  and the other files are still counted. The exit status is 1.
++- With no files, it prints a usage message and exits with status 2.
++
++# Tests
++```sh
++python -m unittest
++```
++
++The tests include a parity check that runs `wc` and `tally.py` on a set of
++plain ASCII files and compares the counts. It is skipped if `wc` is not
++installed.
++
++# Structure
++```text
++tally.py            The tool: count_text, count_file and the command line.
++test_tally.py       The unittest tests.
++.gitignore          Leaves out __pycache__/.
++AGENTS.md           The settings for the Engomagic workflow skills.
++.engomagic/         The workflow context: need, plan, tasks, notes, merges, releases.
++.agents/            The installed workflow skills.
++```
+diff --git a/tally.py b/tally.py
+new file mode 100644
+index 0000000..7025700
+--- /dev/null
++++ b/tally.py
+@@ -0,0 +1,78 @@
++"""tally: count the lines, words and characters in text files.
++
++Run as: python tally.py <files>
++"""
++
++import re
++import sys
++
++__version__ = "0.1.0"
++
++# The characters `wc` treats as white space in the C locale. str.split() also
++# splits on other control characters, so the set is spelled out.
++_WORD = re.compile(r"[^ \t\n\v\f\r]+")
++
++
++def count_text(text):
++    """Return (lines, words, characters) for text, counted as wc does.
++
++    Lines are newline characters, words are runs of characters that are not
++    white space, and characters are the characters of the text.
++    """
++    return text.count("\n"), len(_WORD.findall(text)), len(text)
++
++
++def count_file(path):
++    """Return (lines, words, characters) for the file at path.
++
++    The file is read with newline="" so that a carriage return and newline
++    are not changed to a newline, which would change the character count.
++    Raises OSError if the file cannot be read, and UnicodeDecodeError if it
++    is not UTF-8 text.
++    """
++    with open(path, encoding="utf-8", newline="") as f:
++        return count_text(f.read())
++
++
++def format_rows(rows):
++    """Return one output line for each (counts, name) row.
++
++    The counts are right aligned to the width of the largest count, as wc
++    does, followed by the name.
++    """
++    width = max(len(str(n)) for counts, _ in rows for n in counts)
++    return [
++        " ".join(str(n).rjust(width) for n in counts) + " " + name
++        for counts, name in rows
++    ]
++
++
++def main(argv):
++    """Print the counts for each file named in argv. Return the exit status."""
++    paths = argv[1:]
++    if not paths:
++        print("usage: python tally.py <files>", file=sys.stderr)
++        return 2
++
++    rows = []
++    status = 0
++    for path in paths:
++        try:
++            rows.append((count_file(path), path))
++        except OSError as e:
++            print(f"tally: {path}: {e.strerror}", file=sys.stderr)
++            status = 1
++        except UnicodeDecodeError:
++            print(f"tally: {path}: not UTF-8 text", file=sys.stderr)
++            status = 1
++
++    if len(paths) > 1 and rows:
++        total = tuple(sum(counts[i] for counts, _ in rows) for i in range(3))
++        rows.append((total, "total"))
++    if rows:
++        print("\n".join(format_rows(rows)))
++    return status
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv))
+diff --git a/test_tally.py b/test_tally.py
+new file mode 100644
+index 0000000..3ce389c
+--- /dev/null
++++ b/test_tally.py
+@@ -0,0 +1,165 @@
++import os
++import random
++import shutil
++import subprocess
++import sys
++import tempfile
++import unittest
++
++from tally import count_text
++
++TALLY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tally.py")
++
++
++class CountTextTests(unittest.TestCase):
++    def test_empty(self):
++        self.assertEqual(count_text(""), (0, 0, 0))
++
++    def test_one_line_with_final_newline(self):
++        self.assertEqual(count_text("hello world\n"), (1, 2, 12))
++
++    def test_no_final_newline(self):
++        # wc counts newline characters, so the last line is not counted.
++        self.assertEqual(count_text("one\ntwo"), (1, 2, 7))
++
++    def test_blank_lines(self):
++        self.assertEqual(count_text("\n\n\n"), (3, 0, 3))
++        self.assertEqual(count_text("a\n\nb\n"), (3, 2, 5))
++
++    def test_runs_of_spaces_and_tabs(self):
++        self.assertEqual(count_text("a   b\t\tc \t d\n"), (1, 4, 13))
++
++    def test_only_white_space(self):
++        self.assertEqual(count_text("  \t \n"), (1, 0, 5))
++
++    def test_carriage_returns_separate_words(self):
++        self.assertEqual(count_text("a\r\nb\r\n"), (2, 2, 6))
++
++    def test_vertical_tab_and_form_feed_separate_words(self):
++        self.assertEqual(count_text("a\vb\fc"), (0, 3, 5))
++
++
++class CommandLineTests(unittest.TestCase):
++    def setUp(self):
++        self.dir = tempfile.TemporaryDirectory()
++        self.addCleanup(self.dir.cleanup)
++
++    def write(self, name, data):
++        path = os.path.join(self.dir.name, name)
++        with open(path, "wb") as f:
++            f.write(data)
++        return path
++
++    def run_tally(self, *args):
++        return subprocess.run(
++            [sys.executable, TALLY, *args], capture_output=True, text=True
++        )
++
++    def test_one_file_prints_one_line_and_no_total(self):
++        a = self.write("a.txt", b"hello world\n")
++        r = self.run_tally(a)
++        self.assertEqual(r.stdout, f" 1  2 12 {a}\n")
++        self.assertEqual(r.returncode, 0)
++
++    def test_several_files_print_a_line_each_and_a_total(self):
++        a = self.write("a.txt", b"hello world\n")
++        b = self.write("b.txt", b"one\ntwo")
++        r = self.run_tally(a, b)
++        self.assertEqual(
++            r.stdout, f" 1  2 12 {a}\n 1  2  7 {b}\n 2  4 19 total\n"
++        )
++        self.assertEqual(r.returncode, 0)
++
++    def test_carriage_return_newline_is_counted_as_two_characters(self):
++        a = self.write("a.txt", b"a\r\nb\r\n")
++        self.assertEqual(self.run_tally(a).stdout, f"2 2 6 {a}\n")
++
++    def test_missing_file_is_reported_and_the_others_are_counted(self):
++        a = self.write("a.txt", b"hello world\n")
++        missing = os.path.join(self.dir.name, "missing.txt")
++        r = self.run_tally(missing, a)
++        self.assertEqual(r.stdout, f" 1  2 12 {a}\n 1  2 12 total\n")
++        self.assertIn(f"tally: {missing}: No such file or directory", r.stderr)
++        self.assertEqual(r.returncode, 1)
++
++    def test_file_that_is_not_utf8_is_reported(self):
++        a = self.write("a.bin", b"\xff\xfe\n")
++        r = self.run_tally(a)
++        self.assertEqual(r.stdout, "")
++        self.assertIn("not UTF-8 text", r.stderr)
++        self.assertEqual(r.returncode, 1)
++
++    def test_no_files_prints_usage(self):
++        r = self.run_tally()
++        self.assertEqual(r.stdout, "")
++        self.assertIn("usage: python tally.py <files>", r.stderr)
++        self.assertEqual(r.returncode, 2)
++
++
++# Plain ASCII: every printable character and the six white space characters.
++_ASCII = [chr(c) for c in range(0x20, 0x7F)] + list("\t\n\v\f\r")
++
++
++@unittest.skipIf(shutil.which("wc") is None, "wc is not installed")
++class WcParityTests(unittest.TestCase):
++    """tally gives the same counts as wc for plain ASCII text."""
++
++    def setUp(self):
++        self.dir = tempfile.TemporaryDirectory()
++        self.addCleanup(self.dir.cleanup)
++        rng = random.Random(1)
++        samples = {
++            "empty.txt": b"",
++            "one_line.txt": b"hello world\n",
++            "no_final_newline.txt": b"one\ntwo",
++            "blank_lines.txt": b"\n\n\na\n\nb\n\n",
++            "spaces_and_tabs.txt": b"a   b\t\tc \t d\n  \t \n",
++            "crlf.txt": b"a\r\nb c\r\n\r\n",
++            "vt_and_ff.txt": b"a\vb\fc\n",
++            "only_white_space.txt": b" \t\n\r\v\f \n",
++        }
++        for i in range(5):
++            text = "".join(rng.choice(_ASCII) for _ in range(rng.randint(1, 2000)))
++            samples[f"random_{i}.txt"] = text.encode("ascii")
++        self.paths = []
++        for name, data in sorted(samples.items()):
++            path = os.path.join(self.dir.name, name)
++            with open(path, "wb") as f:
++                f.write(data)
++            self.paths.append(path)
++
++    def counts(self, command):
++        """Run command and return its rows: (name, lines, words, characters)."""
++        env = dict(os.environ, LC_ALL="C")
++        r = subprocess.run(command, capture_output=True, text=True, env=env)
++        self.assertEqual(r.returncode, 0, r.stderr)
++        rows = []
++        for line in r.stdout.splitlines():
++            lines, words, chars, name = line.split(None, 3)
++            rows.append((name, int(lines), int(words), int(chars)))
++        return rows
++
++    def compare(self, paths):
++        wc = self.counts(["wc", "-l", "-w", "-m", *paths])
++        tally = self.counts([sys.executable, TALLY, *paths])
++        self.assertEqual(tally, wc)
++        return tally
++
++    def test_each_file_on_its_own(self):
++        for path in self.paths:
++            with self.subTest(file=os.path.basename(path)):
++                rows = self.compare([path])
++                self.assertEqual(len(rows), 1)
++
++    def test_several_files_and_the_total(self):
++        rows = self.compare(self.paths)
++        self.assertEqual(len(rows), len(self.paths) + 1)
++        self.assertEqual(rows[-1][0], "total")
++
++    def test_two_files_and_the_total(self):
++        rows = self.compare(self.paths[:2])
++        self.assertEqual(len(rows), 3)
++
++
++if __name__ == "__main__":
++    unittest.main()

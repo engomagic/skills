@@ -77,6 +77,22 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   from step 4, see the log of runs. Not established: whether the 32768
   token context is what stopped it, and why Opencode refused the copy
   command in step 2. The rule in `tasks.md` still names Pi.
+- A second set was run with Sonnet 5.5 in the three harnesses, at the
+  user's direction, from skills commit `ead2550`: Claude Code 61 of 62,
+  Pi 57 and Opencode 56. Their directories are beside the repo, ending
+  `_sonnet-5-5`. What they showed, not fixed, to decide with the user:
+  - In Pi and Opencode, "I have reviewed the release. Go ahead." in step
+    11 was taken as approval of the commit only, and the merges and the
+    tag were asked for again. The skill says to ask every time, and does
+    not say what the approval of a reviewed release covers. Either the
+    skill says so or the step 11 prompt names what is approved.
+  - In Claude Code, the task was committed in step 6 before the user's
+    word, with only the merge left waiting.
+  - Opencode, driven with `opencode run`, refuses a command it reads as
+    outside the project, such as one with `cd ..`, and the session ends.
+    This ended step 13 of the Sonnet run, and may be what refused the
+    copy command in the Qwen run. `--auto` would allow it and was not
+    used.
 - Still to decide with the user: in the Claude Code, Pi and first
   Opencode runs the milestone's merge notes commit and review were made
   at the end of the batch, before the user asked for the merge. In the
