@@ -41,13 +41,29 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
 ## Task 2 - Initial Manual Tests on Blank Projects
 - Started on 2026-12-21 and paused, to be picked up in another session.
   Its branch is `task-2-manual-tests-blank-projects`.
-- The three Opus 5.5 run directories beside the repo, for `claude-code`,
-  `opencode` and `pi`, each have `git init` and an empty initial commit.
-  The skills are not installed in them and no run has been made.
+- On 2026-12-25 the user chose Opus 5.6 in place of Opus 5.5, as the
+  latest, and for the runs to be driven from the command line. The rule
+  in `tasks.md` still says Opus 5.5.
+- The three run directories beside the repo are
+  `engo-workflow-blank-project__<harness>_opus-5-6`. Each has the four
+  `engo` skills to be installed with
+  `npx skills add <repo> --skill 'engo*' -a <harness> --copy`, and
+  `.claude/` or `.agents/` and `skills-lock.json` in `.git/info/exclude`
+  so the install is not in the run's diff.
+- The Claude Code run is made and recorded, 61 of 61, from skills commit
+  `7ceebc9`. It was driven with `claude -p --model claude-opus-5-6`, the
+  first prompt on its own and the rest with `--resume <session id>`, and
+  step 13 in a new session.
+- The Pi and Opencode runs are not made. Their OpenRouter lists have
+  `anthropic/claude-opus-5.5` and `~anthropic/claude-opus-latest` and no
+  Opus 5.6, so the model waits on the user.
+- What the Claude Code run showed, to decide with the user: the
+  milestone's merge notes commit and review are made at the end of a
+  batch, before the user asks for the merge; the release put the version
+  in `tally.py` and not in a version file, which step 10 expects; the
+  Prepare steps in `evals/README.md` do not say to exclude the install
+  from git, or how to drive a harness from its command line.
 - The local Qwen run has no directory yet, it waits on the model's name.
-- To decide with the user: whether they type the prompts or the harnesses
-  are driven from their command lines, and whether to install the skills
-  with `npx skills add`. Note the skills commit the install is made from.
 - The Task 3 branch was made from this branch, so `milestone-1` holds
   this task's first commits. After Task 3 was merged this branch was
   fast forwarded to the tip of `milestone-1`, and the task goes on from
