@@ -59,7 +59,7 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   session: `claude -p --model claude-opus-5-6` then `--resume <id>`,
   `pi -p -a --model <model>` then `-c`, and `opencode run -m <model>`
   then `-c`.
-- Fixed from the runs, in skills commit `ead2550`: the skill says an
+- Fixed from the runs, in skills commit `5773aaf`: the skill says an
   answer covers only what it answers, that the need changes only on an
   answer to that question, and that a decision is the user's. Step 5
   checks `need.md` is unchanged, step 10 takes the version in a version
@@ -77,23 +77,23 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   from step 4, see the log of runs. Not established: whether the 32768
   token context is what stopped it, and why Opencode refused the copy
   command in step 2. The rule in `tasks.md` still names Pi.
-- A set was run with Sonnet 5.5 in the three harnesses, from `ead2550`:
+- A set was run with Sonnet 5.5 in the three harnesses, from `5773aaf`:
   Claude Code 61 of 62, Pi 57 and Opencode 56. In Pi and Opencode "go
   ahead" on the reviewed release was taken as approval of the commit
   only, and the release was not completed.
 - On 2026-12-25 the user set the need rules and asked for the release
-  approval to be defined, in skills commit `5fe0230`: the user controls
+  approval to be defined, in skills commit `95386ab`: the user controls
   `need.md`, the agent may suggest a change and make it when the user
   agrees, never to match what was built, and a difference between the
   project and the need is settled by changing the need, changing the
   project, or noting a known exception. The approval of a reviewed
   release covers its commits, its merges into `development` and
   `staging` and its release candidate tag, and never production.
-- Opus and Sonnet were run again in the three harnesses from `5fe0230`.
+- Opus and Sonnet were run again in the three harnesses from `95386ab`.
   Every run completed the release in step 11 and left `need.md`
   unchanged. Opus: Pi 62 of 62, Opencode 62, and Claude Code 59, where
   "Do the release." was taken as the approval and the release was made
-  with no review. That was fixed in `1e1b908`, and the Claude Code run
+  with no review. That was fixed in `5e31696`, and the Claude Code run
   made again passed 62. Sonnet: Claude Code 62, Pi 61, Opencode 56.
 - Every run's directory is kept beside the repo, a second or third run
   of the same harness and model with `_run-<n>` on its name, and every
