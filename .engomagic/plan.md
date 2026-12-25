@@ -18,9 +18,11 @@ in place. This is defined as the MVP for release.
 - Task 6: Test Harness Automation [ ]
 - Task 7: Rig Testing While Producing engo-clarify [ ]
 - Task 8: Rig Testing While Producing engo-forge [ ]
-- Task 9: User Documentation [ ]
-- Task 10: Publication Preparations [ ]
-- Task 11: Release v0.1.0-rc1 [ ]
+- Task 9: User Documentation and engo-doco [ ]
+- Task 10: Systems Engineering and engo-syseng [ ]
+- Task 11: Organic Growth and Help [ ]
+- Task 12: Publication Preparations [ ]
+- Task 13: Release v0.1.0-rc1 [ ]
 
 # Milestone 2 - Knowledge Base MVP
 Implement the knowledge base as a docker image with rag, with self growing

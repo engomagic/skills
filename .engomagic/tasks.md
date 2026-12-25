@@ -5,8 +5,8 @@ TASKS
 
 Rules for every task in this milestone:
 - The skills of this milestone are `engo-workflow` with its `engo` entry
-  point, `engo-extend`, `engo-clarify` and `engo-forge`. What each is to
-  provide is under Skills in `need.md`.
+  point, `engo-extend`, `engo-clarify`, `engo-forge`, `engo-doco` and
+  `engo-syseng`. What each is to provide is under Skills in `need.md`.
 - A new skill is added to `.claude-plugin/marketplace.json`, to the table
   in its category's README and to the Skills table in the README, and has
   at least one eval task under `evals/<skill>/`.
@@ -116,17 +116,78 @@ GitLab, its eval task runs in the test harness with the results
 in the matrix, the README no longer says the skill is not written, and
 the comparison of the rigs is recorded in `evals/results/`.
 
-## Task 9 - User Documentation
-Write the user documentation for the skills of this milestone: what each
-skill is for, how to start with `/engo`, the settings, and how the
+## Task 9 - User Documentation and engo-doco
+Write the `engo-doco` skill in place of its placeholder, using
+`engo-extend`. It defines how a project's documents are kept in
+`.engomagic/doco/`, one directory for each document with its structure,
+intent and tone, with a reference for each kind of document, and how they
+are brought up to date at the hand over points of `engo-workflow`. What
+it is to provide is under Documentation Skills in `need.md`. Converting
+the markdown to HTML, PDF or another format is not part of this task.
+
+Then use it. With `doco` turned on in this repo by the user, write the
+user documentation for the skills of this milestone with the skill: what
+each skill is for, how to start with `/engo`, the settings, and how the
 workflow, the clarifier, the extender and the forge adaptor are used
 together, with the test harness and how to run it. The README links to it
-in place of "Documentation - TBA".
+in place of "Documentation - TBA". The tasks after this one keep it up to
+date in their documentation commit.
 
-Done when the documentation covers each skill of the milestone and the
-test harness, the README links to it, and the user has reviewed it.
+Done when `engo-doco` is no longer a placeholder and is installable, its
+eval task runs in the test harness with the results in the matrix, the
+user documentation is in `.engomagic/doco/` and was written with the
+skill, it covers each skill of the milestone to date and the test
+harness, the README links to it and gives the skill's state, and the
+user has reviewed it.
 
-## Task 10 - Publication Preparations
+## Task 10 - Systems Engineering and engo-syseng
+Write the `engo-syseng` skill in place of its placeholder, using
+`engo-extend`. It provides the templates for the needs, requirements,
+design and test specifications and for the traceability between them,
+kept in `.engomagic/syseng/`, and the process to follow: deriving
+labelled needs from `need.md`, working at the rigor level set for the
+project, linking to the tasks of `engo-workflow`, and what it does at
+each hand over point. What it is to provide is under Engineering Skills
+in `need.md`. Growing the context into a database is not part of this
+task.
+
+Test it on a small project with `syseng` turned on. The skill is needed
+for other projects. Whether `syseng` is turned on in this repo is the
+user's decision, made at the end of the task.
+
+Done when `engo-syseng` is no longer a placeholder and is installable,
+its eval task turns `syseng` on in a small project and traces a need to
+a requirement, a design and a test, the task runs in the test harness
+with the results in the matrix, the README gives the skill's state, the
+user documentation covers it, and the user has said whether `syseng` is
+turned on in this repo.
+
+## Task 11 - Organic Growth and Help
+Add two things to the workflow, so a project can start light and grow.
+
+Suggestions. At set triggers the workflow suggests the next step up, and
+does nothing until the user accepts. The triggers include: a design or
+redesign discussion has reached results that are not yet recorded, the
+need or another context file has grown too long, and the project has
+reached the point where systems engineering or documentation would help.
+A suggestion is made at a natural point, such as start up, the end of a
+task or the planning of a milestone, and not in the middle of the work.
+It never changes a setting or the need on its own, and one the user has
+declined is not made again.
+
+Help. Asking the workflow for help, as `/engo help` or in words, answers
+questions about the Engomagic skills by reading their user
+documentation, written in Task 9, and says so when the documentation
+does not cover the question. How an installed skill reaches the
+documentation is decided in this task.
+
+Done when the triggers and what each suggests are in the skill, an eval
+task shows a suggestion made at a trigger, not acted on without the
+user's word and not repeated once declined, another shows help answering
+a question from the documentation, both run in the test harness with the
+results in the matrix, and the user documentation covers both.
+
+## Task 12 - Publication Preparations
 Get the repo ready to publish: the licence, the CONTRIBUTORS file and the
 other files a published repo needs, and the README brought up to date for
 a published repo with its skills and their test results. The remote is a
@@ -137,7 +198,7 @@ Done when the licence and CONTRIBUTORS files are in place, the README
 reads correctly for the published repo, and the user confirms the private
 repo holds the pushed branches.
 
-## Task 11 - Release v0.1.0-rc1
+## Task 13 - Release v0.1.0-rc1
 The release of Milestone 1, the MVP: the release notes in `releases.md`,
 the version set, `development` merged into `staging` and tagged, each
 step at the user's direction.
