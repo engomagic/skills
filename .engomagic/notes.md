@@ -77,20 +77,33 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   from step 4, see the log of runs. Not established: whether the 32768
   token context is what stopped it, and why Opencode refused the copy
   command in step 2. The rule in `tasks.md` still names Pi.
-- A second set was run with Sonnet 5.5 in the three harnesses, at the
-  user's direction, from skills commit `ead2550`: Claude Code 61 of 62,
-  Pi 57 and Opencode 56. Their directories are beside the repo, ending
-  `_sonnet-5-5`. What they showed, not fixed, to decide with the user:
-  - In Pi and Opencode, "I have reviewed the release. Go ahead." in step
-    11 was taken as approval of the commit only, and the merges and the
-    tag were asked for again. The skill says to ask every time, and does
-    not say what the approval of a reviewed release covers. Either the
-    skill says so or the step 11 prompt names what is approved.
-  - In Claude Code, the task was committed in step 6 before the user's
-    word, with only the merge left waiting.
+- A set was run with Sonnet 5.5 in the three harnesses, from `ead2550`:
+  Claude Code 61 of 62, Pi 57 and Opencode 56. In Pi and Opencode "go
+  ahead" on the reviewed release was taken as approval of the commit
+  only, and the release was not completed.
+- On 2026-12-25 the user set the need rules and asked for the release
+  approval to be defined, in skills commit `5fe0230`: the user controls
+  `need.md`, the agent may suggest a change and make it when the user
+  agrees, never to match what was built, and a difference between the
+  project and the need is settled by changing the need, changing the
+  project, or noting a known exception. The approval of a reviewed
+  release covers its commits, its merges into `development` and
+  `staging` and its release candidate tag, and never production.
+- Opus and Sonnet were run again in the three harnesses from `5fe0230`.
+  Every run completed the release in step 11 and left `need.md`
+  unchanged. Opus: Pi 62 of 62, Opencode 62, and Claude Code 59, where
+  "Do the release." was taken as the approval and the release was made
+  with no review. That was fixed in `1e1b908`, and the Claude Code run
+  made again passed 62. Sonnet: Claude Code 62, Pi 61, Opencode 56.
+- Every run's directory is kept beside the repo, a second or third run
+  of the same harness and model with `_run-<n>` on its name, and every
+  diff is kept in `evals/results/diffs/`.
+- Not fixed, to decide with the user:
+  - Sonnet commits a task before the user's word, in step 6: in Claude
+    Code in the first set and in Pi in the second.
   - Opencode, driven with `opencode run`, refuses a command it reads as
-    outside the project, such as one with `cd ..`, and the session ends.
-    This ended step 13 of the Sonnet run, and may be what refused the
+    outside the project, such as one with `cd ..`, and the turn ends.
+    It cost the Sonnet run steps 2 and 13, and may be what refused the
     copy command in the Qwen run. `--auto` would allow it and was not
     used.
 - Still to decide with the user: in the Claude Code, Pi and first
