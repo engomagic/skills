@@ -22,7 +22,7 @@ description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 13 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 12 under Milestone 1.
 
 ## Task 3 - Set Up for Other Plugins
 The repo holds more than one plugin, see Structure in the README. The
@@ -54,13 +54,24 @@ gives 15, and Release in the skill's `project-workflow.md` says what
 the approval covers.
 
 # Carried Forward
-## Task 4 - Rig Testing While Producing engo-extend
+## Task 4 - Systems Engineering and engo clarify and engsys
+- The reference examples are not in `.examples/` yet. The user places
+  them before the task starts.
+- `need.md` is above 500 lines. It is tidied and split in this task with
+  `engo-clarify` and `engo-curate`, as the user agrees.
+- `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`,
+  so the two are kept the same when either changes.
+- `need.md` has `engo-clarify` as one skill for the need. Whether the
+  clarifiers of `engo-syseng` are part of that skill or separate
+  references of their own is settled in the task.
+
+## Task 9 - Rig Testing While Producing engo-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
   `blank-project`, once in Claude Code and once in Pi, and waited only
   for the merge. Not fixed. Watch for it in the rigs, and tighten Working
   A Task in the skill if it shows again.
 
-## Task 5 - Test Harness Isolation
+## Task 7 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
   outside the project, such as one with `cd ..`, and the turn ends. It
   cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
@@ -78,8 +89,6 @@ the approval covers.
   and skills, which wait on the user. No task makes an `obo` skill yet.
 - The install script, for everything or for one plugin, is deferred until
   it is needed.
-- `need.md` is above 500 lines. It is not split, since it is only changed
-  at the user's direction.
 
 # Decisions
 - The workflow was set up in this repo on 2026-12-21 from an existing
@@ -119,7 +128,32 @@ the approval covers.
   Tasks 12 and 13. The milestone's description in `plan.md` is the
   user's and does not name these yet.
 
+- On 2026-12-26 the user reordered Milestone 1 and renumbered its tasks
+  that were not started, so task numbers in the decisions above are those
+  of their day. Task 4 distils the reference examples into
+  `engo-clarify`, `engo-syseng` and `engo-curate`, with the file
+  growth mechanism moved out of `engo-workflow`, and puts them to use on
+  this project. Task 5 is `engo-doco` and the user documentation, Task 6
+  the publication preparations, then the test harness, Tasks 7 and 8, and
+  the rigs, Task 9 for `engo-forge` and Task 10 for `engo-extend`. The
+  separate rig task for `engo-clarify` is gone. The skills of Tasks 4
+  and 5 are written without rigs or `engo-extend`, and their evals are
+  run by hand until the harness exists.
+- On 2026-12-26 the user asked for a release before the milestone is
+  complete, `0.0.1`, the engineering workflow minimum, to be planned
+  when Task 6 is done.
+
+- On 2026-12-26 the user decided the version is not kept in
+  `.claude-plugin/marketplace.json`, and that a dependency between
+  skills is not declared there either. `engo-workflow` holds a copy of
+  `engo-curate` as `references/curate-ref.md`, named only in its
+  `curate-context.md` and used when `engo-curate` is not installed,
+  so the workflow still needs no other skill.
+
 # Open Questions
+- Where is the project's version kept and is it set at a release, and
+  is there a file that lists the skills a project depends on, or is one
+  to be defined? Decided in Task 6.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.
