@@ -1,6 +1,54 @@
 MERGES
 ======
 
+# Task 2: Initial Manual Tests on Blank Projects
+`task-2-manual-tests-blank-projects` into `milestone-1`.
+
+Runs the `blank-project` eval of `engo-workflow` in Claude Code, Pi and
+Opencode, with Opus, Sonnet 5.5 and one local model, and fixes the skill
+and the eval from what the runs showed. Each harness was driven from its
+command line, one prompt for each step. Fifteen runs are recorded, with a
+diff for each. The task also adds three tasks to Milestone 1. Its first
+commits came into `milestone-1` with Task 3.
+
+## Added
+- The results matrix and the log of runs in `evals/results/results.md`,
+  and the diffs in `evals/results/diffs/`.
+- Driving From The Command Line, and a step to keep the install out of a
+  run's git, in `evals/README.md`.
+- A step 5 statement in `blank-project` that `need.md` is unchanged.
+- Tasks 10 and 11 in the plan, for `engo-syseng` and for Organic Growth
+  and Help.
+
+## Changed
+- The need rules of `engo-workflow`: the user controls `need.md`, a
+  change is suggested and made when agreed, never to match what was
+  built, and a difference between the project and the need is settled in
+  one of three ways.
+- The release steps: what the approval of a reviewed release covers, and
+  that being told to do the release is not its approval.
+- Decisions in `notes.md` hold what the user stated or agreed.
+- The step 10 statement of `blank-project` takes the version in a version
+  file or in `tally.py`.
+- Task 9 now writes `engo-doco` and uses it for the user documentation,
+  and publication and the release are Tasks 12 and 13.
+
+## Fixed
+- An agent taking agreement to a plan as agreement to change the need.
+- An agent stopping after the release commit to ask again for each merge
+  and the tag.
+- An agent making a release with no review when told to do the release.
+
+## Known issues
+- Opus 5.6 and `opus-latest` were used in place of Opus 5.5, and the
+  local model was run in Opencode in place of Pi, as the user accepted.
+  `context-files-missing` was left out.
+- No run was isolated from the user's own harness set up.
+- The local model run failed at step 2.
+- Sonnet 5.5 committed a task before the user's word in two runs.
+- Opencode refuses some commands when driven, which cost one run six
+  statements.
+
 # Task 3: Set Up for Other Plugins
 `task-3-other-plugins` into `milestone-1`.
 

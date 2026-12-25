@@ -11,7 +11,7 @@ and the need clarifier, and the test harness, and licence and CONTRIBUTORS
 in place. This is defined as the MVP for release. 
 
 - Task 1: Initial Scope and Plan [x]
-- Task 2: Initial Manual Tests on Blank Projects [/]
+- Task 2: Initial Manual Tests on Blank Projects [x]
 - Task 3: Set Up for Other Plugins [x]
 - Task 4: Rig Testing While Producing engo-extend [ ]
 - Task 5: Test Harness Isolation [ ]
