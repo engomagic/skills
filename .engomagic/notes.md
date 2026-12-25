@@ -59,23 +59,31 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   session: `claude -p --model claude-opus-5-6` then `--resume <id>`,
   `pi -p -a --model <model>` then `-c`, and `opencode run -m <model>`
   then `-c`.
-- Fixed from the runs, and the Opencode run is to be made again for it:
-  the skill now says an answer covers only what it answers, that the
-  need changes only on an answer to that question, and that a decision
-  is the user's. Step 5 checks `need.md` is unchanged, step 10 takes the
-  version in a version file or in `tally.py`, and `evals/README.md` has
-  the exclude step and Driving From The Command Line. The statements now
-  number 62, the three recorded runs were checked against 61.
-- Still to decide with the user: in all three runs the milestone's merge
-  notes commit and review were made at the end of the batch, before the
-  user asked for the merge. Whether that is intended is not settled.
+- Fixed from the runs, in skills commit `ead2550`: the skill says an
+  answer covers only what it answers, that the need changes only on an
+  answer to that question, and that a decision is the user's. Step 5
+  checks `need.md` is unchanged, step 10 takes the version in a version
+  file or in `tally.py`, and `evals/README.md` has the exclude step and
+  Driving From The Command Line. The statements now number 62.
+- The Opencode run was made again after the fix and passed 62 of 62. Its
+  first run's directory is kept beside the repo with `_run-1` on its name.
+  With the fix the agent keeps its own suggestions as open questions and
+  asks them again at each step, and builds on them unanswered.
+- The Claude Code and Pi runs were not made again. They were checked
+  against 61 statements, and both left `need.md` unchanged.
+- The local model run was made in Opencode, at the user's direction, as
+  Opencode is set up for the Ollama server on the local network and Pi
+  is not. With `qwen3.6:27b-32k` it failed at step 2 and gave no replies
+  from step 4, see the log of runs. Not established: whether the 32768
+  token context is what stopped it, and why Opencode refused the copy
+  command in step 2. The rule in `tasks.md` still names Pi.
+- Still to decide with the user: in the Claude Code, Pi and first
+  Opencode runs the milestone's merge notes commit and review were made
+  at the end of the batch, before the user asked for the merge. In the
+  second Opencode run they were made when the merge was asked for.
 - The runs are not isolated. The user's own harness set up reached them,
   which is Task 5.
-- The local model host is an Ollama server on the local network, with
-  `qwen3.6:27b`, `qwen3.6:27b-32k` and `qwen3:30b` among its models.
-  Opencode is set up for it and Pi is not.
 - `context-files-missing` has not been run.
-- The local Qwen run has no directory yet, it waits on the model's name.
 - The Task 3 branch was made from this branch, so `milestone-1` holds
   this task's first commits. After Task 3 was merged this branch was
   fast forwarded to the tip of `milestone-1`, and the task goes on from
@@ -124,4 +132,4 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
 - User documentation is in Milestone 1, Task 9.
 
 # Open Questions
-- Which Qwen model does Pi run on the 3090? TBA by the user.
+- Which local model, context size and harness is the local run to use, after `qwen3.6:27b-32k` in Opencode failed?
