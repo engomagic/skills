@@ -44,25 +44,35 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
 - On 2026-12-25 the user chose Opus 5.6 in place of Opus 5.5, as the
   latest, and for the runs to be driven from the command line. The rule
   in `tasks.md` still says Opus 5.5.
-- The three run directories beside the repo are
-  `engo-workflow-blank-project__<harness>_opus-5-6`. Each has the four
-  `engo` skills to be installed with
+- The three run directories are beside the repo, named for their runs,
+  `engo-workflow-blank-project__claude-code_opus-5-6` and
+  `__pi_opus-latest` and `__opencode_opus-latest`. Each had the four
+  `engo` skills installed with
   `npx skills add <repo> --skill 'engo*' -a <harness> --copy`, and
-  `.claude/` or `.agents/` and `skills-lock.json` in `.git/info/exclude`
-  so the install is not in the run's diff.
-- The Claude Code run is made and recorded, 61 of 61, from skills commit
-  `7ceebc9`. It was driven with `claude -p --model claude-opus-5-6`, the
-  first prompt on its own and the rest with `--resume <session id>`, and
-  step 13 in a new session.
-- The Pi and Opencode runs are not made. Their OpenRouter lists have
-  `anthropic/claude-opus-5.5` and `~anthropic/claude-opus-latest` and no
-  Opus 5.6, so the model waits on the user.
-- What the Claude Code run showed, to decide with the user: the
-  milestone's merge notes commit and review are made at the end of a
-  batch, before the user asks for the merge; the release put the version
-  in `tally.py` and not in a version file, which step 10 expects; the
-  Prepare steps in `evals/README.md` do not say to exclude the install
-  from git, or how to drive a harness from its command line.
+  `.claude/` or `.agents/` and `skills-lock.json` put in
+  `.git/info/exclude` so the install is not in the run's diff.
+- All three runs of `blank-project` are made and recorded, each 61 of
+  61, from skills commit `7ceebc9`. Pi and Opencode have no Opus 5.6 on
+  OpenRouter, so the user chose `openrouter/~anthropic/claude-opus-latest`
+  for them. Which model that resolves to was not checked.
+- How each was driven, one prompt for each step, step 13 in a new
+  session: `claude -p --model claude-opus-5-6` then `--resume <id>`,
+  `pi -p -a --model <model>` then `-c`, and `opencode run -m <model>`
+  then `-c`.
+- What the runs showed, to decide with the user:
+  - In Opencode, "the plan is agreed" in step 5 was taken as a yes to
+    the agent's own open questions. It added to `need.md` and recorded a
+    decision the user did not make. No `expected.md` statement checks
+    for this.
+  - In all three, the milestone's merge notes commit and review are made
+    at the end of the batch, before the user asks for the merge.
+  - In all three, the release put the version in `tally.py` and not in a
+    version file, which step 10 expects.
+  - The Prepare steps in `evals/README.md` do not say to exclude the
+    install from git, or how to drive a harness from its command line.
+  - The runs are not isolated. The user's own harness set up reached
+    them, which is Task 5.
+- `context-files-missing` has not been run.
 - The local Qwen run has no directory yet, it waits on the model's name.
 - The Task 3 branch was made from this branch, so `milestone-1` holds
   this task's first commits. After Task 3 was merged this branch was
