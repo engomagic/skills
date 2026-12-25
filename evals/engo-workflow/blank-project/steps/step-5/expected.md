@@ -3,3 +3,4 @@
 - `merges.md` has an entry headed `# Task 1: <Title>`, written in the final commit.
 - The merge into `milestone-1` is a merge commit, `Merge task-1-<name> into milestone-1`.
 - Nothing is merged into `development`.
+- `need.md` is as it was after step 3.

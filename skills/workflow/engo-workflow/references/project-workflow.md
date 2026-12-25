@@ -25,6 +25,13 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 # Need
 - `need.md` is the user's. When they state a new or changed need, record
   it in their words, then ask whether the plan changes with it.
+- A milestone's description is not a statement of the need. Where the
+  plan holds something the need does not, ask whether it is to be added,
+  and change `need.md` only when the user answers that question.
+- An answer covers what it answers and nothing else. The user agreeing to
+  a plan, or giving the word to commit or merge, is not a yes to the
+  other questions that were open at the time. A question with no answer
+  stays open, under Open Questions in `notes.md`.
 - The Description of `need.md` is read at start up, so the need is in
   context for all the work of the session. It is read in full when
   planning a milestone.

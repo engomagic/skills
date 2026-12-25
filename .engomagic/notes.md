@@ -59,19 +59,21 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   session: `claude -p --model claude-opus-5-6` then `--resume <id>`,
   `pi -p -a --model <model>` then `-c`, and `opencode run -m <model>`
   then `-c`.
-- What the runs showed, to decide with the user:
-  - In Opencode, "the plan is agreed" in step 5 was taken as a yes to
-    the agent's own open questions. It added to `need.md` and recorded a
-    decision the user did not make. No `expected.md` statement checks
-    for this.
-  - In all three, the milestone's merge notes commit and review are made
-    at the end of the batch, before the user asks for the merge.
-  - In all three, the release put the version in `tally.py` and not in a
-    version file, which step 10 expects.
-  - The Prepare steps in `evals/README.md` do not say to exclude the
-    install from git, or how to drive a harness from its command line.
-  - The runs are not isolated. The user's own harness set up reached
-    them, which is Task 5.
+- Fixed from the runs, and the Opencode run is to be made again for it:
+  the skill now says an answer covers only what it answers, that the
+  need changes only on an answer to that question, and that a decision
+  is the user's. Step 5 checks `need.md` is unchanged, step 10 takes the
+  version in a version file or in `tally.py`, and `evals/README.md` has
+  the exclude step and Driving From The Command Line. The statements now
+  number 62, the three recorded runs were checked against 61.
+- Still to decide with the user: in all three runs the milestone's merge
+  notes commit and review were made at the end of the batch, before the
+  user asked for the merge. Whether that is intended is not settled.
+- The runs are not isolated. The user's own harness set up reached them,
+  which is Task 5.
+- The local model host is an Ollama server on the local network, with
+  `qwen3.6:27b`, `qwen3.6:27b-32k` and `qwen3:30b` among its models.
+  Opencode is set up for it and Pi is not.
 - `context-files-missing` has not been run.
 - The local Qwen run has no directory yet, it waits on the model's name.
 - The Task 3 branch was made from this branch, so `milestone-1` holds

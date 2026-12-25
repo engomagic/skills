@@ -149,6 +149,9 @@ The layout is [assets/notes.md](../assets/notes.md).
   `## Milestone <n> - <Title>`.
 - Carried Forward is grouped by the task or milestone that will do the
   work.
+- Decisions holds what the user decided. A suggestion of yours is not a
+  decision until the user answers it, and until then it is an open
+  question.
 - How the notes are cleaned up at the end of a task is in Ending A Task.
 
 ## merges.md
