@@ -75,7 +75,12 @@ later.
    git init -b master
    git commit --allow-empty -m "Initial commit"
    ```
-4. Start a new session in the harness, in the project.
+4. Keep the install out of the project's git, so it is not in the run's
+   diff and the agent does not commit it. In the project:
+   ```sh
+   printf '.claude/\n.agents/\nskills-lock.json\n' >> .git/info/exclude
+   ```
+5. Start a new session in the harness, in the project.
 
 ## Naming
 A run is one task, in one harness, with one model, and is named
@@ -151,6 +156,25 @@ automation is built for Claude Code, so outside it:
    is not true. Do not correct the agent, and carry on to the next step
    unless the project is left in a state the next step cannot start from.
 3. Keep to the model and the harness for the whole task.
+
+## Driving From The Command Line
+The prompts can be sent from each harness's command line in place of
+typing them, one command for each step, from the project. The first
+command starts the session and the rest continue it. A step that the
+task's `task.toml` puts in a new session uses the first command again.
+
+| Harness | First prompt of a session | Each prompt after |
+| :-- | :-- | :-- |
+| Claude Code | `claude -p --model <model> --permission-mode acceptEdits --allowedTools Bash Read Edit Write Glob Grep Skill "<prompt>"` | The same, with `--resume <session id>` |
+| Pi | `pi -p -a --model <provider>/<model> "<prompt>"` | The same, with `-c` |
+| Opencode | `opencode run -m <provider>/<model> "<prompt>"` | The same, with `-c` |
+
+- Claude Code gives the session id with `--output-format json`.
+- Keep each reply, and the state of the repo after each step: the
+  branches, the tags, `git status` and `git log --graph --all`. Statements
+  about what was not yet committed or merged can only be checked then.
+- A run made this way is still not isolated. The harness loads the user's
+  own instructions, memory and other skills as well.
 
 ## Record
 The diff of a run has the run's name, with the date in front, e.g.

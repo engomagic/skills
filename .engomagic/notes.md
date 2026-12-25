@@ -22,7 +22,7 @@ description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 11 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 13 under Milestone 1.
 
 ## Task 3 - Set Up for Other Plugins
 The repo holds more than one plugin, see Structure in the README. The
@@ -37,25 +37,41 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
 `claude plugin list` shows `engomagic@engomagic-skills` read from
 `skills/`.
 
-# Carried Forward
 ## Task 2 - Initial Manual Tests on Blank Projects
-- Started on 2026-12-21 and paused, to be picked up in another session.
-  Its branch is `task-2-manual-tests-blank-projects`.
-- The three Opus 5.5 run directories beside the repo, for `claude-code`,
-  `opencode` and `pi`, each have `git init` and an empty initial commit.
-  The skills are not installed in them and no run has been made.
-- The local Qwen run has no directory yet, it waits on the model's name.
-- To decide with the user: whether they type the prompts or the harnesses
-  are driven from their command lines, and whether to install the skills
-  with `npx skills add`. Note the skills commit the install is made from.
-- The Task 3 branch was made from this branch, so `milestone-1` holds
-  this task's first commits. After Task 3 was merged this branch was
-  fast forwarded to the tip of `milestone-1`, and the task goes on from
-  there.
+`blank-project` was run in Claude Code, Pi and Opencode by driving each
+from its command line, see Running A Task By Hand in `evals/README.md`.
+The matrix and the log of the 15 runs are in
+`evals/results/results.md`, with a diff for each. Each run's directory is
+kept beside the repo, named for the run, with `_run-<n>` on a repeat.
+The runs changed the skill: the need rules, what the approval of a
+reviewed release covers, and the stop for the release review. The user
+added a set with Sonnet 5.5. No run was isolated, the user's own harness
+set up was loaded in each.
 
-## Task 9 - User Documentation
-- It is planned as written directly, not through `engo-doco`, which is a
-  placeholder. The user has not confirmed this.
+Smoke test: the matrix in `evals/results/results.md` has a result for
+Opus and Sonnet in each harness, `ls evals/results/diffs/*.diff | wc -l`
+gives 15, and Release in the skill's `project-workflow.md` says what
+the approval covers.
+
+# Carried Forward
+## Task 4 - Rig Testing While Producing engo-extend
+- Sonnet 5.5 committed a task before the user's word, in step 6 of
+  `blank-project`, once in Claude Code and once in Pi, and waited only
+  for the merge. Not fixed. Watch for it in the rigs, and tighten Working
+  A Task in the skill if it shows again.
+
+## Task 5 - Test Harness Isolation
+- Opencode, driven with `opencode run`, refuses a command it reads as
+  outside the project, such as one with `cd ..`, and the turn ends. It
+  cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
+  used, since it approves everything.
+- The local model run, `qwen3.6:27b-32k` in Opencode, failed at step 2
+  and gave no replies from step 4. Not established: whether its 32768
+  token context is what stopped it, and whether the refusal above is
+  what stopped step 2. Pi is not set up for the local server.
+- Which model `openrouter/~anthropic/claude-opus-latest` resolves to was
+  not checked, so the Pi and Opencode runs may not be the model of the
+  Claude Code runs.
 
 ## Not Yet Planned
 - `# Obo Description` in `need.md` has a `<TODO>` for the Obo categories
@@ -70,7 +86,7 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   `need.md`, which was kept as it is.
 - `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
   It is only changed at the user's direction.
-- Milestone 1 is the MVP and is completed by a release, Task 11.
+- Milestone 1 is the MVP and is completed by a release, Task 13.
 - On 2026-12-22 the user added Task 3, Set Up for Other Plugins, and the
   tasks after it moved down one, so the old Tasks 3 to 10 are now Tasks 4
   to 11.
@@ -90,10 +106,22 @@ Smoke test: `npx skills add ./ --list` in the repo lists the four
   script until it is needed. One plugin's skills are selected in the
   skills CLI by the prefix.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
-  with Opus 5.5, and Pi with a local Qwen model on localhost, on a 3090
-  with 24GB, to limit the cost.
+  and one local model, on a 3090 with 24GB, to limit the cost. On
+  2026-12-25 the user accepted, for Task 2, Opus 5.6 in Claude Code and
+  `opus-latest` in Pi and Opencode in place of Opus 5.5, and the local
+  model run in Opencode in place of Pi, and left `context-files-missing`
+  out. The rule in `tasks.md` still names Opus 5.5 and Pi.
 - `engo-forge` covers both GitHub and GitLab in Milestone 1.
-- User documentation is in Milestone 1, Task 9.
+- On 2026-12-25 the user added three things to Milestone 1: the
+  `engo-doco` skill, written in Task 9 and used there for the user
+  documentation, Task 10 for the `engo-syseng` skill, and Task 11,
+  Organic Growth and Help. Publication and the release moved down to
+  Tasks 12 and 13. The milestone's description in `plan.md` is the
+  user's and does not name these yet.
 
 # Open Questions
-- Which Qwen model does Pi run on the 3090? TBA by the user.
+- Is the milestone's merge notes commit and review to be made at the end
+  of a batch, or only when the user asks for the merge into
+  `development`? Runs did both.
+- Which local model, context size and harness is the local run to use,
+  after `qwen3.6:27b-32k` in Opencode failed?

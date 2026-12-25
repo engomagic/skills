@@ -23,8 +23,26 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 | Release | A release task takes `development` to `staging`, then `master`. | Always, at each step. |
 
 # Need
-- `need.md` is the user's. When they state a new or changed need, record
-  it in their words, then ask whether the plan changes with it.
+- The user controls `need.md`. When they state a new or changed need,
+  record it in their words, then ask whether the plan changes with it.
+- You may suggest a change to the need, and make it when the user agrees
+  to it. Agreeing to a plan, or giving the word to commit or merge, is
+  not agreeing to a change to the need.
+- Never change the need to match what was built, so that the work can be
+  called done. The project is measured against the need, not the need
+  against the project.
+- Where the project and the need differ, in the plan or in what is
+  built, say so and suggest one of three ways to settle it. The choice is
+  the user's:
+  - The need changes. With the user's agreement you make the change.
+  - The project changes to meet the need.
+  - The difference is a known exception, to be settled later. Record it
+    under Open Questions in `notes.md`.
+- Ask once. With no answer, record the difference as a known exception
+  and carry on. Raise it again when it matters: when the milestone is
+  planned or reviewed, and at a release. Do not ask again at every step.
+- Agreeing to a plan agrees to what the plan states, the assumptions it
+  lists included. Record those under Decisions.
 - The Description of `need.md` is read at start up, so the need is in
   context for all the work of the session. It is read in full when
   planning a milestone.
@@ -218,29 +236,38 @@ milestone is a task on that milestone.
 # Release
 A release is a task in the plan, normally the last of its milestone. It is
 worked as a task on a release branch, with `development` as its parent and
-the differences below. It is never part of a batch: each step is made at
-the user's direction. When `forge` is `on`, every merge and tag of a
+the differences below. It is never part of a batch: it waits for the
+user's review, and what their approval covers is in step 4. When `forge`
+is `on`, every merge and tag of a
 release goes through the `engo-forge` skill, and none is made locally.
 
 1. Start once the user has merged into `development` what the release is
    to hold: the milestone, or the fixes since the last release.
 2. Write the release's entry in `releases.md`, and set the version in the
    project's version file.
-3. Review. The release branch is not merged until the user has reviewed
-   the release.
-4. After review, make the implementation and context commit and hand over
+3. Review. Stop here, with nothing committed, and present the release
+   for review. Being told to do or to start the release is not its
+   approval: the approval comes after the user has seen the release
+   notes and the version. When presenting it, say what the approval will
+   cover.
+4. The user's approval of the reviewed release, such as "go ahead",
+   covers the whole of the release candidate: steps 5 to 7, the commits,
+   the merges into `development` and `staging` and the release candidate
+   tag. Do not stop to ask for each. It covers less only where the user
+   says so. It never covers production, step 9.
+5. After review, make the implementation and context commit and hand over
    at the Release point. The release task is still `[/]`.
-5. With the user's approval for the merge, make the final commit. It marks
+6. Make the final commit. It marks
    the release: the release task `[x]` in `plan.md`, the release's line
    under its milestone in Current Status in `notes.md`, the milestone
    `[x]` there when the release completes it, and the one line entry in
    `merges.md`.
-6. Merge the release branch into `development`, merge `development` into
+7. Merge the release branch into `development`, merge `development` into
    `staging`, and tag the release candidate.
-7. A failed review, or a fault found after tagging, means a new release
+8. A failed review, or a fault found after tagging, means a new release
    candidate: a fix, then a new release task added to the plan with the
    user's word.
-8. Production, with the user's approval and only once the release
+9. Production, with an approval of its own and only once the release
    candidate is accepted on `staging`: merge `staging` into `master` and
    tag the version.
 

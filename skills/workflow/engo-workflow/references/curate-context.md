@@ -39,7 +39,7 @@ project, and are up to date when a task's commits are made.
 
 | File | Holds | Update when |
 | :-- | :-- | :-- |
-| `need.md` | The need for the project, described in the user's words. | The user states a new or changed need. Never on your own. |
+| `need.md` | The need for the project, described in the user's words. | The user states a new or changed need, or agrees to a change you suggest. Never to match what was built. |
 | `plan.md` | The milestones, each with its description and its task checklist. | A milestone is planned, or a task changes status: `[/]` when its branch is started, `[x]` in its final commit before its merge. |
 | `tasks.md` | The task descriptions, each with a `Done when` line. | A milestone is planned, or the user changes a task's scope. |
 | `notes.md` | Current notes kept between sessions, with the milestone checklist. | Every task, in its implementation and context commit, and again when a parent task is ended or a milestone is merged into `development`, see Ending A Task. A milestone is marked `[x]` in the final commit of the release that completes it. |
@@ -149,6 +149,9 @@ The layout is [assets/notes.md](../assets/notes.md).
   `## Milestone <n> - <Title>`.
 - Carried Forward is grouped by the task or milestone that will do the
   work.
+- Decisions holds what the user decided: what they stated, and what they
+  agreed to, such as the assumptions listed in a plan they agreed. A
+  suggestion of yours that has no answer is an open question.
 - How the notes are cleaned up at the end of a task is in Ending A Task.
 
 ## merges.md

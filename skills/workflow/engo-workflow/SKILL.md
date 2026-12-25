@@ -18,7 +18,11 @@ Read the reference before doing the work it covers.
 # Hard Rules
 - Merging into `development`, `staging` or `master`, releasing (tagging) and
     deploying MUST have human approval before going ahead. Ask every time, an
-    approval for one does not cover the next.
+    approval for one does not cover the next. The one exception is the
+    approval of a reviewed release, which covers its merges into
+    `development` and `staging` and its release candidate tag, see Release
+    in [references/project-workflow.md](references/project-workflow.md).
+    Production is always a separate approval.
 - Never commit to `master` or `staging` directly, they only receive merges.
 - A release or a fix is never part of a batch of tasks, each is its own
     separate branch from `development`.
@@ -34,7 +38,8 @@ Read the reference before doing the work it covers.
 - Never force push, rebase shared branches, or delete tags.
 - Never delete a branch that is not merged without the user confirming that
     branch by name.
-- Never edit `need.md` on your own, it requires user direction.
+- The user controls `need.md`. Change it only as they state or agree, and
+    never to make it match what was built.
 - Never edit `releases.md` outside a release task.
 - Never change a setting in the `<engomagic>` block on your own. The user
     sets them.
