@@ -1,17 +1,37 @@
 Engomagic Skills
 ================
 
-Provides a collection of different skills that can be installed in various
-harnesses for robust engineering, or can be used for light weight project
+A repository for collecting and categorising agent skills, and for testing
+and evaluating them across multiple models and harnesses.
+
+The skills are divided into plugins, and into categories within each
+plugin. They can be installed in various harnesses, a whole plugin at a
+time or skill by skill.
+
+| Plugin | Skill names | Provides |
+| :-- | :-- | :-- |
+| [engomagic](#engomagic) | `engo`, `engo-<thing>` | A workflow for robust engineering. It is the default plugin. |
+| [obo](#obo) | `obo`, `obo-<thing>` | An operational workflow for a business, club, organization or individual. It has no skills yet. |
+
++ [Engomagic](#engomagic) - The default plugin, its skills and what state they are in.
++ [Obo](#obo) - The operational workflow plugin.
++ [Structure](#structure) - How the plugins, categories and skills are laid out.
++ [Installation](#installation) - Afterwards run `/engo` in your harness, the entry point for the `engo-workflow` skill.
++ Documentation - TBA, read the skills.
++ Contributing - TBA. The intent is to verify these skills on various models and harnesses.
+
+# Engomagic
+
+The `engomagic` plugin is a collection of skills that provides a workflow
+for robust engineering. It can also be used for light weight project
 control for anything requiring general repository control, and task and
 time management, or a knowledge base.
 
 It leans toward electronics hardware, FPGA and embedded design, and related
 domains, and is extendable for any engineering domain.
 
-Skills are named `engo-<thing>`. They can be used independently, but are
-typically dependent on the `engo-workflow` skill, which the `engo` skill
-starts.
+Its skills can be used independently, but are typically dependent on the
+`engo-workflow` skill, which the `engo` skill starts.
 
 The `engo-workflow` skill can be used with or without systems engineering
 traceability and generated documentation, and it is best to start without
@@ -19,12 +39,7 @@ them. By default it is in the simplest of modes and basically acts as a PA,
 and can be used for anything that does not require rigor but benefits from
 task and milestone management.
 
-+ [Skills](#skills) - What is in the collection and what state it is in.
-+ [Installation](#installation) - Afterwards run `/engo` in your harness, the entry point for the `engo-workflow` skill.
-+ Documentation - TBA, read the skills.
-+ Contributing - TBA. The intent is to verify these skills on various models and harnesses.
-
-# Skills
+## Skills
 
 | Skill | Category | State | Provides |
 | :-- | :-- | :-- | :-- |
@@ -40,33 +55,6 @@ The `engo-workflow` skill keeps its settings in the project's `AGENTS.md`,
 between `<engomagic>` tags. With every setting at its default it needs no
 other skill.
 
-# Structure
-
-Skills are grouped by category, one directory per skill:
-
-```text
-skills/
-└── <category>/
-    ├── README.md         What the category covers and its skills.
-    └── <name>/           One skill, in the Agent Skills structure.
-        ├── SKILL.md      Required. Frontmatter (name, description) and instructions.
-        ├── scripts/      Optional. Executable code the skill runs.
-        ├── references/   Optional. Documents loaded only when needed.
-        └── assets/       Optional. Templates and files used in output.
-```
-
-- `<category>` groups related skills, e.g. `workflow`. It is for browsing
-  the repo only, it is not part of the skill's name and is lost on install.
-- `<name>` is the skill's name, `engo` or `engo-<thing>`. It is lowercase
-  with hyphens, matches the `name` in the `SKILL.md` frontmatter, and is
-  unique across the whole repo, not just within its category.
-- Everything inside `<name>/` follows the
-  [Agent Skills](https://agentskills.io) structure. A skill directory is
-  self contained and can be copied out on its own.
-- A skill's `description` starts with `engo-<thing> provides ...` and then
-  says when to use it, so the skills are easy to find in a harness that
-  lists skills flat.
-
 ## Categories
 
 | Category | Purpose |
@@ -75,16 +63,63 @@ skills/
 | [engineering](skills/engineering/README.md) | Engineering and engineering tool skills, including systems engineering. |
 | [documentation](skills/documentation/README.md) | Producing a project's documentation and keeping it up to date. |
 
-Every skill is in the one plugin, `engomagic`, in
-`.claude-plugin/marketplace.json`, which lists the path to each skill. A
-new skill must be added to the `skills` list there, and to the table in
-its category's README.
+# Obo
+
+The `obo` plugin is to provide an operational workflow for a business,
+club, organization or individual: a workflow that is created dynamically,
+with data storage and the capability to view that data. It has no skills
+yet. See the [Obo README](plugins/obo/README.md).
+
+# Structure
+
+The repo is one marketplace, `engomagic-skills`, of several plugins. Each
+plugin holds its skills grouped by category, one directory per skill:
+
+```text
+.claude-plugin/
+└── marketplace.json      Each plugin, its directory and the path to each of its skills.
+skills/                   The `engomagic` plugin, the default.
+└── <category>/
+    ├── README.md         What the category covers and its skills.
+    └── <name>/           One skill, in the Agent Skills structure.
+        ├── SKILL.md      Required. Frontmatter (name, description) and instructions.
+        ├── scripts/      Optional. Executable code the skill runs.
+        ├── references/   Optional. Documents loaded only when needed.
+        └── assets/       Optional. Templates and files used in output.
+plugins/
+└── <plugin>/             Every other plugin, e.g. `obo`.
+    ├── README.md         What the plugin is and its skills.
+    └── skills/           The same layout as `skills/` at the root.
+        └── <category>/
+evals/                    Prompts and results for trying the skills.
+```
+
+- A plugin is a directory that holds only its own files, so an install of
+  it holds nothing of another plugin. The `engomagic` plugin is `skills/`
+  at the root, and every other plugin is `plugins/<plugin>/`, with a
+  `skills/` directory and categories of its own.
+- `<category>` groups related skills, e.g. `workflow`. It is for browsing
+  the repo only, it is not part of the skill's name and is lost on install.
+- `<name>` is the skill's name. It starts with the prefix of its plugin,
+  as `engo` or `engo-<thing>`, and `obo` or `obo-<thing>`. It is lowercase
+  with hyphens, matches the `name` in the `SKILL.md` frontmatter, and is
+  unique across the whole repo, not just within its category or plugin.
+- Everything inside `<name>/` follows the
+  [Agent Skills](https://agentskills.io) structure. A skill directory is
+  self contained and can be copied out on its own.
+- A skill's `description` starts with `<name> provides ...` and then
+  says when to use it, so the skills are easy to find in a harness that
+  lists skills flat.
+- A new skill must be added to the `skills` list of its plugin in
+  `.claude-plugin/marketplace.json`, as a path from the plugin's
+  directory, and to the table in its category's README.
 
 ## Evals
 
 [evals/](evals/README.md) holds the prompts for trying the skills in
 different harnesses and models, what each should lead to, and the results
-of the runs. It is outside `skills/`, so it is not installed with a skill.
+of the runs. It is outside the plugins, so it is not installed with a
+skill.
 
 # Installation
 
@@ -94,15 +129,17 @@ This repo is not live on GitHub yet. Until it is, the commands that name
 
 There are two ways to install:
 
-- **Claude Code plugin.** Installs every skill. Skills are namespaced
-  by the plugin, e.g. `/engomagic:engo-workflow`.
+- **Claude Code plugin.** Installs every skill of a plugin, and only the
+  plugins that are installed are loaded. Skills are namespaced by the
+  plugin, e.g. `/engomagic:engo-workflow`.
 - **The [skills](https://github.com/vercel-labs/skills) CLI.** Installs
   individual skills into any supported harness. Needs Node.js 22.20 or
-  later. The commands below install every skill, with `--skill '*'`. To
-  install only some, name them instead, e.g. `--skill engo engo-workflow`
-  for the entry point and the workflow it starts. Skills are installed by
-  name only, so a skill of the same name from
-  another source is overwritten.
+  later. The commands below install every skill of every plugin, with
+  `--skill '*'`. To install the skills of one plugin, select them by its
+  prefix, `--skill 'engo*'` or `--skill 'obo*'`. To install only some,
+  name them instead, e.g. `--skill engo engo-workflow` for the entry point
+  and the workflow it starts. Skills are installed by name only, so a
+  skill of the same name from another source is overwritten.
 
 After installing, start a new session in the harness and run `/engo`. In a
 project with no `.engomagic/` directory the workflow offers to set itself
@@ -158,6 +195,9 @@ claude plugin update engomagic@engomagic-skills
 ```
 
 `/engomagic:engo` is the entry point.
+
+Another plugin is installed and updated the same way under its own name,
+e.g. `obo@engomagic-skills`.
 
 Or with the skills CLI, into `.claude/skills/` of the current project,
 where the entry point is `/engo`:
@@ -236,6 +276,7 @@ for the full list.
 ```sh
 npx skills add engomagic/skills --list                  # List the skills, install nothing
 npx skills add engomagic/skills --skill engo engo-workflow -a codex   # Only the skills named
+npx skills add engomagic/skills --skill 'engo*' -a codex # Only the skills of one plugin
 npx skills add engomagic/skills -a cursor opencode      # Several harnesses, asks which skills
 npx skills add engomagic/skills --skill '*' -g -a pi   # User wide, not the project
 npx skills list                                         # What is installed in the project

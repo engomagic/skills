@@ -36,6 +36,28 @@ Smoke test: `git branch` lists `development`, `staging` and
   are driven from their command lines, and whether to install the skills
   with `npx skills add`. Note the skills commit the install is made from.
 
+## Task 3 - Set Up for Other Plugins
+- Started on 2026-12-24. Its branch is `task-3-other-plugins`, made from
+  the Task 2 branch and not from `milestone-1`, since Task 3 is defined
+  in a commit on the Task 2 branch.
+- `plugins/obo/` and its entry in `marketplace.json` are in place, with
+  no skills. The `engomagic` plugin's source is now `./skills`, with its
+  skill paths from there.
+- On 2026-12-25 the user gave the words for the plugins, and `need.md`,
+  the README, the `obo` README and the descriptions in
+  `marketplace.json` were rewritten for them. `# Obo Description` in
+  `need.md` has a `<TODO>` for its categories and skills, which wait on
+  the user.
+- Checked on a scratch copy with a dummy `obo` skill, skills CLI 1.12.2:
+  the CLI reads `marketplace.json` and finds the skills of every plugin,
+  `--skill 'engo*'` and `--skill 'obo*'` install one plugin's skills, and
+  `claude plugin validate` passes with the `./skills` source.
+- Still to do: install the `engomagic` plugin in Claude Code from the
+  local copy with the `./skills` source, which needs the change
+  committed, and install `obo` once it has a skill.
+- `need.md` is above 500 lines, to be checked for splitting when the task
+  is ended.
+
 ## Task 9 - User Documentation
 - It is planned as written directly, not through `engo-doco`, which is a
   placeholder. The user has not confirmed this.
@@ -54,6 +76,16 @@ Smoke test: `git branch` lists `development`, `staging` and
   2026-12-22 with `master` pushed. It is used as a plain git remote while
   the workflow is worked. `forge` stays `off`, so nothing is synced with
   GitHub beyond the branches pushed.
+- On 2026-12-24 the user chose the structure for more than one plugin:
+  `engomagic` stays the default with its skills in `skills/` at the root,
+  and every other plugin is a directory under `plugins/` with its own
+  `skills/<category>/`. `obo` is the first. Each plugin's source in
+  `marketplace.json` is its own directory, `./skills` for `engomagic`,
+  so an install of it holds only its files.
+- On 2026-12-25 the user chose a prefix for each plugin's skill names,
+  `engo` for `engomagic` and `obo` for `obo`, and deferred the install
+  script until it is needed. One plugin's skills are selected in the
+  skills CLI by the prefix.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
   with Opus 5.5, and Pi with a local Qwen model on localhost, on a 3090
   with 24GB, to limit the cost.
