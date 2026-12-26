@@ -82,6 +82,19 @@ Test results will be published using the internal documentation skills.
 The intent is to present them as a matrix for each skill, with model and
 harness.
 
+# README
+
+The top README needs to be a light introduction, with a quick install and
+links to all further documentation.
+
+It needs to explain the documentation produced by this repo using its own
+documentation skill, and link to it.
+
+The bulk of it needs to be the skills: for each, its name, a truncated
+description and a link, with icons for the harness and model combinations
+it has been tested in, and the score. This front page needs to be kept up
+to date, with links to the test results.
+
 # Versions
 
 The collection uses standard versioning with git tags. A version kept in a
