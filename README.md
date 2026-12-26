@@ -65,6 +65,8 @@ requires in turn.
 - `engo-curate` and `engo-clarify` stand alone. The other skills use
   `engo-curate` to manage their files when it is installed, and
   `engo-workflow` holds a copy of its rules for when it is not.
+  `engo-workflow` offers `engo-clarify` for the need when it is
+  installed, and works without it.
 - A skill that extends `engo-syseng` or `engo-doco` will require
   that skill, and so the workflow as well.
 

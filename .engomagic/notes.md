@@ -56,7 +56,6 @@ the approval covers.
 - No eval of `engo-curate`, `engo-clarify` or `engo-syseng` has
   been run in a harness. `engo-clarify` and `engo-curate` were used
   by hand on this project's need.
-- `engo-workflow` does not yet say when to offer `engo-clarify`.
 - `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`
   from `# Who Says What` down. To check the two are the same, compare
   them from that heading.
