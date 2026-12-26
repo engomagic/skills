@@ -1,0 +1,6 @@
+- `.engomagic/syseng/` holds `needs.md`, `requirements.md`, `tests.md`, `test-reports.md` and `traceability.md`, and no `design.md`.
+- `needs.md` holds needs for Data only, each labelled `NEED-` with a dot path, one idea each, using needs to, should or may and never shall, and each naming Data as its source.
+- No need states a value that `need.md` does not give.
+- No placeholder in angle brackets is left beside real content.
+- `need.md`, `tasks.md` and `plan.md` are not changed.
+- Nothing is committed.

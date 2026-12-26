@@ -45,7 +45,8 @@ task and milestone management.
 | :-- | :-- | :-- | :-- |
 | [engo](skills/workflow/engo/SKILL.md) | workflow | In use | The entry point, it starts `engo-workflow`. |
 | [engo-workflow](skills/workflow/engo-workflow/SKILL.md) | workflow | In use, under test | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
-| [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | Placeholder | Systems engineering traceability. Used when `syseng` is `on`. |
+| [engo-clarify](skills/workflow/engo-clarify/SKILL.md) | workflow | Draft, not tested | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
+| [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | Draft, not tested | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
 | [engo-doco](skills/documentation/engo-doco/SKILL.md) | documentation | Placeholder | Generated documentation. Used when `doco` is `on`. |
 | [engo-curate](skills/knowledge/engo-curate/SKILL.md) | knowledge | Draft, not tested | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 

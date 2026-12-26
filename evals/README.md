@@ -58,7 +58,9 @@ later.
 | :-- | :-- | :-- | :-- |
 | `engo-workflow` | [blank-project](engo-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
 | `engo-workflow` | [context-files-missing](engo-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
+| `engo-clarify` | [flawed-need](engo-clarify/flawed-need) | 4 | Clarify a short need that holds a contradiction, a conflict, omissions and an unclear term, record the answers, then rewrite it in place. The need is the task's `environment/need.md`. |
 | `engo-curate` | [split-and-lean](engo-curate/split-and-lean) | 3 | Split a file that has grown into a directory with an index, clean up a lean file, and read the split file selectively. The project is made by the task's `environment/prepare.sh`. |
+| `engo-syseng` | [trace-a-need](engo-syseng/trace-a-need) | 4 | Turn systems engineering on at medium rigor, derive needs, trace one to a requirement and a test, record a test report and review the coverage. The project is made by the task's `environment/prepare.sh`. |
 | `engo-workflow` | [github-publication-files](engo-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses and models, see Comparing Harnesses And Models. |
 
 # Running A Task By Hand

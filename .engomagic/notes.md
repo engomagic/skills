@@ -62,9 +62,15 @@ the approval covers.
 - `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`
   from its first heading, `# Who Says What`, so the two are kept the
   same when either changes.
-- `engo-curate` is written, with its `split-and-lean` eval task, and
-  `engo-workflow` uses it. Not committed, and the eval is not run.
-  `engo-clarify` and `engo-syseng` wait on the examples.
+- `engo-curate` is written and committed, with its `split-and-lean`
+  eval task, and `engo-workflow` uses it. `engo-clarify` and
+  `engo-syseng` are drafted with the eval tasks `flawed-need` and
+  `trace-a-need`, and wait for the user's review. No eval is run yet.
+- Left to do: the user's review of the three skills, then `syseng`
+  turned on here by the user, `engo-clarify` run on this `need.md`,
+  the need and context tidied with `engo-curate`, and how dependencies
+  between skills are stated in the need and the README.
+- `engo-workflow` does not yet say when to offer `engo-clarify`.
 - `need.md` has `engo-clarify` as one skill for the need. Whether the
   clarifiers of `engo-syseng` are part of that skill or separate
   references of their own is settled in the task.
@@ -153,6 +159,32 @@ the approval covers.
   `engo-curate` as `references/curate-ref.md`, named only in its
   `curate-context.md` and used when `engo-curate` is not installed,
   so the workflow still needs no other skill.
+- On 2026-12-26 the user decided the design of the Task 4 skills:
+  - Identifiers are project wide dot paths that follow the headings,
+    `NEED-1.2`, `REQ-1.2.1`, `DES-3.1`, `TEST-2.4`, with no
+    milestone prefix. They can be renumbered while drafting. A setting
+    locks what is agreed, as a range or one item for each kind, such as
+    the needs up to `NEED-6` and the requirements up to `REQ-8`.
+    Design and tests can be locked and rarely are.
+  - A test is a test method linked to one or more requirements. A test
+    report is separate and linked to a test.
+  - Systems engineering is not linked to the workflow's tasks or
+    milestones in any way, and adds no lines to `tasks.md` or
+    `plan.md`. Git is the reference if a link is ever needed.
+  - The rigor levels and what is traced at each are as the placeholder
+    `engo-syseng` has them.
+  - `engo-syseng` holds its own clarifiers as reference files. To
+    manage its files it uses `engo-curate` first, then the
+    `curate-ref.md` of `engo-workflow`. How dependencies between
+    skills are stated in the need and the README is decided at the end of
+    the task.
+  - `engo-clarify` is a light version of the logic skill planned as
+    `engo-logic`: it takes the need apart into statements, finds what
+    contradicts, is left out, conflicts or is implied, asks categorised
+    questions, then rewrites in place and the user reviews. Clarifications
+    are recorded where and when they happen, as the project evolves. A
+    pass with `engo-logic` over the need, the design, the test plans
+    and the documentation is intended once that skill exists.
 
 # Open Questions
 - Where is the project's version kept and is it set at a release, and

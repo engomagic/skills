@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[task]
+name = "engomagic/engo-clarify-flawed-need"
+description = "Clarify a short need that holds a contradiction, a conflict, omissions, an implied dependency and an unclear term, record the answers and rewrite it in place."
+keywords = ["engo-clarify", "need", "interview"]
+
+[metadata]
+skill = "engo-clarify"
+project = "An empty git repository with environment/need.md copied to its root as need.md and committed."
+sessions = "One session."
+state = "Each step starts from what the step before left."

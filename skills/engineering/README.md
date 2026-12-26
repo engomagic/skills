@@ -9,4 +9,4 @@ development and mechanical design.
 
 | Skill | Description |
 | :-- | :-- |
-| [engo-syseng](engo-syseng/SKILL.md) | Placeholder. Systems engineering traceability at a set rigor level for projects using the [engo-workflow](../workflow/engo-workflow/SKILL.md) skill, kept in `.engomagic/syseng/`. |
+| [engo-syseng](engo-syseng/SKILL.md) | Labelled needs, requirements, design, tests and test reports, and the traceability between them, at a set rigor level, for projects using the [engo-workflow](../workflow/engo-workflow/SKILL.md) skill. Kept in `.engomagic/syseng/`. |

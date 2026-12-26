@@ -54,8 +54,6 @@ project, and are up to date when a task's commits are made.
 - This workflow keeps no test records. The summary of each completed task
   in `notes.md` has a brief smoke test for the user to run. Tests that are
   written down, tracked and traced belong to the `engo-syseng` skill.
-- The other skills may add lines to a task in `tasks.md` and `plan.md`,
-  such as links to requirements. Keep those lines and do not change them.
 - Keep the structure section of the project's `README.md` current when
   files or directories are added or removed.
 

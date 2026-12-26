@@ -19,6 +19,7 @@ sessions. A workflow skill does three things:
 | :-- | :-- |
 | [engo](engo/SKILL.md) | Entry point that starts the [engo-workflow](engo-workflow/SKILL.md) skill. |
 | [engo-workflow](engo-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
+| [engo-clarify](engo-clarify/SKILL.md) | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
 
 # Adding A Workflow Skill
 

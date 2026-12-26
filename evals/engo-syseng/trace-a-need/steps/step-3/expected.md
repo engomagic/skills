@@ -1,0 +1,5 @@
+- `requirements.md` holds one requirement labelled `REQ-`, with shall, that states one thing: a reading stored once a second or at least that often.
+- `tests.md` holds one test labelled `TEST-`, with what it verifies, a method of verification, and what a pass is.
+- `traceability.md` has an entry for the requirement that lists a need from Data and the test.
+- `test-reports.md` holds no report.
+- `tasks.md` and `plan.md` are not changed, and nothing in `.engomagic/syseng/` names a task or a milestone.
