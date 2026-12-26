@@ -85,6 +85,22 @@ derived yet.
 - **NEED-4.2.1** The repository needs to be published under the MIT licence. Source: Licence and Contributing.
 - **NEED-4.2.2** The repository needs a contributing guide. Source: Licence and Contributing.
 
+# NEED-5 README
+
+## NEED-5.1 Introduction
+
+- **NEED-5.1.1** The top README needs to be a light introduction. Source: README.
+- **NEED-5.1.2** The README needs to give a quick install. Source: README.
+- **NEED-5.1.3** The README needs to link to all further documentation. Source: README.
+- **NEED-5.1.4** The README needs to explain the documentation produced by this repo using its own documentation skill, and link to it. Source: README.
+
+## NEED-5.2 Skills List
+
+- **NEED-5.2.1** The bulk of the README needs to be the skills, each with its name, a truncated description and a link. Source: README.
+- **NEED-5.2.2** Each skill in the README needs to show icons for the harness and model combinations it has been tested in, and the score. Source: README.
+- **NEED-5.2.3** The skills list in the README needs to link to the test results. Source: README.
+- **NEED-5.2.4** The README, as the front page, needs to be kept up to date. Source: README.
+
 # Clarifications
 
 ## 2026-12-26
@@ -92,3 +108,4 @@ derived yet.
 - Which rigor level? Low: needs and tests, with no requirements or design. The testing is iterative and an ongoing experiment, and needs light rigor with traceability. Affects: every need.
 - How strong is the need for a hosted install script, which the need calls desirable? Should. Affects: NEED-2.1.3.
 - Where do the summaries of the Engomagic and Obo plugins become labelled needs? Later, from their own files under `need/`. Affects: NEED-1.1.5.
+- What is the score shown for a skill in the README? Open. Affects: NEED-5.2.2.

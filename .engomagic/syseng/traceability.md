@@ -138,3 +138,33 @@ follow `needs.md`, since requirements are not in use.
 
 ### NEED-4.2.2
 - TESTS:
+
+# NEED-5 README
+
+## NEED-5.1 Introduction
+
+### NEED-5.1.1
+- TESTS:
+
+### NEED-5.1.2
+- TESTS:
+
+### NEED-5.1.3
+- TESTS:
+
+### NEED-5.1.4
+- TESTS:
+
+## NEED-5.2 Skills List
+
+### NEED-5.2.1
+- TESTS:
+
+### NEED-5.2.2
+- TESTS:
+
+### NEED-5.2.3
+- TESTS:
+
+### NEED-5.2.4
+- TESTS:
