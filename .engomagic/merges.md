@@ -1,6 +1,62 @@
 MERGES
 ======
 
+# Task 4: Systems Engineering and engo clarify and engsys
+`task-4-syseng-clarify-curate` into `milestone-1`.
+
+Adds three skills, `engo-curate`, `engo-clarify` and `engo-syseng`,
+and puts them to use on this project: the need is clarified, split and
+rewritten, and systems engineering is on at the `low` rigor level, with
+labelled needs, a first test and its report. The file growth rules move
+out of `engo-workflow` into `engo-curate`. Milestone 1 was replanned
+before the task started, and that commit comes in with it.
+
+## Added
+- `engo-curate`, in a new `knowledge` category: reading selectively,
+  handing off, splitting a file into a directory with an index, and
+  keeping a lean file current.
+- `engo-clarify`: an interview that takes a need apart, finds what
+  contradicts, is left out, conflicts or is implied, asks categorised
+  questions, records the answers in the need and rewrites it in place.
+- `engo-syseng`, in place of its placeholder: labelled needs,
+  requirements, design, tests and test reports with the traceability
+  between them, at a rigor level, with locks for what is agreed, a
+  status for each requirement, and the conditions of each test run.
+- An eval task for each: `split-and-lean`, `flawed-need` and
+  `trace-a-need`.
+- `.engomagic/need/`, with the need of each plugin, and the Engomagic
+  skills in one file for each category.
+- `.engomagic/syseng/`, with 43 labelled needs for the common need, one
+  test and its report, and the traceability.
+- A Requires column and a Dependencies section in the README.
+- A need for the top README to be a light front page.
+
+## Changed
+- `engo-workflow` uses `engo-curate` for file growth, and holds a copy
+  of its rules as `curate-ref.md` for when it is not installed.
+- `engo-workflow` offers `engo-clarify` when a need is first defined,
+  and when a sizeable change is made to it.
+- Other skills no longer add lines to the workflow's tasks. Systems
+  engineering is not linked to tasks or milestones.
+- `need.md` holds the common need. It is rewritten for a harness core
+  with several harnesses, an MCP for each hardware interface type, and
+  the web, speech and security skills, with its TODO blocks and draft
+  notes answered.
+- The settings: `syseng` is `on`, at `syseng-rigor` `low`.
+- Milestone 1: the tasks not started are reordered and renumbered, with
+  systems engineering, documentation and publication ahead of the test
+  harness and the rigs.
+- `notes.md` is cleaned up as a lean file.
+
+## Known issues
+- None of the three new eval tasks has been run in a harness.
+- 41 of the 43 labelled needs have no test, and the needs of the
+  `engomagic` and `obo` plugins are not derived.
+- The runs in `evals/results/` are not test reports, so there is no
+  tally by harness and model.
+- The README is not yet the front page its need describes, and the score
+  it is to show is not defined.
+
 # Task 2: Initial Manual Tests on Blank Projects
 `task-2-manual-tests-blank-projects` into `milestone-1`.
 

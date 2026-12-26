@@ -13,7 +13,7 @@ in place. This is defined as the MVP for release.
 - Task 1: Initial Scope and Plan [x]
 - Task 2: Initial Manual Tests on Blank Projects [x]
 - Task 3: Set Up for Other Plugins [x]
-- Task 4: Systems Engineering and engo clarify and engsys [/]
+- Task 4: Systems Engineering and engo clarify and engsys [x]
 - Task 5: User Documentation and engo-doco [ ]
 - Task 6: Publication Preparations [ ]
 - Task 7: Test Harness Isolation [ ]
