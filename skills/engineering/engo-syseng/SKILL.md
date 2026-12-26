@@ -74,7 +74,7 @@ The `engo-workflow` skill hands over to this skill at these points.
 - How traceability is recorded, checked and reported at each rigor level.
 - How the labelled needs are derived from `need.md`, and kept in step when
   `need.md` changes.
-- How its own files are split as they grow. The workflow's Expanding A File
-  rule does not apply in `.engomagic/syseng/`.
+- How its own files are split as they grow, with the `engo-curate`
+  skill.
 - Turning Systems Engineering on in a project that is already running.
 - Changing the rigor level.

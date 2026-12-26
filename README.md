@@ -47,13 +47,15 @@ task and milestone management.
 | [engo-workflow](skills/workflow/engo-workflow/SKILL.md) | workflow | In use, under test | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
 | [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | Placeholder | Systems engineering traceability. Used when `syseng` is `on`. |
 | [engo-doco](skills/documentation/engo-doco/SKILL.md) | documentation | Placeholder | Generated documentation. Used when `doco` is `on`. |
+| [engo-curate](skills/knowledge/engo-curate/SKILL.md) | knowledge | Draft, not tested | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 
 The `engo-forge` skill, which syncs the context with GitHub or GitLab when
 `forge` is `on`, is not written yet.
 
 The `engo-workflow` skill keeps its settings in the project's `AGENTS.md`,
 between `<engomagic>` tags. With every setting at its default it needs no
-other skill.
+other skill. It manages its files with `engo-curate` when that skill is
+installed, and holds a copy of its rules for when it is not.
 
 ## Categories
 
@@ -62,6 +64,7 @@ other skill.
 | [workflow](skills/workflow/README.md) | File based context recording, version control workflows, and context maintenance. |
 | [engineering](skills/engineering/README.md) | Engineering and engineering tool skills, including systems engineering. |
 | [documentation](skills/documentation/README.md) | Producing a project's documentation and keeping it up to date. |
+| [knowledge](skills/knowledge/README.md) | Acquiring, curating, storing and searching the information a project works from. |
 
 # Obo
 

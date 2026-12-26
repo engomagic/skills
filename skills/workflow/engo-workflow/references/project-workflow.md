@@ -100,7 +100,7 @@ user is told why, when:
 If the user asks for it, do each task of the batch in a subagent, to keep
 the main context small. One task for each subagent, in order and never in
 parallel, since each task starts from the merge of the one before. Give
-it the files and sections to read and the notes it needs, see Handing Off
+it the files and sections to read and the notes it needs, see Curating
 in [curate-context.md](curate-context.md). The subagent does the task
 through to its merge and reports. Check the report
 and that the merge is in the parent before starting the next.

@@ -15,7 +15,8 @@
         "./workflow/engo",
         "./workflow/engo-workflow",
         "./engineering/engo-syseng",
-        "./documentation/engo-doco"
+        "./documentation/engo-doco",
+        "./knowledge/engo-curate"
       ]
     },
     {

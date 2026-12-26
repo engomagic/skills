@@ -59,8 +59,12 @@ the approval covers.
   them before the task starts.
 - `need.md` is above 500 lines. It is tidied and split in this task with
   `engo-clarify` and `engo-curate`, as the user agrees.
-- `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`,
-  so the two are kept the same when either changes.
+- `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`
+  from its first heading, `# Who Says What`, so the two are kept the
+  same when either changes.
+- `engo-curate` is written, with its `split-and-lean` eval task, and
+  `engo-workflow` uses it. Not committed, and the eval is not run.
+  `engo-clarify` and `engo-syseng` wait on the examples.
 - `need.md` has `engo-clarify` as one skill for the need. Whether the
   clarifiers of `engo-syseng` are part of that skill or separate
   references of their own is settled in the task.

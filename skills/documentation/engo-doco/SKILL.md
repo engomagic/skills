@@ -65,7 +65,7 @@ after the `engo-syseng` skill when both are on.
 - The files in `.engomagic/doco/` and their formats.
 - Which documents are produced for `doco-user` and for `doco-engineering`,
   and for whom.
-- How its own files are split as they grow. The workflow's Expanding A File
-  rule does not apply in `.engomagic/doco/`.
+- How its own files are split as they grow, with the `engo-curate`
+  skill.
 - What is taken from `.engomagic/syseng/` when `syseng` is `on`.
 - Turning Documentation on in a project that is already running.
