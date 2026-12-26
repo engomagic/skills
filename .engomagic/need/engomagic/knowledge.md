@@ -1,23 +1,20 @@
 KNOWLEDGE SKILLS
 ================
 
-# /engo-know 
+# /engo-know
 
 This the the core knowledge management skill, and it keeps knowledge in
 .engomagic/know/
 
-Essentially this skill needs to beable to take knowledge from text or pdfs
-or web or other sources. It needs to catagorise it and it needs to store it.
+Essentially this skill needs to be able to take knowledge from text or pdfs
+or web or other sources. It needs to categorise it and it needs to store it.
 
 In keeping with the organic growth theme it needs to use the engo-curate, but
-as it growes use /engo-rag, and have the documents as the look up.
+as it grows use /engo-rag, and have the documents as the look up.
 
-User are engoraged to store raw input data in a git ignored .knowledge/ 
+Users are encouraged to store raw input data in a git ignored .knowledge/ 
 directory, or elsewhere as specified the AGENTS file or with a custom local
 skill that starts the project and calls engo.
-
-<TODO>Theme emerging for user documentaiton about a start up skill with settings
-they done want published in the AGENTS file</TODO>
 
 There needs to be a read reference so other skills know how to read.
 
@@ -28,11 +25,6 @@ database. Working in conjunction with engo-know and engo-curate it needs
 to store data as vectors and keep the index files so they can be read.
 
 There needs to be a read reference so other skills know how to read.
-
-<TODO>Theme emerging, that references in skills can be divided so other
-skills only load what they need. For instance the skills that read knowlege
-need only load the knowledge read andrag read is in use, and those skills
-only load there curation and growth skills if needed.</TODO>
 
 # /engo-logic
 

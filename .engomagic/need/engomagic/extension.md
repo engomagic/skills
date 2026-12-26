@@ -1,7 +1,7 @@
 EXTENSION SKILLS
 ================
 
-# /engo-extend 
+# /engo-extend
 
 Need a skill for creating opinionated MCPs and skills, and harnesses and 
 extension for the Engomagic AI ecosystem.
@@ -12,8 +12,8 @@ so it can integrate well.
 
 For instance engineers wanting to use this can add skills their tools. 
 
-Also guidance for making a harness that uses the basic workflow, knowledge and
+Also guidance for making a harness from the harness core that uses the basic workflow, knowledge and
 perhaps documentation, but is intended for a completely different application,
-and is father customized.
+and is further customized.
 
-It is the intent to use this to make the custom harness using these skills.
+It is the intent to use this to make harnesses that use these skills.

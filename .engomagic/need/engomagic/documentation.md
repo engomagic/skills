@@ -27,10 +27,12 @@ references:
 + doco-tech - Engineering manuals, or technical documentation
 + doco-syseng - Generating systems engineering and traceability documentation
 + doco-report - Test reports for systems engineering documentation, or
-    trade off studies, or experiments, the differentiate of a report is it has
+    trade off studies, or experiments, what differentiates a report is that it has
     an objective, something is done and measured and there is a conclusion
 
 # /engo-llmstxt
+
+Not yet planned.
 
 name: engo-llmstxt
 description: engo-llmstxt provides documentation for llms to
@@ -43,7 +45,9 @@ or files. Both the separate files and -full file needs to be supported.
 
 # /engo-doco-pdf /engo-doco-astro /engo-doco-*
 
-Essential one skill is needed for each conversion type. With the output in the
+Not yet planned.
+
+Essentially one skill is needed for each conversion type. With the output in the
 project context or elsewhere at the users discretion.
 
 These will likely end up in a later milestone.

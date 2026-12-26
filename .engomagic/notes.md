@@ -57,8 +57,6 @@ the approval covers.
 ## Task 4 - Systems Engineering and engo clarify and engsys
 - The reference examples are not in `.examples/` yet. The user places
   them before the task starts.
-- `need.md` is above 500 lines. It is tidied and split in this task with
-  `engo-clarify` and `engo-curate`, as the user agrees.
 - `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`
   from its first heading, `# Who Says What`, so the two are kept the
   same when either changes.
@@ -66,9 +64,9 @@ the approval covers.
   eval task, and `engo-workflow` uses it. `engo-clarify` and
   `engo-syseng` are drafted with the eval tasks `flawed-need` and
   `trace-a-need`, and wait for the user's review. No eval is run yet.
-- Left to do: the user's review of the three skills, then `syseng`
-  turned on here by the user, `engo-clarify` run on this `need.md`,
-  and the need and context tidied with `engo-curate`.
+- Left to do: the user's review of the rewritten need, the other
+  context files tidied with `engo-curate`, and `syseng` turned on here
+  by the user, which they have put off until later.
 - `engo-workflow` does not yet say when to offer `engo-clarify`.
 - `need.md` has `engo-clarify` as one skill for the need. Whether the
   clarifiers of `engo-syseng` are part of that skill or separate
@@ -94,8 +92,9 @@ the approval covers.
   Claude Code runs.
 
 ## Not Yet Planned
-- `# Obo Description` in `need.md` has a `<TODO>` for the Obo categories
-  and skills, which wait on the user. No task makes an `obo` skill yet.
+- The Obo need names four skills so far, `obo-workflow`,
+  `obo-obsidian`, `obo-sqlite` and `obo-timewar`. No task makes an
+  `obo` skill yet.
 - The install script, for everything or for one plugin, is deferred until
   it is needed.
 - An aspiration of the user's, out of scope for now: add on skills that
@@ -107,8 +106,7 @@ the approval covers.
 # Decisions
 - The workflow was set up in this repo on 2026-12-21 from an existing
   `need.md`, which was kept as it is.
-- `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
-  It is only changed at the user's direction.
+- `need.md` is only changed at the user's direction.
 - Milestone 1 is the MVP and is completed by a release, Task 13.
 - On 2026-12-22 the user added Task 3, Set Up for Other Plugins, and the
   tasks after it moved down one, so the old Tasks 3 to 10 are now Tasks 4
@@ -199,11 +197,14 @@ the approval covers.
   Requires column and a Dependencies section in the README:
   `engo-syseng` and `engo-doco` require `engo-workflow`, and later
   skills will require those, in a chain.
+- On 2026-12-26 the need was clarified with `engo-clarify`, split with
+  `engo-curate` into `need.md` for the common need and a file for each
+  plugin under `need/`, and rewritten in place from the user's answers.
+  The answers are in the need itself. The collection uses standard
+  versioning with git tags, and a version file for each plugin is added
+  later if it is needed.
 
 # Open Questions
-- Where is the project's version kept and is it set at a release, and
-  is there a file that lists the skills a project depends on, or is one
-  to be defined? Decided in Task 6.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.

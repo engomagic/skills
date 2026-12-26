@@ -1,20 +1,20 @@
 WORKFLOW SKILLS
 ===============
 
-# /engo 
+# /engo
 
 name: engo
 description: engo provides the entry point for the
-engo-workflow skill, which emulates an engineering project workflow as if
-was running in a custom harness. Use at the start of a new session or when
+engo-workflow skill, which emulates an engineering project workflow as if it
+was running in a harness built for it. Use at the start of a new session or when
 commanded to review the current project context and continue work on the
 project. 
 
-This skill needs to be told to that work is to continue in this project using
-the engo-workflow skill and to call that. 
+This skill needs to say that work is to continue in this project using the
+engo-workflow skill, and to call that. 
 
-This skill serves as a bootstrap, and anything needed to emulate the harness is
-not in the skill its self can be put here.
+This skill serves as a bootstrap. Anything needed to stand in for the
+harness that is not in the workflow skill itself can be put here.
 
 # /engo-workflow
 
@@ -72,8 +72,8 @@ By default it needs to be in the simplest of setups and basically acts should
 act as a general assistant, and task manager and is intended to be used in that
 set up for many related non engineering related applications.
 
-This skill carries a lot and needs to be made light and split into reference 
-files.
+This skill carries a lot, and needs to be light, with its detail split into
+reference files.
 
 # /engo-forge
 
@@ -102,8 +102,8 @@ With the convention for others being:
 ENGO_FORGE_[NAME]_API_KEY
 ENGO_FORGE_[NAME]_API_URL
 
-The user is engoraged to have a local skill or prompt which defines their
-environment [NAMEs] in use to tell the agent what to use, is they have
+The user is encouraged to have a local skill or prompt which defines their
+environment [NAMEs] in use to tell the agent what to use, if they have
 multiple origins.
 
 While the main body caries the adaptor instructions, the implementation is in a
@@ -117,18 +117,18 @@ gitlab-forge - use the Gitlab cli or if needed custom MCP to read write Gitlab
 
 This skill needs to provide an interview for polishing the needs document.
 
-Key to the surceased in a project is having a clearly defined need, and the 
+Key to the success of a project is having a clearly defined need, and the 
 better it is, then the better the project will be.
 
-What is important here is the user needs to be enraged first to describe
+What is important here is the user needs to be engaged first to describe
 verbosely their need, and this description in conjunction with the needs.md
-kicks of a discussion where further clarifications are made, then a more formal
+kicks off a discussion where further clarifications are made, then a more formal
 interview for clarification.
 
-This skill reads the need document asks a bunch or clarification questions,
-and places then in a # Clarifications section at the end. The questions need
+This skill reads the need document asks a bunch of clarification questions,
+and places them in a # Clarifications section at the end. The questions need
 to be structured into a few categories, with a few questions in each
 and a multiple choice answer.
 
-Once clarified the document ca be re written in a concise structured manner to
+Once clarified the document can be rewritten in a concise structured manner to
 start the project from. 

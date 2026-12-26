@@ -13,34 +13,47 @@ This skill needs to provide assets for the needs requirements design and test
 templates and how to do systems engineering traceability and it needs to
 follow the process when in use.
 
-The context is in .engomagic/syseng/ its one document for each of needs,
-requirements, design, test, traceability.
+The context is in .engomagic/syseng/, with one document for each of needs,
+requirements, design, tests, test reports and traceability.
 
-Like for the workflow this is curated and can expand to directories. But also
-it can expand to an sqllite database file, right there in the context, to
-provide traceability, and it expands as needed if the files and their links get
-to unmanageable.
+Like for the workflow this is curated and can expand to directories. It uses
+the engo-curate skill in Knowledge for that, as the workflow and engo-doco do:
+engo-curate says how and when to do the file expansion, and how to index the
+files and read them selectively.
 
-<TODO>
-    Alter the workflow for better reference structure or git-workflow,
-    project-workflow, settings, curate, assets.  Assets have the file templates,
-    and curate referenced a engo-curate skill in Knowledge.
+It works at the rigor level set for the project in the settings. Items that
+are agreed can be locked. It keeps its own records, and is not linked to the
+tasks and milestones of the workflow.
 
-    Curate in workflow knows its files. engo-curate in knowledge tells it how and
-    when to do the file expansion, and how to index the files and read them
-    selectively.
+Add on skills that build on engo-syseng, and keep their own records separate
+from it, are an aspiration and out of scope for now:
++ One grows the requirements traceability into SQL when the files and their
+    links get too unmanageable. It still generates files in its local context,
+    populated with data from the database, for keeping what is current in
+    context, and these are still managed in accordance with engo-curate.
++ One takes Python models into the design files, see /engo-python.
 
-    It is used by syseng and doco as well for their management.
+# Hardware Interfacing
 
-    In the case of syseng going to sql, it still generates template files in its
-    local context, that can be populated with data generated from the db, for
-    keeping what is current in context, and this is still managed in accordance
-    with engo-curate
+There needs to be protocol interfacing and vendor device interfacing.
 
-    This not reflected in the current skills or the needs for those skills above.
-</TODO>
+Each interface type gets an MCP of its own, since hardware interfacing
+requires deterministic control. To start with these are JTAG, SWD, serial
+(UART) and bus adapters (I2C, SPI). The MCPs are in a separate repository.
+
+How the vendor device interfacing is divided, as modules in those MCPs or as
+skills, is a design decision that requires research into how vendors are
+doing it. The tension is between how to divide device protocol, device
+internal control map, vendor tools for use of control, and common tools for
+use of control.
+
+A tool skill covers design, build and analysis. Anything that touches
+hardware, such as programming, test and debug, goes through the MCP for the
+interface type.
 
 # /engo-vivado and Other /engo-<embedded-tools>
+
+Not yet planned.
 
 The following description is provided for Vivado but other related tools 
 should follow the same format, for example Qartus, Libero, cube and STM tools,
@@ -54,10 +67,9 @@ devices indexed by vendor tools.
 The intent is to start with Vivado and specify the others as they are
 scheduled to be built.
 
-Hardware interfacing is included here. See /engo-devices, which serves as the
-entry point for hardware interfacing, but it is the convention that each 
-tool will manage its own interfacing, and reference for using the device
-can be kept in the knowledge.
+Hardware interfacing is done through the MCP for the interface type, see
+Hardware Interfacing. /engo-devices serves as the entry point for it, and
+reference for using the device can be kept in the knowledge.
 
 name: engo-vivado
 description: engo-vivado provides Vivado TCL interfacing for full
@@ -75,11 +87,8 @@ ip repos, develop in them and hardware test and debug with them.
 There is a separate /engo-hdl, skill that defines how VHDL and Verilog are
 used, Tech Stack settings is where to define and overwrite it.
 
-<TODO>Settings gets a tech stack section where all language preference and tool
-preferences for this project are defined.</TODO>
-
-This skill uses a related MCP for hardware interfacing, since hardware
-interfacing requires deterministic control. The MCP and skill work together to
+This skill uses the MCP for the interface type for hardware interfacing,
+since hardware interfacing requires deterministic control. The MCP and skill work together to
 provide for complete FPGA-SoC System setup and debugging, fabric design and
 heterogeneous design.
 
@@ -110,9 +119,25 @@ Knowledge:
 Can connect to the knowledge base context files and rag
 
 Related MCP:
-MCP server for hardware interfacing
+The MCP servers for the interface types it uses
+
+# /engo-hdl
+
+Not yet planned.
+
+This skill needs to provide how to write for an FPGA in Verilog or VHDL. It
+needs to be extendable to the C HDL implementations.
+
+# /engo-amd-petalinux
+
+Not yet planned.
+
+This skill is for the special PetaLinux that AMD uses for its Xilinx and
+other products. Normal PetaLinux is a sibling skill, and so is Yocto.
 
 # /engo-devices for board and device interfacing
+
+Not yet planned.
 
 name: engo-devices
 description: engo-devices provides hardware interfacing to
@@ -122,7 +147,8 @@ hardware interfacing to load the appropriate skills.
 
 Start by doing a web search, when something is learned about a class of devices
 put them in the knowledge base file linking vendor, device and tool ecosystems
-and link to the engo-<tool> skill needed.
+and link to the engo-<tool> skill needed, and to the MCP for the interface
+type.
 
 The idea is we can pre populate the assets with some known ones, check there 
 first then check the knowledge base, if needed do a web search and add it to 
@@ -135,6 +161,8 @@ these tools should be deterministic.
 
 # /engo-freecad for Mechanical Enclosures and Component
 
+Not yet planned.
+
 Need skills that can use freecad to design enclosures as well as components
 for PCB footprint 3d models for KiCad.
 
@@ -145,31 +173,23 @@ Mechanical design is large and involves materials and physics and chemistry,
 so while not in the initial scope there will need to be skills for types
 of applications and tools those engineers use and the can extend and share.
 
-<TODO>
-    Include at the top description:
-
-    Essentially we are building a philosophy of engineers who get this harness
-    will build up their own knowledge context and tools, and can share it so
-    this can become a central hub for the discipline. 
-
-    Use this throughout when designing.
-</TODO>
-
 # /engo-circuit and /engo-kicad for Hardware Design
+
+Not yet planned.
 
 engo-circuit is intended to design in spice and simulate in ngspice. It can do
 circuit design, based on a data sheet and knowledge so a SMPS for example,
 or create a circuit in spice based on a data sheet and pin table.
 
-It is called circuit as it it will have circuit theory refernces to the
+It is called circuit as it it will have circuit theory references to the
 knowledge base and use ngspice as a default simulator, but later we can add
 LTSpice or others.
 
-The circuits porduced here need to be able to be consumed by /engo-kicad
+The circuits produced here need to be able to be consumed by /engo-kicad
 for schematic design and simulation.
 
 engo-kicad can create projects make components and schematics by using the file
-manipulation (which is really bad but untill we fork kicad and give it an api).
+manipulation (which is really bad but until we fork kicad and give it an api).
 
 It would be nice if it could do the circuit validation etc.
 
@@ -192,44 +212,57 @@ model on that, instead of brute forcing a bunch of PCB examples, we train
 bottom up light weight each bit works, then train layer for connection. But
 that is all future work, in documentation only as aspiration.
 
-It might be best if we made a custom format for this 3d poligon data and for
+It might be best if we made a custom format for this 3d polygon data and for
 the schematic definition, data and translate for the schematic and pcb design
 for different vendor tools, and or Gerber's.
 
 # /engo-ai for AI Skills MCPs and Harnesses and Models
+
+Not yet planned.
 
 These needed to be an opinionated set of tools for creating MCPs skills,
 harnesses, and harness extensions, and plugin for existing tools, and eventually
 for model development.
 
 Opinionated because they are going to produce them in a manner tailored to the
-ecosystem, and will be used by the extend skills
+ecosystem, and will be used by the extend skills.
 
-# engo-ai-talks
+For harnesses this is guidance only, on making one from the harness core,
+which is a separate project.
 
-Need a skill that get set up lightweight local TTS and STT like for the knowedge
-base and RAG this runs in docker and can be used by any instance harness
-using this skill. (Security Issues)
+# /engo-ai-talk
+
+Not yet planned.
+
+Need a skill that sets up lightweight local TTS and STT on a system, if it
+can. It checks what the system has, sets them up directly on the system where
+it is able to run them, and says so plainly where it is not. It can then be
+used by any harness instance using this skill. There are security issues to
+consider.
 
 # /engo-python
+
+Not yet planned.
 
 This needs to be about setting up python venvs and jupyter, and about how to
 used a provided example to build up python for calculations and verifications
 during design.
 
-It is opinionated in that it is used by syseng during design to do design
-calculations of any sort which can be stored in a design directory in syseng
-local context.
+It is opinionated in that it is used during design to do design calculations
+of any sort.
 
 The idea is it informs the other engineering skills so they can use that as a
-reference for implantation and validation.
+reference for implementation and validation. The inputs and outputs can be
+documented and the implementation can use this as the reference.
 
-So essentially the syseng skill might be making design files describing a design
-but it can also set up a design-python directory and include all calculations
-there. The inputs and outputs can be documented and the implementation can
-use this as the reference.
+Taking these Python models into the systems engineering design files, in a
+design-python directory with all the calculations there, is an add on skill
+that builds on engo-syseng, see /engo-syseng. An aspiration, out of scope for
+now.
 
 # /engo-dsp
+
+Not yet planned.
 
 This skill needs to provide for dsp modeling using python referencing /engo-python
 it needs build up the knowledge base as new theory are learned and implement.
@@ -255,6 +288,22 @@ implementations can be created.
 
 # /engo-web and /engo-web-<framework> Full Stack Design
 
-We need to start with engo-web-laravel, initally for php later other languages.
+Not yet planned.
 
-The /engo-web skill capture common elements across all frame works.
+It needs Astro for a blog, Laravel and React. We need to start with
+engo-web-laravel, initially for php, later other languages.
+
+With React, the harness will be using it to generate pages for its own web UI
+on the fly.
+
+User and engineering diagnostic interfaces for embedded and IoT devices are a
+use of these skills, with React. There is no separate skill for human
+interfaces.
+
+The /engo-web skill captures common elements across all frameworks.
+
+# /engo-embedded-security
+
+Not yet planned.
+
+Need a skill for security design, for embedded security and system security.
