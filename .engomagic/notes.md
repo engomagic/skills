@@ -49,21 +49,49 @@ Opus and Sonnet in each harness, `ls evals/results/diffs/*.diff | wc -l`
 gives 15, and Release in the skill's `project-workflow.md` says what
 the approval covers.
 
-# Carried Forward
 ## Task 4 - Systems Engineering and engo clarify and engsys
-- `syseng` is on in this repo at `low` rigor: needs and tests. The
-  needs of the common need are derived, and `TEST-1` traces the naming
-  needs to a passing report. The needs of the `engomagic` and `obo`
-  plugins are not derived yet.
-- A test of a skill is one of its eval tasks. The harness and model are
-  the conditions of each run, given in its report, and are tallied at a
-  release. The runs in `evals/results/` are not yet test reports.
+Three skills were distilled from the reference examples: `engo-curate`
+in a new `knowledge` category, `engo-clarify`, and `engo-syseng` in
+place of its placeholder. The user decided their design: systems
+engineering keeps its own records and is not linked to tasks or
+milestones, its items can be renumbered until a setting locks them, a
+test report is separate from its test and gives the conditions of its
+run, and each requirement has a status. The file growth rules moved out
+of `engo-workflow` into `engo-curate`, with a copy kept in the
+workflow as `curate-ref.md` for when that skill is not installed.
+
+The skills were then used here. The need was clarified, split into
+`need.md` and the files under `need/`, and rewritten from the user's
+answers. `syseng` is on at `low` rigor, needs and tests: the needs of
+the common need are derived, and the needs of the `engomagic` and
+`obo` plugins are not. A test of a skill is one of its eval tasks, with
+the harness and model as the conditions of each run, to be tallied at a
+release.
+
+Smoke test: `npx skills add ./ --list` lists `engo-curate`,
+`engo-clarify` and `engo-syseng`, `claude plugin validate .` passes,
+`.engomagic/need/` holds the plugin needs, and
+`.engomagic/syseng/traceability.md` links `NEED-1.2.1` to `TEST-1`,
+which has a passing report in `test-reports.md`.
+
+# Carried Forward
+## Task 5 - User Documentation and engo-doco
+- The README need, `NEED-5`, wants the top README to be a light front
+  page. The install detail for each harness would then move into the
+  user documentation. The task's description does not say so: ask the
+  user.
+
+## Task 6 - Publication Preparations
+- The README need wants the bulk of the README to be the skills, with
+  icons for the harness and model combinations each was tested in, the
+  score and links to the results. The task's description does not say
+  so: ask the user.
+
+## Task 8 - Test Harness Automation
 - No eval of `engo-curate`, `engo-clarify` or `engo-syseng` has
-  been run in a harness. `engo-clarify` and `engo-curate` were used
-  by hand on this project's need.
-- `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`
-  from `# Who Says What` down. To check the two are the same, compare
-  them from that heading.
+  been run in a harness. The 15 runs in `evals/results/` are not yet
+  test reports in `.engomagic/syseng/`, so there is no tally by harness
+  and model.
 
 ## Task 9 - Rig Testing While Producing engo-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
@@ -85,6 +113,9 @@ the approval covers.
   Claude Code runs.
 
 ## Not Yet Planned
+- The labelled needs of the `engomagic` and `obo` plugins are not
+  derived from the files under `need/`. 41 of the 43 needs so far have
+  no test.
 - The Obo need names four skills so far, `obo-workflow`,
   `obo-obsidian`, `obo-sqlite` and `obo-timewar`. No task makes an
   `obo` skill yet.
@@ -117,6 +148,8 @@ the approval covers.
   dependency between skills is not declared there.
 
 # Open Questions
+- What is the score shown for a skill in the README? Open against
+  `NEED-5.2.2`.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.
