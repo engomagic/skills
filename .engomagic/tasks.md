@@ -74,10 +74,12 @@ Three skills come out of it, and a change to `engo-workflow`:
   needs, requirements, design and test specifications and for the
   traceability between them, kept in `.engomagic/syseng/`, and the
   process to follow: deriving labelled needs from `need.md`, working at
-  the rigor level set for the project, linking to the tasks of
-  `engo-workflow`, and what it does at each hand over point. It holds
-  its own clarifiers, for the needs, the requirements, the design and the
-  tests. What it is to provide is under Engineering Skills in `need.md`.
+  the rigor level set for the project, and what it does at each hand
+  over point. It is not linked to the tasks or milestones of
+  `engo-workflow`: it keeps its own records beside them. Items can be
+  renumbered while drafting, and a setting locks the ones that are agreed.
+  It holds its own clarifiers as reference files, for the needs, the
+  requirements, the design and the tests. What it is to provide is under Engineering Skills in `need.md`.
 - `engo-curate`, in a new `knowledge` category: how a file grows into
   a directory with an index and when, how to index and read selectively,
   and how a lean file is kept current. What it is to provide is under
@@ -109,7 +111,7 @@ installable, each with its eval task, `engo-workflow` uses
 `engo-curate`, and falls back to its `curate-ref.md` copy when that
 skill is not installed,
 `syseng` is on and in use for this project, with a need traced to a
-requirement, a design and a test, `engo-clarify` has been run on this
+test at the `low` rigor level the user chose, `engo-clarify` has been run on this
 project's `need.md` with the user, the need and the context files are
 tidied with `engo-curate`, and the README gives the state of each skill.
 

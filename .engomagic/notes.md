@@ -14,11 +14,8 @@ up to and what the next session needs that the README does not say.
 
 # Completed Work
 ## Task 1 - Initial Scope and Plan
-The workflow was set up from an existing `need.md`, and Milestone 1 was
-planned with the user as Tasks 1 to 10. The user rewrote the milestones
-during planning, and the tasks were renumbered in one series before the
-plan was agreed. Milestones 2 to 5 are not planned, and 3 and 4 have no
-description yet.
+The workflow was set up and Milestone 1 planned with the user.
+Milestones 2 to 5 are not planned, and 3 and 4 have no description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
@@ -29,11 +26,10 @@ The repo holds more than one plugin, see Structure in the README. The
 `obo` plugin is in place with no skills, so installing it is untested.
 The skills CLI has no switch for a plugin: it finds the skills of every
 plugin, and one plugin's skills are selected by the prefix of their
-names. The user rewrote the top of `need.md` for the plugins, and the old
-description is kept under Engomagic Description.
+names.
 
-Smoke test: `npx skills add ./ --list` in the repo lists the four
-`engo` skills under Engomagic, `claude plugin validate .` passes, and
+Smoke test: `npx skills add ./ --list` in the repo lists the `engo`
+skills under Engomagic, `claude plugin validate .` passes, and
 `claude plugin list` shows `engomagic@engomagic-skills` read from
 `skills/`.
 
@@ -53,17 +49,49 @@ Opus and Sonnet in each harness, `ls evals/results/diffs/*.diff | wc -l`
 gives 15, and Release in the skill's `project-workflow.md` says what
 the approval covers.
 
-# Carried Forward
 ## Task 4 - Systems Engineering and engo clarify and engsys
-- The reference examples are not in `.examples/` yet. The user places
-  them before the task starts.
-- `need.md` is above 500 lines. It is tidied and split in this task with
-  `engo-clarify` and `engo-curate`, as the user agrees.
-- `curate-ref.md` in `engo-workflow` is a copy of `engo-curate`,
-  so the two are kept the same when either changes.
-- `need.md` has `engo-clarify` as one skill for the need. Whether the
-  clarifiers of `engo-syseng` are part of that skill or separate
-  references of their own is settled in the task.
+Three skills were distilled from the reference examples: `engo-curate`
+in a new `knowledge` category, `engo-clarify`, and `engo-syseng` in
+place of its placeholder. The user decided their design: systems
+engineering keeps its own records and is not linked to tasks or
+milestones, its items can be renumbered until a setting locks them, a
+test report is separate from its test and gives the conditions of its
+run, and each requirement has a status. The file growth rules moved out
+of `engo-workflow` into `engo-curate`, with a copy kept in the
+workflow as `curate-ref.md` for when that skill is not installed.
+
+The skills were then used here. The need was clarified, split into
+`need.md` and the files under `need/`, and rewritten from the user's
+answers. `syseng` is on at `low` rigor, needs and tests: the needs of
+the common need are derived, and the needs of the `engomagic` and
+`obo` plugins are not. A test of a skill is one of its eval tasks, with
+the harness and model as the conditions of each run, to be tallied at a
+release.
+
+Smoke test: `npx skills add ./ --list` lists `engo-curate`,
+`engo-clarify` and `engo-syseng`, `claude plugin validate .` passes,
+`.engomagic/need/` holds the plugin needs, and
+`.engomagic/syseng/traceability.md` links `NEED-1.2.1` to `TEST-1`,
+which has a passing report in `test-reports.md`.
+
+# Carried Forward
+## Task 5 - User Documentation and engo-doco
+- The README need, `NEED-5`, wants the top README to be a light front
+  page. The install detail for each harness would then move into the
+  user documentation. The task's description does not say so: ask the
+  user.
+
+## Task 6 - Publication Preparations
+- The README need wants the bulk of the README to be the skills, with
+  icons for the harness and model combinations each was tested in, the
+  score and links to the results. The task's description does not say
+  so: ask the user.
+
+## Task 8 - Test Harness Automation
+- No eval of `engo-curate`, `engo-clarify` or `engo-syseng` has
+  been run in a harness. The 15 runs in `evals/results/` are not yet
+  test reports in `.engomagic/syseng/`, so there is no tally by harness
+  and model.
 
 ## Task 9 - Rig Testing While Producing engo-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
@@ -85,75 +113,43 @@ the approval covers.
   Claude Code runs.
 
 ## Not Yet Planned
-- `# Obo Description` in `need.md` has a `<TODO>` for the Obo categories
-  and skills, which wait on the user. No task makes an `obo` skill yet.
+- The labelled needs of the `engomagic` and `obo` plugins are not
+  derived from the files under `need/`. 41 of the 43 needs so far have
+  no test.
+- The Obo need names four skills so far, `obo-workflow`,
+  `obo-obsidian`, `obo-sqlite` and `obo-timewar`. No task makes an
+  `obo` skill yet.
 - The install script, for everything or for one plugin, is deferred until
   it is needed.
+- A pass with `engo-logic` over the need, the design, the test plans
+  and the documentation is intended once that skill exists.
+  `engo-clarify` is the light version of it.
+- The add on skills that build on `engo-syseng`, in the need under
+  `/engo-syseng`, are an aspiration and out of scope for now.
 
 # Decisions
-- The workflow was set up in this repo on 2026-12-21 from an existing
-  `need.md`, which was kept as it is.
-- `need.md` is a draft, with `<TODO>` blocks and draft notes at its end.
-  It is only changed at the user's direction.
-- Milestone 1 is the MVP and is completed by a release, Task 13.
-- On 2026-12-22 the user added Task 3, Set Up for Other Plugins, and the
-  tasks after it moved down one, so the old Tasks 3 to 10 are now Tasks 4
-  to 11.
+- Milestone 1 is the MVP and is completed by a release, Task 12. The
+  milestone's description in `plan.md` is the user's, and does not name
+  the skills added to it since.
+- The tasks of Milestone 1 that were not started were reordered and
+  renumbered by the user on 2026-12-26. A task number in `merges.md` or
+  in a commit before that date is the number of its day.
 - The remote `origin` is a private GitHub repo,
-  `git@github.com:engomagic/skills.git`, set up by the user on
-  2026-12-22 with `master` pushed. It is used as a plain git remote while
-  the workflow is worked. `forge` stays `off`, so nothing is synced with
-  GitHub beyond the branches pushed.
-- On 2026-12-24 the user chose the structure for more than one plugin:
-  `engomagic` stays the default with its skills in `skills/` at the root,
-  and every other plugin is a directory under `plugins/` with its own
-  `skills/<category>/`. `obo` is the first. Each plugin's source in
-  `marketplace.json` is its own directory, `./skills` for `engomagic`,
-  so an install of it holds only its files.
-- On 2026-12-25 the user chose a prefix for each plugin's skill names,
-  `engo` for `engomagic` and `obo` for `obo`, and deferred the install
-  script until it is needed. One plugin's skills are selected in the
-  skills CLI by the prefix.
+  `git@github.com:engomagic/skills.git`. It is used as a plain git
+  remote while the workflow is worked. `forge` stays `off`, so nothing
+  is synced with GitHub beyond the branches pushed.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
-  and one local model, on a 3090 with 24GB, to limit the cost. On
-  2026-12-25 the user accepted, for Task 2, Opus 5.6 in Claude Code and
-  `opus-latest` in Pi and Opencode in place of Opus 5.5, and the local
-  model run in Opencode in place of Pi, and left `context-files-missing`
-  out. The rule in `tasks.md` still names Opus 5.5 and Pi.
-- `engo-forge` covers both GitHub and GitLab in Milestone 1.
-- On 2026-12-25 the user added three things to Milestone 1: the
-  `engo-doco` skill, written in Task 9 and used there for the user
-  documentation, Task 10 for the `engo-syseng` skill, and Task 11,
-  Organic Growth and Help. Publication and the release moved down to
-  Tasks 12 and 13. The milestone's description in `plan.md` is the
-  user's and does not name these yet.
-
-- On 2026-12-26 the user reordered Milestone 1 and renumbered its tasks
-  that were not started, so task numbers in the decisions above are those
-  of their day. Task 4 distils the reference examples into
-  `engo-clarify`, `engo-syseng` and `engo-curate`, with the file
-  growth mechanism moved out of `engo-workflow`, and puts them to use on
-  this project. Task 5 is `engo-doco` and the user documentation, Task 6
-  the publication preparations, then the test harness, Tasks 7 and 8, and
-  the rigs, Task 9 for `engo-forge` and Task 10 for `engo-extend`. The
-  separate rig task for `engo-clarify` is gone. The skills of Tasks 4
-  and 5 are written without rigs or `engo-extend`, and their evals are
-  run by hand until the harness exists.
-- On 2026-12-26 the user asked for a release before the milestone is
-  complete, `0.0.1`, the engineering workflow minimum, to be planned
-  when Task 6 is done.
-
-- On 2026-12-26 the user decided the version is not kept in
-  `.claude-plugin/marketplace.json`, and that a dependency between
-  skills is not declared there either. `engo-workflow` holds a copy of
-  `engo-curate` as `references/curate-ref.md`, named only in its
-  `curate-context.md` and used when `engo-curate` is not installed,
-  so the workflow still needs no other skill.
+  and one local model, on a 3090 with 24GB, to limit the cost. For
+  Task 2 the user accepted Opus 5.6 in Claude Code and `opus-latest` in
+  Pi and Opencode in place of Opus 5.5, and the local model run in
+  Opencode in place of Pi. The rule in `tasks.md` still names Opus 5.5
+  and Pi.
+- The version is not kept in `.claude-plugin/marketplace.json`, and a
+  dependency between skills is not declared there.
 
 # Open Questions
-- Where is the project's version kept and is it set at a release, and
-  is there a file that lists the skills a project depends on, or is one
-  to be defined? Decided in Task 6.
+- What is the score shown for a skill in the README? Open against
+  `NEED-5.2.2`.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.

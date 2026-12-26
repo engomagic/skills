@@ -41,19 +41,43 @@ task and milestone management.
 
 ## Skills
 
-| Skill | Category | State | Provides |
-| :-- | :-- | :-- | :-- |
-| [engo](skills/workflow/engo/SKILL.md) | workflow | In use | The entry point, it starts `engo-workflow`. |
-| [engo-workflow](skills/workflow/engo-workflow/SKILL.md) | workflow | In use, under test | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
-| [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | Placeholder | Systems engineering traceability. Used when `syseng` is `on`. |
-| [engo-doco](skills/documentation/engo-doco/SKILL.md) | documentation | Placeholder | Generated documentation. Used when `doco` is `on`. |
+| Skill | Category | State | Requires | Provides |
+| :-- | :-- | :-- | :-- | :-- |
+| [engo](skills/workflow/engo/SKILL.md) | workflow | In use | `engo-workflow` | The entry point, it starts `engo-workflow`. |
+| [engo-workflow](skills/workflow/engo-workflow/SKILL.md) | workflow | In use, under test | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
+| [engo-clarify](skills/workflow/engo-clarify/SKILL.md) | workflow | In use, not tested in a harness | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
+| [engo-syseng](skills/engineering/engo-syseng/SKILL.md) | engineering | In use, not tested in a harness | `engo-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
+| [engo-doco](skills/documentation/engo-doco/SKILL.md) | documentation | Placeholder | `engo-workflow` | Generated documentation. Used when `doco` is `on`. |
+| [engo-curate](skills/knowledge/engo-curate/SKILL.md) | knowledge | In use, not tested in a harness | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 
 The `engo-forge` skill, which syncs the context with GitHub or GitLab when
 `forge` is `on`, is not written yet.
 
+## Dependencies
+
+Some skills build on others, in a chain. A skill is installed together
+with what it requires, the Requires column above, and with what that
+requires in turn.
+
+- `engo-workflow` is the base. It needs no other skill.
+- `engo-syseng` and `engo-doco` each require `engo-workflow`, and
+  are used when their setting is `on`.
+- `engo-curate` and `engo-clarify` stand alone. The other skills use
+  `engo-curate` to manage their files when it is installed, and
+  `engo-workflow` holds a copy of its rules for when it is not.
+  `engo-workflow` offers `engo-clarify` for the need when it is
+  installed, and works without it.
+- A skill that extends `engo-syseng` or `engo-doco` will require
+  that skill, and so the workflow as well.
+
+A skill keeps its own records and does not write in those of the skill it
+requires. `engo-syseng` is separate from the tasks and milestones of
+`engo-workflow` in this way, and a skill that builds on `engo-syseng`
+is to be separate from it in the same way.
+
 The `engo-workflow` skill keeps its settings in the project's `AGENTS.md`,
 between `<engomagic>` tags. With every setting at its default it needs no
-other skill.
+other skill, see [Dependencies](#dependencies).
 
 ## Categories
 
@@ -62,6 +86,7 @@ other skill.
 | [workflow](skills/workflow/README.md) | File based context recording, version control workflows, and context maintenance. |
 | [engineering](skills/engineering/README.md) | Engineering and engineering tool skills, including systems engineering. |
 | [documentation](skills/documentation/README.md) | Producing a project's documentation and keeping it up to date. |
+| [knowledge](skills/knowledge/README.md) | Acquiring, curating, storing and searching the information a project works from. |
 
 # Obo
 

@@ -47,6 +47,23 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
   context for all the work of the session. It is read in full when
   planning a milestone.
 
+## Clarifying The Need
+The `engo-clarify` skill finds what a need contradicts, leaves out or
+implies, asks the user, and rewrites the need in place. Where it is
+available, offer it at these points. Offer once at each, and do nothing
+with it until the user accepts:
+
+- When the need is first defined, at the start of a project.
+- When the user adds a sizeable update to the need.
+- When a sizeable change to the need comes out of design work.
+
+Something smaller that is settled about the need, in design or in any
+other work, is a clarification. Record it in the need when it happens, as
+the `engo-clarify` skill says, and tell the user it was added.
+
+If the `engo-clarify` skill is not available, carry on without it:
+record what the user states in their words, as above.
+
 # Planning A Milestone
 A milestone has no tasks until it is planned. Planning is normally the
 first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
@@ -100,7 +117,7 @@ user is told why, when:
 If the user asks for it, do each task of the batch in a subagent, to keep
 the main context small. One task for each subagent, in order and never in
 parallel, since each task starts from the merge of the one before. Give
-it the files and sections to read and the notes it needs, see Handing Off
+it the files and sections to read and the notes it needs, see Curating
 in [curate-context.md](curate-context.md). The subagent does the task
 through to its merge and reports. Check the report
 and that the merge is in the parent before starting the next.

@@ -17,7 +17,11 @@ When creating the block, copy that file exactly, tags included.
   without being asked.
 - Other lines the user has added inside the block, and settings this skill
   does not list, are left as they are. Another Engomagic skill can keep its
-  own settings in the block.
+  own settings in the block, on lines under the setting that turns it on.
+  The `engo-syseng` skill keeps the rigor level there, as
+  `syseng-rigor`, with its locks, and the `engo-doco` skill keeps
+  which documents are produced. Each of those skills says what its
+  settings are.
 
 | Setting | Values | Meaning |
 | :-- | :-- | :-- |

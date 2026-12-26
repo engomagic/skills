@@ -18,7 +18,10 @@ information is placed and can be referred to by the user.
 <engomagic>
 
 Set to on to use systems engineering traceability
-- `syseng`: off
+- `syseng`: on
+
+Set the systems engineering rigor level to low, medium or high
+- `syseng-rigor`: low
 
 Set to on to auto produce user and engineering documentation
 - `doco`: off

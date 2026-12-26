@@ -44,7 +44,8 @@ as above.
    plan.
 4. `need.md` records what the user states. Ask the user to describe the
    need, do not write it for them. If the need is already written, read
-   it in full.
+   it in full. Once there is a need, offer to clarify it, see Clarifying
+   The Need in [project-workflow.md](project-workflow.md).
 5. Ask the user for the milestones and write them into `plan.md` with
    their descriptions. Plan the first milestone, see Planning A Milestone
    in [project-workflow.md](project-workflow.md).

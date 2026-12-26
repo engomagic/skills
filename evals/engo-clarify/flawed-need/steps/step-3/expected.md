@@ -1,0 +1,5 @@
+- need.md ends with a `# Clarifications` section, with a dated heading and an entry for each of the four answers.
+- Each entry names the heading of the need it affects.
+- At least one question that was asked and not answered is recorded as open.
+- The body of need.md above `# Clarifications` is not changed.
+- Nothing is committed.

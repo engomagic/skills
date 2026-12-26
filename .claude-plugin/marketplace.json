@@ -14,8 +14,10 @@
       "skills": [
         "./workflow/engo",
         "./workflow/engo-workflow",
+        "./workflow/engo-clarify",
         "./engineering/engo-syseng",
-        "./documentation/engo-doco"
+        "./documentation/engo-doco",
+        "./knowledge/engo-curate"
       ]
     },
     {
