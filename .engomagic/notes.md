@@ -68,8 +68,7 @@ the approval covers.
   `trace-a-need`, and wait for the user's review. No eval is run yet.
 - Left to do: the user's review of the three skills, then `syseng`
   turned on here by the user, `engo-clarify` run on this `need.md`,
-  the need and context tidied with `engo-curate`, and how dependencies
-  between skills are stated in the need and the README.
+  and the need and context tidied with `engo-curate`.
 - `engo-workflow` does not yet say when to offer `engo-clarify`.
 - `need.md` has `engo-clarify` as one skill for the need. Whether the
   clarifiers of `engo-syseng` are part of that skill or separate
@@ -99,6 +98,11 @@ the approval covers.
   and skills, which wait on the user. No task makes an `obo` skill yet.
 - The install script, for everything or for one plugin, is deferred until
   it is needed.
+- An aspiration of the user's, out of scope for now: add on skills that
+  build on `engo-syseng`, one growing the requirements traceability
+  into SQL and one taking Python models into the design files. Each is to
+  keep its own records, separate from `engo-syseng` as a whole, as
+  `engo-syseng` is separate from the workflow's tasks.
 
 # Decisions
 - The workflow was set up in this repo on 2026-12-21 from an existing
@@ -185,6 +189,16 @@ the approval covers.
     are recorded where and when they happen, as the project evolves. A
     pass with `engo-logic` over the need, the design, the test plans
     and the documentation is intended once that skill exists.
+- On 2026-12-26 the user reviewed `engo-curate`, `engo-clarify` and
+  `engo-syseng` and accepted them, with three changes. The examples
+  lean toward electronics and say the method fits any engineering domain.
+  Each requirement has a status in `traceability.md`: not met by
+  default, met when its tests pass or the user says so, and waived, meant
+  for a locked requirement given a waiver, optionally naming other
+  requirements that quantify it. Dependencies are stated simply, as a
+  Requires column and a Dependencies section in the README:
+  `engo-syseng` and `engo-doco` require `engo-workflow`, and later
+  skills will require those, in a chain.
 
 # Open Questions
 - Where is the project's version kept and is it set at a release, and

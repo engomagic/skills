@@ -32,6 +32,12 @@ agreed, so each is worth care.
   band.
 - The pass band 3 dB point **shall** be above 100 kHz.
 
+These two are from electronics. A requirement has the same shape in any
+domain:
+
+- The enclosure **shall** survive a drop of 1 m onto concrete.
+- The search page **shall** show its first results in under 2 s.
+
 # Grouping
 Group the requirements to suit how they will be read and tested, which is
 often not the grouping of the needs. Agree the groups first.

@@ -57,7 +57,7 @@ it.
 | Status | Means |
 | :-- | :-- |
 | PASS | The requirement was met. |
-| PARTIAL | Nearly met. The requirement might be relaxed, which is the user's decision. |
+| PARTIAL | Nearly met. The user decides whether the requirement is met, stays not met, or is waived. |
 | FAIL | Not met. |
 | ERROR | The test did not complete, from a fault in the test. |
 | SKIPPED | Not run. |

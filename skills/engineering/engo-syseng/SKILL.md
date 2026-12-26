@@ -15,6 +15,10 @@ is not linked to the workflow's tasks or milestones, and writes nothing
 in `tasks.md` or `plan.md`. Git is the record of which task changed
 what.
 
+The examples in this skill and its references lean toward electronics.
+The method is the same in any engineering domain: read an example for its
+shape, and write the items in the terms of the project's own domain.
+
 # Reference Files
 Read the reference before doing the work it covers.
 
@@ -141,12 +145,16 @@ The `engo-workflow` skill hands over to this skill at these points.
 | :-- | :-- |
 | Start up | Reads the opening of each file in use and `traceability.md`. Reports the rigor level, the locks, how many items of each kind there are, and the summary of the coverage review. |
 | Planning | Checks whether `need.md` has changed since the needs were derived from it. If so, says which needs are affected and offers to bring them, and what follows from them, up to date. Adds nothing to the plan. |
-| Ending a task | Brings the records up to date with what the task changed: needs, requirements and design that changed, tests that were defined, and a report for each test that was run. Updates `traceability.md`. What it changes is one commit, made by the workflow. |
+| Ending a task | Brings the records up to date with what the task changed: needs, requirements and design that changed, tests that were defined, and a report for each test that was run. Updates `traceability.md`, with the status of each requirement. What it changes is one commit, made by the workflow. |
 | Release | Reviews the coverage, and reports it with the newest report of each test, for the user's review of the release. Changes nothing in `releases.md`. |
 
-- At ending a task and at a release, a requirement with no test, or a
-  test with no passing report, is reported. It does not stop the task.
-  Whether it stops the release is the user's decision.
+- At ending a task and at a release, a requirement that is not met or
+  has no test, and a test with no passing report, are reported. They do
+  not stop the task. Whether they stop the release is the user's
+  decision.
+- A requirement is called met or waived by the user, or met by its
+  tests, see Status in
+  [references/traceability.md](references/traceability.md).
 - Do not run a test that needs hardware or the user. Ask, and record the
   report from what they give.
 
