@@ -91,3 +91,14 @@ file for each plugin is added later, if it is needed.
 
 The repository needs to be published under the MIT licence, and needs a
 contributing guide.
+
+# Clarifications
+
+## 2026-12-26
+- **Testing.** Which harnesses and models are the skills tested in? It
+  is left undefined for now, and is defined in a test run. The work is
+  iterative: a skill is needed, and it is tested for where it is intended
+  to be used. A skill might have multiple test cases. This needs light
+  rigor with traceability, and is an ongoing experiment. At certain
+  release points, which skills have been tested in which harnesses and
+  on which models can be tallied. Affects: Testing.

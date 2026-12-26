@@ -111,7 +111,7 @@ installable, each with its eval task, `engo-workflow` uses
 `engo-curate`, and falls back to its `curate-ref.md` copy when that
 skill is not installed,
 `syseng` is on and in use for this project, with a need traced to a
-requirement, a design and a test, `engo-clarify` has been run on this
+test at the `low` rigor level the user chose, `engo-clarify` has been run on this
 project's `need.md` with the user, the need and the context files are
 tidied with `engo-curate`, and the README gives the state of each skill.
 

@@ -51,8 +51,13 @@ the approval covers.
 
 # Carried Forward
 ## Task 4 - Systems Engineering and engo clarify and engsys
-- Left to do: `syseng` turned on here by the user, which they have put
-  off until later, and a need of this project traced through it.
+- `syseng` is on in this repo at `low` rigor: needs and tests. The
+  needs of the common need are derived, and `TEST-1` traces the naming
+  needs to a passing report. The needs of the `engomagic` and `obo`
+  plugins are not derived yet.
+- A test of a skill is one of its eval tasks. The harness and model are
+  the conditions of each run, given in its report, and are tallied at a
+  release. The runs in `evals/results/` are not yet test reports.
 - No eval of `engo-curate`, `engo-clarify` or `engo-syseng` has
   been run in a harness. `engo-clarify` and `engo-curate` were used
   by hand on this project's need.

@@ -53,6 +53,13 @@ it.
 - It gives the date, the commit that was tested, one row for each
   requirement the test verifies with the result and the status, and
   notes for anything that is not a pass.
+- It gives the conditions of the run, where the result depends on them:
+  what it was run on or with, such as the board, the build, the tool
+  version, or the harness and model. The conditions do not have to be
+  fixed in the test. They can be left open there and set at each run.
+- The same test run under other conditions is another report. One test
+  can have many reports, one for each set of conditions it was tried
+  under, and the newest for each set is the one that counts.
 
 | Status | Means |
 | :-- | :-- |

@@ -96,3 +96,21 @@ Report the summary, leaving out rows for kinds not in use:
 Offer the list behind any row, with each item's identifier and text. Fix
 only what the user directs. A gap is a finding to report, not a fault to
 repair by writing an item to fill it.
+
+## Tally By Conditions
+Where the reports give conditions, a project can test as it goes, under
+whatever conditions each run is made for, and take stock at a release.
+At a release, and when the user asks, tally the reports: one row for each
+test, one column for each set of conditions that has a report, and in
+each cell the status of the newest report for that test under those
+conditions. An empty cell is a test not run under those conditions.
+
+```markdown
+| Test | Verifies | Board A, build 1.2 | Board B, build 1.2 |
+| :-- | :-- | :-- | :-- |
+| TEST-1 Power up | NEED-1.1.1 | PASS | PASS |
+| TEST-2 Run time | NEED-1.2.1 | PARTIAL | |
+```
+
+An empty cell is not a failure. Which conditions have to be covered is
+the user's decision.
