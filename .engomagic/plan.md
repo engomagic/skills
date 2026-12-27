@@ -12,7 +12,7 @@ in place. This is defined as the MVP for release.
 
 - Task 1: Initial Scope and Plan [x]
 - Task 2: Initial Manual Tests on Blank Projects [x]
-- Task 3: Rename and Flatten [/]
+- Task 3: Rename and Flatten [x]
 - Task 4: Systems Engineering and eng clarify and engsys [x]
 - Task 5: User Documentation and eng-doco [ ]
 - Task 6: Publication Preparations [ ]

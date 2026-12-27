@@ -1,6 +1,50 @@
 MERGES
 ======
 
+# Task 3: Rename and Flatten
+`task-3-rename-and-flatten` into `milestone-1`.
+
+Takes the repo back to one plugin and renames the skills by what they
+serve. Task 3 was reopened for this, and it supersedes the entry Set Up
+for Other Plugins below. The old names are replaced in every committed
+file, so the earlier entries here, the results matrix and the run diffs
+give the names of today and not of their day.
+
+## Added
+- The prefixes `eng`, `ops`, `know` and `util`, with a table of them
+  in the README.
+- The operations workflow, `ops-workflow`, as a need in the workflow
+  category, with the knowledge sources and time tools it uses.
+- A line in the README and the need that the repository is used by the
+  Embar harness project, with its link.
+- A report of `TEST-1` run after the rename.
+
+## Changed
+- The skills are `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
+  `eng-doco` and `know-curate`: their directories, their `name`,
+  their eval tasks and every reference to them.
+- `.claude-plugin/marketplace.json` holds the one plugin, `engomagic`.
+- The description of the repo: a collection of skills for robust
+  engineering, operations management and other utilities, offered as a
+  plugin for Claude or with an npx install for everything else.
+- `need.md` indexes one file for each category under `need/`, in place
+  of a file for each plugin.
+- The README, for the description, the structure and the install.
+- The labelled needs about plugins, rewritten for one collection, and
+  `TEST-1`, which checks the four prefixes.
+
+## Removed
+- The `plugins/` directory and the second plugin.
+- The need files of the two plugins, folded into `need.md` and the
+  category files.
+
+## Known issues
+- The git history before this merge still holds the old names.
+- An install made before this merge holds the old skills, and is made
+  again.
+- The names `know`, `know-obsidian` and `know-sqlite` in the need are
+  not confirmed, see Open Questions in `notes.md`.
+
 # Task 4: Systems Engineering and eng clarify and engsys
 `task-4-syseng-clarify-curate` into `milestone-1`.
 
