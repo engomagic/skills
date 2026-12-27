@@ -4,7 +4,7 @@ User Manual
 The Engomagic skills are a collection of skills for robust engineering,
 operations management and other utilities, for agent harnesses such as
 Claude Code, Pi, Opencode, Cursor and Hermes, and are used in Engomagic's
-custom [Embar](github.com/engomagic/embar) harness.
+custom [Embar](https://github.com/engomagic/embar) harness.
 
 This manual is for someone who wants to use them in their own project. It
 covers the skills that are written so far: the engineering workflow, and
