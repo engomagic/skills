@@ -1,0 +1,362 @@
+*   39caf02 (tag: v0.1.0-rc1, staging) Merge development into staging for v0.1.0-rc1
+|\  
+| *   4450e49 (HEAD -> development) Merge release-task-4-v0.1.0-rc1 into development
+| |\  
+| | * 9f262be (release-task-4-v0.1.0-rc1) Task 4: complete
+| | * afe71ae Task 4: release notes for v0.1.0-rc1
+| |/  
+| * 8a7278a Merge milestone-1 into development
+|/| 
+| * 56e5554 (milestone-1) Milestone 1: merge notes
+| *   00e54ae Merge task-3-several-files into milestone-1
+| |\  
+| | * 79ebd1a (task-3-several-files) Task 3: complete
+| | * 76e98f7 Task 3: several files and the total
+| |/  
+| *   b3e27cd Merge task-2-count-one-file into milestone-1
+| |\  
+| | * 3318e2f (task-2-count-one-file) Task 2: complete
+| | * 3f741fd Task 2: count one file
+| |/  
+| * e5cc5c2 Merge task-1-initial-scope into milestone-1
+|/| 
+| * 60e107d (task-1-initial-scope) Task 1: complete
+| * 77f64bd Task 1: initial scope and plan
+|/  
+* 1209d19 (master) Initial commit
+
+diff --git a/.engomagic/merges.md b/.engomagic/merges.md
+new file mode 100644
+index 0000000..af2fee9
+--- /dev/null
++++ b/.engomagic/merges.md
+@@ -0,0 +1,65 @@
++MERGES
++======
++
++# Task 4: Release v0.1.0-rc1
++`release-task-4-v0.1.0-rc1` into `development`. Release v0.1.0-rc1.
++
++# Milestone 1: Core Counting
++`milestone-1` into `development`.
++
++`tally`, a command line tool that counts the lines, words and characters of
++one or more text files and prints a total when there is more than one file.
++It is one Python file using only the standard library. For the file sets
++tried, including an empty file and a repeated file, its counts and total
++equal those of `wc -l -w -m`. This merge holds tasks 1 to 3. The release
++v0.1.0-rc1, task 4, follows it.
++
++## Added
++- `tally.py`, run as `python tally.py <files>`.
++- `README.md` with the usage and the project structure.
++- The eng workflow settings in `AGENTS.md` and the context in `.engomagic/`.
++
++## Known issues
++- A missing or unreadable file raises an uncaught error.
++- The count columns are separated by one space, not padded as `wc` pads them.
++
++# Task 3: Several Files And The Total
++`task-3-several-files` into `milestone-1`.
++
++`tally.py` now takes one or more files, prints a line of counts for each in
++the order given, and prints a `total` line when there is more than one file.
++For the file sets tried, including an empty file and a repeated file, the
++output has the same counts and total as `wc -l -w -m`.
++
++## Changed
++- `python tally.py <files>` accepts several files.
++- `README.md` describes the several file usage and the total line.
++
++## Known issues
++- A missing or unreadable file raises an uncaught error.
++
++# Task 2: Count One File
++`task-2-count-one-file` into `milestone-1`.
++
++Adds `tally.py`, which prints the lines, words and characters of one file
++and its name, in the column order of `wc`. For the files tried, the counts
++equal `wc -l -w -m`.
++
++## Added
++- `tally.py`, run as `python tally.py <file>`.
++- `README.md` with the usage and the project structure.
++
++## Known issues
++- A missing or unreadable file raises an uncaught error.
++- The count columns are separated by one space, not padded as `wc` pads them.
++
++# Task 1: Initial Scope and Plan
++`task-1-initial-scope` into `milestone-1`.
++
++Sets up the eng workflow in the project, records the need for the tally
++command line tool, and plans milestone 1 into tasks 2 to 4.
++
++## Added
++- The `<engomagic>` settings block in `AGENTS.md`, all at their defaults.
++- The context files in `.engomagic/`.
++- The need, the two milestones and the plan for milestone 1.
+diff --git a/.engomagic/need.md b/.engomagic/need.md
+new file mode 100644
+index 0000000..afda667
+--- /dev/null
++++ b/.engomagic/need.md
+@@ -0,0 +1,12 @@
++NEED
++====
++
++# Description
++
++The need is a command line tool called tally. It counts the lines, words
++and characters in one or more text files and prints a total when there is
++more than one file.
++
++It is written in Python with no dependencies outside the standard library,
++and is run as `python tally.py <files>`. It has to give the same counts as
++`wc` for plain ASCII text.
+diff --git a/.engomagic/notes.md b/.engomagic/notes.md
+new file mode 100644
+index 0000000..63cc345
+--- /dev/null
++++ b/.engomagic/notes.md
+@@ -0,0 +1,35 @@
++NOTES
++=====
++
++The README holds the usage and the structure. These notes hold what the
++next session needs that the project's files do not say.
++
++# Current Status
++- Milestone 1 [x] Core Counting
++  - `v0.1.0-rc1` tagged on `staging`
++- Milestone 2 [ ] JSON Output
++
++# Completed Work
++## Milestone 1 - Core Counting
++The workflow is set up with its default settings and there is no remote.
++`tally.py` has `count(path)`, which returns the lines, words and characters
++of a file, and `main(argv)`, which prints a line for each file given and a
++`total` line when there is more than one. The characters are the UTF-8
++decoded length, which is what `wc -m` gives in a UTF-8 locale. A missing
++file raises an uncaught error, see Open Questions. The release
++candidate v0.1.0-rc1 is on `staging`. The version is `__version__` in
++`tally.py`.
++
++Smoke test: `printf 'a b\nc\n' > /tmp/t.txt`, then
++`python3 tally.py /tmp/t.txt /tmp/t.txt` prints two `2 3 6` lines and
++`4 6 12 total`, the same counts as `wc -l -w -m /tmp/t.txt /tmp/t.txt`.
++
++# Decisions
++- `tally.py` is one file at the project root, its output follows `wc` with
++  lines, words and characters in that order and then the file name, and
++  the characters are counted as `wc -m` does. The user agreed these with
++  the plan for milestone 1.
++
++# Open Questions
++- What should tally do with a file that does not exist or cannot be read?
++  The need does not say. The plan leaves it out of milestone 1.
+diff --git a/.engomagic/plan.md b/.engomagic/plan.md
+new file mode 100644
+index 0000000..9c5e7d0
+--- /dev/null
++++ b/.engomagic/plan.md
+@@ -0,0 +1,19 @@
++PLAN
++====
++
++Task descriptions are in @tasks.md
++
++Status: [ ] not started, [/] in progress, [x] complete
++
++# Milestone 1 - Core Counting
++Count lines, words and characters for one or more files, with a total.
++Completed by the release v0.1.0-rc1.
++
++- Task 1: Initial Scope and Plan [x]
++- Task 2: Count One File [x]
++- Task 3: Several Files And The Total [x]
++- Task 4: Release v0.1.0-rc1 [x]
++
++# Milestone 2 - JSON Output
++A --json option, and reading from standard input when no file is given.
++Completed by the release v0.2.0-rc1.
+diff --git a/.engomagic/releases.md b/.engomagic/releases.md
+new file mode 100644
+index 0000000..09c1149
+--- /dev/null
++++ b/.engomagic/releases.md
+@@ -0,0 +1,20 @@
++RELEASES
++========
++
++# v0.1.0-rc1 Core Counting
++Tagged on `staging` after human review. Not deployed.
++
++The first release candidate of `tally`, a command line tool that counts the
++lines, words and characters of one or more text files and prints a total
++when there is more than one file. It is written in Python with only the
++standard library. For the file sets tried, including an empty file and a
++repeated file, its counts and total equal those of `wc -l -w -m`.
++
++## Added
++- `tally.py`, run as `python tally.py <files>`, with its version, 0.1.0, in
++  `__version__`.
++- `README.md` with the usage and the project structure.
++
++## Known issues
++- A missing or unreadable file raises an uncaught error.
++- The count columns are separated by one space, not padded as `wc` pads them.
+diff --git a/.engomagic/tasks.md b/.engomagic/tasks.md
+new file mode 100644
+index 0000000..66a5070
+--- /dev/null
++++ b/.engomagic/tasks.md
+@@ -0,0 +1,47 @@
++TASKS
++=====
++
++# Milestone 1
++
++Rules for every task in this milestone:
++- Python, standard library only. No dependencies.
++- The counts match `wc` for plain ASCII text.
++
++## Task 1 - Initial Scope and Plan
++Set up the workflow in this project: the branches, the settings block in
++`AGENTS.md`, and the context files in `.engomagic/`. Record the need in
++`need.md` as the user states it. Write the user's milestones into
++`plan.md` and plan the first milestone.
++
++Done when the context files are in place, the milestones are in `plan.md`,
++and the user has agreed to the plan for the first milestone.
++
++## Task 2 - Count One File
++Make `tally.py`, run as `python tally.py <file>`. It reads the file and
++prints its lines, words and characters, and the file name, in the column
++order of `wc`. Add a `README.md` with the command and the project
++structure.
++
++Done when `python tally.py <file>` prints the same line, word and
++character counts as `wc -l -w -m` does for a plain ASCII text file, and
++for an empty file.
++
++## Task 3 - Several Files And The Total
++Let `tally.py` take more than one file, print a line of counts for each in
++the order given, and print a total line when there is more than one file.
++
++Done when `python tally.py <files>` with two or more plain ASCII text
++files prints the same lines and the same total as `wc -l -w -m <files>`,
++and with one file prints no total.
++
++## Task 4 - Release v0.1.0-rc1
++Release the milestone as a release candidate: the release notes for
++v0.1.0-rc1 in `releases.md`, the version set to 0.1.0 wherever the project
++keeps it, then the merges and the tag as Release in the project workflow
++describes.
++
++Done when v0.1.0-rc1 is tagged on `staging` with the user's approval.
++
++# Milestone 2
++
++Not yet planned.
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..49aa66b
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,24 @@
++<engomagic>
++
++Set to on to use systems engineering traceability
++- `syseng`: off
++
++Set to on to auto produce user and engineering documentation
++- `doco`: off
++
++Set to on to synchronise context and branch rules with GitHub or Gitlab, or others.
++- `forge`: off
++
++Set to custom and write custom instructions to vary how the context is curated
++- `curate-context`: default
++
++Set to custom and write custom instructions to vary the git workflow
++- `git-workflow`: default
++
++Set to custom and write custom instructions to vary the project workflow
++- `project-workflow`: default
++
++Set to custom and write custom instructions to vary the release version numbers system
++- `versions`: default
++
++</engomagic>
+diff --git a/README.md b/README.md
+new file mode 100644
+index 0000000..05801ac
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,25 @@
++# tally
++
++A command line tool that counts the lines, words and characters in one or
++more text files. It is written in Python and uses only the standard library.
++
++## Usage
++
++```sh
++python tally.py <files>
++```
++
++It prints a line for each file, the lines, words and characters and then the
++file name, in the same order as `wc`. With more than one file it adds a
++final `total` line. For plain ASCII text the counts equal those of
++`wc -l -w -m`. The count columns are separated by a single space, not
++padded as `wc` pads them.
++
++If your system has only `python3`, run `python3 tally.py <files>`.
++
++## Structure
++
++- `tally.py`: the tool.
++- `AGENTS.md`: the settings for the eng workflow.
++- `.engomagic/`: the eng workflow context: need, plan, tasks, notes, merge
++  notes and release notes.
+diff --git a/tally.py b/tally.py
+new file mode 100644
+index 0000000..9fa5004
+--- /dev/null
++++ b/tally.py
+@@ -0,0 +1,34 @@
++"""tally: count the lines, words and characters in text files."""
++
++import sys
++
++__version__ = "0.1.0"
++
++
++def count(path):
++    """Return (lines, words, characters) for the file at path."""
++    with open(path, "rb") as f:
++        data = f.read()
++    lines = data.count(b"\n")
++    words = len(data.split())
++    chars = len(data.decode("utf-8", errors="replace"))
++    return lines, words, chars
++
++
++def main(argv):
++    paths = argv[1:]
++    if not paths:
++        print("usage: python tally.py <files>", file=sys.stderr)
++        return 2
++    totals = [0, 0, 0]
++    for path in paths:
++        counts = count(path)
++        print(*counts, path)
++        totals = [t + c for t, c in zip(totals, counts)]
++    if len(paths) > 1:
++        print(*totals, "total")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main(sys.argv))

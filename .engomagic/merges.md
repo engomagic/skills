@@ -1,24 +1,24 @@
 MERGES
 ======
 
-# Task 4: Systems Engineering and engo clarify and engsys
+# Task 4: Systems Engineering and eng clarify and engsys
 `task-4-syseng-clarify-curate` into `milestone-1`.
 
-Adds three skills, `engo-curate`, `engo-clarify` and `engo-syseng`,
+Adds three skills, `know-curate`, `eng-clarify` and `eng-syseng`,
 and puts them to use on this project: the need is clarified, split and
 rewritten, and systems engineering is on at the `low` rigor level, with
 labelled needs, a first test and its report. The file growth rules move
-out of `engo-workflow` into `engo-curate`. Milestone 1 was replanned
+out of `eng-workflow` into `know-curate`. Milestone 1 was replanned
 before the task started, and that commit comes in with it.
 
 ## Added
-- `engo-curate`, in a new `knowledge` category: reading selectively,
+- `know-curate`, in a new `knowledge` category: reading selectively,
   handing off, splitting a file into a directory with an index, and
   keeping a lean file current.
-- `engo-clarify`: an interview that takes a need apart, finds what
+- `eng-clarify`: an interview that takes a need apart, finds what
   contradicts, is left out, conflicts or is implied, asks categorised
   questions, records the answers in the need and rewrites it in place.
-- `engo-syseng`, in place of its placeholder: labelled needs,
+- `eng-syseng`, in place of its placeholder: labelled needs,
   requirements, design, tests and test reports with the traceability
   between them, at a rigor level, with locks for what is agreed, a
   status for each requirement, and the conditions of each test run.
@@ -32,9 +32,9 @@ before the task started, and that commit comes in with it.
 - A need for the top README to be a light front page.
 
 ## Changed
-- `engo-workflow` uses `engo-curate` for file growth, and holds a copy
+- `eng-workflow` uses `know-curate` for file growth, and holds a copy
   of its rules as `curate-ref.md` for when it is not installed.
-- `engo-workflow` offers `engo-clarify` when a need is first defined,
+- `eng-workflow` offers `eng-clarify` when a need is first defined,
   and when a sizeable change is made to it.
 - Other skills no longer add lines to the workflow's tasks. Systems
   engineering is not linked to tasks or milestones.
@@ -51,7 +51,7 @@ before the task started, and that commit comes in with it.
 ## Known issues
 - None of the three new eval tasks has been run in a harness.
 - 41 of the 43 labelled needs have no test, and the needs of the
-  `engomagic` and `obo` plugins are not derived.
+  plugins are not derived.
 - The runs in `evals/results/` are not test reports, so there is no
   tally by harness and model.
 - The README is not yet the front page its need describes, and the score
@@ -60,7 +60,7 @@ before the task started, and that commit comes in with it.
 # Task 2: Initial Manual Tests on Blank Projects
 `task-2-manual-tests-blank-projects` into `milestone-1`.
 
-Runs the `blank-project` eval of `engo-workflow` in Claude Code, Pi and
+Runs the `blank-project` eval of `eng-workflow` in Claude Code, Pi and
 Opencode, with Opus, Sonnet 5.5 and one local model, and fixes the skill
 and the eval from what the runs showed. Each harness was driven from its
 command line, one prompt for each step. Fifteen runs are recorded, with a
@@ -73,11 +73,11 @@ commits came into `milestone-1` with Task 3.
 - Driving From The Command Line, and a step to keep the install out of a
   run's git, in `evals/README.md`.
 - A step 5 statement in `blank-project` that `need.md` is unchanged.
-- Tasks 10 and 11 in the plan, for `engo-syseng` and for Organic Growth
+- Tasks 10 and 11 in the plan, for `eng-syseng` and for Organic Growth
   and Help.
 
 ## Changed
-- The need rules of `engo-workflow`: the user controls `need.md`, a
+- The need rules of `eng-workflow`: the user controls `need.md`, a
   change is suggested and made when agreed, never to match what was
   built, and a difference between the project and the need is settled in
   one of three ways.
@@ -86,7 +86,7 @@ commits came into `milestone-1` with Task 3.
 - Decisions in `notes.md` hold what the user stated or agreed.
 - The step 10 statement of `blank-project` takes the version in a version
   file or in `tally.py`.
-- Task 9 now writes `engo-doco` and uses it for the user documentation,
+- Task 9 now writes `eng-doco` and uses it for the user documentation,
   and publication and the release are Tasks 12 and 13.
 
 ## Fixed
@@ -110,29 +110,29 @@ commits came into `milestone-1` with Task 3.
 
 Sets the repo up to hold more than one plugin. The `engomagic` plugin
 stays in `skills/` at the root and is the default, and every other plugin
-is a directory under `plugins/` with the same layout. `obo` is the first,
+is a directory under `plugins/` with the same layout. A second plugin is the first,
 with no skills yet. The need, the README and the marketplace descriptions
 are rewritten for a repository of plugins. The branch was made from the
 Task 2 branch, so this merge also brings in the first commits of Task 2,
 which is still in progress.
 
 ## Added
-- `plugins/obo/` with its README, and the `obo` plugin in
+- A second plugin under `plugins/` with its README, and its entry in
   `.claude-plugin/marketplace.json`.
-- Engomagic and Obo sections in the README and in `need.md`.
+- A section for each plugin in the README and in `need.md`.
 - Task 3 in `plan.md` and `tasks.md`, with the later tasks moved down
   one.
 
 ## Changed
 - The `engomagic` plugin's source is `./skills`, so an install of it
   holds only its skills.
-- A skill's name starts with the prefix of its plugin, `engo` or `obo`,
-  and the skills CLI selects one plugin's skills by it.
-- The start up report of `engo-workflow` is lists with check boxes and
+- A skill's name starts with the prefix of its plugin, and the skills
+  CLI selects one plugin's skills by it.
+- The start up report of `eng-workflow` is lists with check boxes and
   releases, from Task 2.
 
 ## Not functional yet
-- The `obo` plugin has no skills, and installing it is untested.
+- The second plugin has no skills, and installing it is untested.
 
 ## Known issues
 - `need.md` is above 500 lines and is not split.

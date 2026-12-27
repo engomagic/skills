@@ -21,18 +21,6 @@ Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
 `.engomagic/plan.md` lists Tasks 1 to 12 under Milestone 1.
 
-## Task 3 - Set Up for Other Plugins
-The repo holds more than one plugin, see Structure in the README. The
-`obo` plugin is in place with no skills, so installing it is untested.
-The skills CLI has no switch for a plugin: it finds the skills of every
-plugin, and one plugin's skills are selected by the prefix of their
-names.
-
-Smoke test: `npx skills add ./ --list` in the repo lists the `engo`
-skills under Engomagic, `claude plugin validate .` passes, and
-`claude plugin list` shows `engomagic@engomagic-skills` read from
-`skills/`.
-
 ## Task 2 - Initial Manual Tests on Blank Projects
 `blank-project` was run in Claude Code, Pi and Opencode by driving each
 from its command line, see Running A Task By Hand in `evals/README.md`.
@@ -49,33 +37,49 @@ Opus and Sonnet in each harness, `ls evals/results/diffs/*.diff | wc -l`
 gives 15, and Release in the skill's `project-workflow.md` says what
 the approval covers.
 
-## Task 4 - Systems Engineering and engo clarify and engsys
-Three skills were distilled from the reference examples: `engo-curate`
-in a new `knowledge` category, `engo-clarify`, and `engo-syseng` in
+## Task 4 - Systems Engineering and eng clarify and engsys
+Three skills were distilled from the reference examples: `know-curate`
+in a new `knowledge` category, `eng-clarify`, and `eng-syseng` in
 place of its placeholder. The user decided their design: systems
 engineering keeps its own records and is not linked to tasks or
 milestones, its items can be renumbered until a setting locks them, a
 test report is separate from its test and gives the conditions of its
 run, and each requirement has a status. The file growth rules moved out
-of `engo-workflow` into `engo-curate`, with a copy kept in the
+of `eng-workflow` into `know-curate`, with a copy kept in the
 workflow as `curate-ref.md` for when that skill is not installed.
 
 The skills were then used here. The need was clarified, split into
 `need.md` and the files under `need/`, and rewritten from the user's
 answers. `syseng` is on at `low` rigor, needs and tests: the needs of
-the common need are derived, and the needs of the `engomagic` and
-`obo` plugins are not. A test of a skill is one of its eval tasks, with
+the common need are derived, and the needs in the category files are
+not. A test of a skill is one of its eval tasks, with
 the harness and model as the conditions of each run, to be tallied at a
 release.
 
-Smoke test: `npx skills add ./ --list` lists `engo-curate`,
-`engo-clarify` and `engo-syseng`, `claude plugin validate .` passes,
-`.engomagic/need/` holds the plugin needs, and
+Smoke test: `npx skills add ./ --list` lists `know-curate`,
+`eng-clarify` and `eng-syseng`, `claude plugin validate .` passes,
+`.engomagic/need/` holds the category needs, and
 `.engomagic/syseng/traceability.md` links `NEED-1.2.1` to `TEST-1`,
 which has a passing report in `test-reports.md`.
 
+## Task 3 - Rename and Flatten
+The repo went back to one plugin, `engomagic`, and the skills were
+renamed by what they serve: `eng`, `ops`, `know` and `util`, see
+Skills in the README. The need now goes from `need.md` straight to one
+file for each category under `need/`. The old names were replaced in
+every committed file, the records of earlier runs and merges included,
+so those records give the names of today and not of their day. The git
+history before this task still holds the old names. An install made
+before this task holds the old skills and is made again, see Local
+Install in the README.
+
+Smoke test: `ls plugins` fails, and a search of the committed files for
+the old prefix or the name of the old second plugin finds nothing. `npx
+skills add ./ --list` lists `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
+`eng-doco` and `know-curate`, and `claude plugin validate .` passes.
+
 # Carried Forward
-## Task 5 - User Documentation and engo-doco
+## Task 5 - User Documentation and eng-doco
 - The README need, `NEED-5`, wants the top README to be a light front
   page. The install detail for each harness would then move into the
   user documentation. The task's description does not say so: ask the
@@ -88,12 +92,12 @@ which has a passing report in `test-reports.md`.
   so: ask the user.
 
 ## Task 8 - Test Harness Automation
-- No eval of `engo-curate`, `engo-clarify` or `engo-syseng` has
+- No eval of `know-curate`, `eng-clarify` or `eng-syseng` has
   been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
   and model.
 
-## Task 9 - Rig Testing While Producing engo-forge
+## Task 9 - Rig Testing While Producing eng-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
   `blank-project`, once in Claude Code and once in Pi, and waited only
   for the merge. Not fixed. Watch for it in the rigs, and tighten Working
@@ -113,19 +117,16 @@ which has a passing report in `test-reports.md`.
   Claude Code runs.
 
 ## Not Yet Planned
-- The labelled needs of the `engomagic` and `obo` plugins are not
-  derived from the files under `need/`. 41 of the 43 needs so far have
-  no test.
-- The Obo need names four skills so far, `obo-workflow`,
-  `obo-obsidian`, `obo-sqlite` and `obo-timewar`. No task makes an
-  `obo` skill yet.
-- The install script, for everything or for one plugin, is deferred until
-  it is needed.
-- A pass with `engo-logic` over the need, the design, the test plans
+- The labelled needs of the categories are not derived from the files
+  under `need/`. 41 of the 43 needs so far have no test.
+- No task makes `ops-workflow` yet, or the skills the operations
+  workflow uses, `know-obsidian`, `know-sqlite` and `util-timewar`.
+- The install script is deferred until it is needed.
+- A pass with `know-logic` over the need, the design, the test plans
   and the documentation is intended once that skill exists.
-  `engo-clarify` is the light version of it.
-- The add on skills that build on `engo-syseng`, in the need under
-  `/engo-syseng`, are an aspiration and out of scope for now.
+  `eng-clarify` is the light version of it.
+- The add on skills that build on `eng-syseng`, in the need under
+  `/eng-syseng`, are an aspiration and out of scope for now.
 
 # Decisions
 - Milestone 1 is the MVP and is completed by a release, Task 12. The
@@ -147,7 +148,19 @@ which has a passing report in `test-reports.md`.
 - The version is not kept in `.claude-plugin/marketplace.json`, and a
   dependency between skills is not declared there.
 
+- The repo is one plugin, `engomagic`, decided on 2026-12-27. A skill's
+  prefix says what it serves, `eng`, `ops`, `know` or `util`, and is
+  not the name of a plugin. The Engomagic name, the `.engomagic/`
+  directory and the `<engomagic>` settings are kept.
+- Task 3 was reopened on 2026-12-27 as Rename and Flatten. Its earlier
+  entry in `merges.md`, Set Up for Other Plugins, is superseded by it.
+
 # Open Questions
+- The knowledge base skill is `know` in the need, the bare prefix, and
+  the two knowledge sources of the operations workflow are
+  `know-obsidian` and `know-sqlite`, with its time tools in
+  `util-timewar`. These names are the agent's reading of the renaming
+  and are not confirmed.
 - What is the score shown for a skill in the README? Open against
   `NEED-5.2.2`.
 - Is the milestone's merge notes commit and review to be made at the end

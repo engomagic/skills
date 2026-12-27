@@ -8,4 +8,4 @@ date.
 
 | Skill | Description |
 | :-- | :-- |
-| [engo-doco](engo-doco/SKILL.md) | Placeholder. Documentation for projects using the [engo-workflow](../workflow/engo-workflow/SKILL.md) skill, kept in `.engomagic/doco/`. |
+| [eng-doco](eng-doco/SKILL.md) | Placeholder. Documentation for projects using the [eng-workflow](../workflow/eng-workflow/SKILL.md) skill, kept in `.engomagic/doco/`. |
