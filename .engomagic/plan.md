@@ -5,7 +5,7 @@ Task descriptions are in @tasks.md
 
 Status: [ ] not started, [/] in progress, [x] complete
 
-# Milestone 1 - Publish Test Harness
+# Milestone 1 - Publish minimum for the engineering workflow
 Several skills including the workflow, the forge adaptor, the extender,
 and the need clarifier, and the test harness, and licence and CONTRIBUTORS
 in place. This is defined as the MVP for release. 
@@ -14,7 +14,7 @@ in place. This is defined as the MVP for release.
 - Task 2: Initial Manual Tests on Blank Projects [x]
 - Task 3: Rename and Flatten [x]
 - Task 4: Systems Engineering and eng clarify and engsys [x]
-- Task 5: User Documentation and eng-doco [ ]
+- Task 5: User Documentation and eng-doco [/]
 - Task 6: Publication Preparations [ ]
 - Task 7: Test Harness Isolation [ ]
 - Task 8: Test Harness Automation [ ]

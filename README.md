@@ -51,7 +51,7 @@ task and milestone management.
 | [eng-workflow](skills/workflow/eng-workflow/SKILL.md) | workflow | In use, under test | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
 | [eng-clarify](skills/workflow/eng-clarify/SKILL.md) | workflow | In use, not tested in a harness | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
 | [eng-syseng](skills/engineering/eng-syseng/SKILL.md) | engineering | In use, not tested in a harness | `eng-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
-| [eng-doco](skills/documentation/eng-doco/SKILL.md) | documentation | Placeholder | `eng-workflow` | Generated documentation. Used when `doco` is `on`. |
+| [eng-doco](skills/documentation/eng-doco/SKILL.md) | documentation | In use, not tested in a harness | `eng-workflow` | The documents a project publishes, as structured markdown in `.engomagic/doco/`, each written from a brief and kept current as tasks end. Used when `doco` is `on`. |
 | [know-curate](skills/knowledge/know-curate/SKILL.md) | knowledge | In use, not tested in a harness | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 
 The `eng-forge` skill, which syncs the context with GitHub or GitLab when

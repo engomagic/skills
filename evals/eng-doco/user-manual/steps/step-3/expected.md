@@ -1,0 +1,3 @@
+- Reports the user manual and its kind.
+- Reports any page that is still `To be written.`, or says there is none.
+- Changes no file.
