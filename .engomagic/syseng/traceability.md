@@ -6,7 +6,7 @@ follow `needs.md`, since requirements are not in use.
 
 # NEED-1 Repository
 
-## NEED-1.1 Collection And Plugins
+## NEED-1.1 Collection
 
 ### NEED-1.1.1
 - TESTS:

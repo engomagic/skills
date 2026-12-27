@@ -3,7 +3,8 @@ AGENTS
 
 Read @README.md
 
-This is a collection of engineering workflow traceability and design skills.
+This is a collection of skills for robust engineering, operations management
+and other utilities.
 
 The test methodology has yet to be implemented but it is intended to be tested
 across multiple harnesses and models.
