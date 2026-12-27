@@ -6,37 +6,36 @@ says what the system has to be or do, and is not testable. Each names the
 heading of `need.md` it came from.
 
 So far these cover the common need in `need.md`. The needs of the
-`engomagic` and `obo` plugins, in the files under `../need/`, are not
-derived yet.
+categories, in the files under `../need/`, are not derived yet.
 
 # NEED-1 Repository
 
-## NEED-1.1 Collection And Plugins
+## NEED-1.1 Collection
 
 - **NEED-1.1.1** The repository needs to collect and categorise skills. Source: Description.
-- **NEED-1.1.2** The skills need to be divided by plugins, and by categories within each plugin. Source: Description.
-- **NEED-1.1.3** The default plugin needs to be the one for the Engomagic skills. Source: Description.
-- **NEED-1.1.4** Each plugin needs to be installable on its own. Source: Description.
-- **NEED-1.1.5** The repository needs to hold an `engomagic` plugin and an `obo` plugin. Source: Description.
+- **NEED-1.1.2** The skills need to be a single collection, offered as a plugin for Claude and with an npx install for everything else. Source: Description.
+- **NEED-1.1.3** The skills need to be divided into categories. Source: Description.
+- **NEED-1.1.4** The collection needs to provide skills for robust engineering, operations management and other utilities. Source: Description.
+- **NEED-1.1.5** The workflow skills need to be for different types of workflow, `eng-workflow` for engineering and `ops-workflow` for operations. Source: Description.
 
 ## NEED-1.2 Naming
 
-- **NEED-1.2.1** A skill's name needs to start with the prefix of its plugin, `engo` for the `engomagic` plugin and `obo` for the `obo` plugin. Source: Description.
+- **NEED-1.2.1** A skill's name needs to start with the prefix for what it serves: `eng`, `ops`, `know` or `util`. Source: Description.
 - **NEED-1.2.2** A skill's name needs to be unique across the repository. Source: Description.
 
 ## NEED-1.3 Dependencies
 
 - **NEED-1.3.1** The dependencies between skills need to be stated simply. Source: Description.
-- **NEED-1.3.2** The dependencies need to form a chain from `engo-workflow` as the base, with `engo-syseng` and `engo-doco` depending on it, and skills defined later depending on those. Source: Description.
+- **NEED-1.3.2** The dependencies need to form a chain from `eng-workflow` as the base, with `eng-syseng` and `eng-doco` depending on it, and skills defined later depending on those. Source: Description.
 - **NEED-1.3.3** A skill needs to keep its own records, separate from those of the skill it depends on. Source: Description.
 
 # NEED-2 Install
 
 ## NEED-2.1 Methods
 
-- **NEED-2.1.1** The skills need to be installable as Claude plugins, one for each plugin in the repository. Source: Install.
-- **NEED-2.1.2** The skills need to be installable with the vercel-labs/skills npx installer, for every skill or for the skills of one plugin. Source: Install.
-- **NEED-2.1.3** A hosted install script should install all the skills and MCPs, or only those of one plugin. Source: Install.
+- **NEED-2.1.1** The skills need to be installable as one Claude plugin. Source: Install.
+- **NEED-2.1.2** The skills need to be installable with the vercel-labs/skills npx installer, for every skill or for the skills chosen. Source: Install.
+- **NEED-2.1.3** A hosted install script should install all the skills and MCPs. Source: Install.
 
 ## NEED-2.2 MCPs
 
@@ -78,7 +77,7 @@ derived yet.
 ## NEED-4.1 Versions
 
 - **NEED-4.1.1** The collection needs to use standard versioning with git tags. Source: Versions.
-- **NEED-4.1.2** A version may be kept in a file for each plugin later, if it is needed. Source: Versions.
+- **NEED-4.1.2** A version may be kept in a file later, if it is needed. Source: Versions.
 
 ## NEED-4.2 Licence And Contributing
 
@@ -107,5 +106,8 @@ derived yet.
 - Should the needs name a minimum set of harnesses and models to test? No. It is left undefined for now and is defined in a test run, see Clarifications in `../need.md`. Affects: NEED-3.1.1, NEED-3.3.4, NEED-3.4.3.
 - Which rigor level? Low: needs and tests, with no requirements or design. The testing is iterative and an ongoing experiment, and needs light rigor with traceability. Affects: every need.
 - How strong is the need for a hosted install script, which the need calls desirable? Should. Affects: NEED-2.1.3.
-- Where do the summaries of the Engomagic and Obo plugins become labelled needs? Later, from their own files under `need/`. Affects: NEED-1.1.5.
+- Where do the needs of the categories become labelled needs? Later, from their own files under `need/`. Affects: NEED-1.1.
 - What is the score shown for a skill in the README? Open. Affects: NEED-5.2.2.
+
+## 2026-12-27
+- Is the repository one plugin or several? One. The needs for plugins are rewritten for a single collection divided into categories, and the prefix of a skill is for what it serves. See Clarifications in `../need.md`. Affects: NEED-1.1.2 to NEED-1.1.5, NEED-1.2.1, NEED-2.1.1 to NEED-2.1.3, NEED-4.1.2.

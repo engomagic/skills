@@ -15,18 +15,17 @@ Verifies: NEED-1.2.1, NEED-1.2.2
 Method: Inspection
 
 ## Description
-Shows that every skill in the repository is named with the prefix of its
-plugin, and that no two skills have the same name.
+Shows that every skill in the repository is named with the prefix for
+what it serves, and that no two skills have the same name.
 
 ## Procedure
-1. List every `SKILL.md` under `skills/` and `plugins/`, with the
-   `name` in its frontmatter and the name of its directory.
-2. For each, check the name is the plugin's prefix or starts with the
-   prefix and a hyphen: `engo` under `skills/`, and the plugin's own
-   under `plugins/<plugin>/`.
+1. List every `SKILL.md` under `skills/`, with the `name` in its
+   frontmatter and the name of its directory.
+2. For each, check the name is one of the prefixes `eng`, `ops`,
+   `know` and `util`, or starts with one and a hyphen.
 3. Check each name is the same as its directory.
 4. Check no name is in the list twice.
 
 ## Pass When
-- NEED-1.2.1: every name starts with the prefix of its plugin.
+- NEED-1.2.1: every name starts with one of the prefixes.
 - NEED-1.2.2: no name is listed twice.
