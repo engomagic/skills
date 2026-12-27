@@ -71,20 +71,34 @@ every committed file, the records of earlier runs and merges included,
 so those records give the names of today and not of their day. The git
 history before this task still holds the old names. An install made
 before this task holds the old skills and is made again, see Local
-Install in the README.
+Install in the user manual.
 
 Smoke test: `ls plugins` fails, and a search of the committed files for
 the old prefix or the name of the old second plugin finds nothing. `npx
 skills add ./ --list` lists `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
 `eng-doco` and `know-curate`, and `claude plugin validate .` passes.
 
-# Carried Forward
 ## Task 5 - User Documentation and eng-doco
-- The README need, `NEED-5`, wants the top README to be a light front
-  page. The install detail for each harness would then move into the
-  user documentation. The task's description does not say so: ask the
-  user.
+`eng-doco` is written in place of its placeholder. A document is a
+directory in `.engomagic/doco/` with a brief, `AGENTS.md`, that is the
+user's as the need is, and its pages are written only from the project's
+files. The user decided that a systems engineering document is never
+made automatically: the records are the primary reference, and a document
+of them is written only when asked for, for publication, from a selection.
+The skill has no settings of its own and adds no lines to tasks.
 
+`doco` is on here, and the user manual was written with the skill. The
+install detail moved out of the README into it, and the README has a
+quick install and links to the manual. A task that adds a skill adds its
+page to the manual in its documentation commit.
+
+Smoke test: `.engomagic/doco/index.md` lists the User Manual, every page
+in the Structure of `.engomagic/doco/user-manual/AGENTS.md` has a file,
+the README has no Installation section and links to the manual, and
+`npx skills add ./ --list` shows `eng-doco` with no placeholder text in
+`skills/documentation/eng-doco/SKILL.md`.
+
+# Carried Forward
 ## Task 6 - Publication Preparations
 - The README need wants the bulk of the README to be the skills, with
   icons for the harness and model combinations each was tested in, the
@@ -92,8 +106,8 @@ skills add ./ --list` lists `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
   so: ask the user.
 
 ## Task 8 - Test Harness Automation
-- No eval of `know-curate`, `eng-clarify` or `eng-syseng` has
-  been run in a harness. The 15 runs in `evals/results/` are not yet
+- No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
+  `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
   and model.
 

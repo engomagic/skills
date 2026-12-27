@@ -68,7 +68,7 @@ later.
 
 ## Prepare
 1. Install the skills for the harness from this clone, see Local Install in
-   the [README](../README.md). Note the commit the install was made from.
+   [Install](../.engomagic/doco/user-manual/introduction/install.md). Note the commit the install was made from.
 2. Install the same supporting skills in every harness, see Supporting
    Skills, so each run starts with the same skills available.
 3. Prepare the project the task's `task.toml` names, in a directory named
