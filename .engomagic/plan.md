@@ -14,7 +14,7 @@ in place. This is defined as the MVP for release.
 - Task 2: Initial Manual Tests on Blank Projects [x]
 - Task 3: Rename and Flatten [x]
 - Task 4: Systems Engineering and eng clarify and engsys [x]
-- Task 5: User Documentation and eng-doco [/]
+- Task 5: User Documentation and eng-doco [x]
 - Task 6: Publication Preparations [ ]
 - Task 7: Test Harness Isolation [ ]
 - Task 8: Test Harness Automation [ ]

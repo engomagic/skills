@@ -1,6 +1,43 @@
 MERGES
 ======
 
+# Task 5: User Documentation and eng-doco
+`task-5-user-documentation-eng-doco` into `milestone-1`.
+
+Writes the `eng-doco` skill in place of its placeholder and uses it here
+to write the user manual. The install detail moves out of the README into
+the manual. Every setting of every skill is now in the default settings
+block.
+
+## Added
+- The `eng-doco` skill: a document is a directory in `.engomagic/doco/`
+  with a brief, `AGENTS.md`, that is the user's, and pages written only
+  from the project's files. It has a reference for each kind of document,
+  user, tech, syseng and report, and an eval task, `user-manual`.
+- The user manual in `.engomagic/doco/user-manual/`: an overview, the
+  install, a quick start, a page for each skill, a guide from need to
+  release, and the settings reference.
+- `syseng-rigor` and the four `syseng-lock-` settings in the default
+  settings block of `eng-workflow`, and the lock settings in the block
+  of this repo.
+
+## Changed
+- The README has a quick install and links to the manual, in place of
+  its Installation section, and gives the state of `eng-doco`.
+- `doco` is `on` in this repo.
+- `eng-workflow` states that no setting is hidden: a skill's own
+  settings are in the default block, under the setting that turns it on.
+- `eng-syseng`, when turned on, tells the user the rigor level that is
+  set and asks whether it is the one they want, in place of asking only
+  when the line is missing.
+
+## Known issues
+- A systems engineering document is never made automatically. It is
+  written only when the user asks for one, for publication.
+- The eval task of `eng-doco` has not been run in a harness.
+- A settings block made before this merge does not hold the new lines.
+  A line that is absent takes its default.
+
 # Task 3: Rename and Flatten
 `task-3-rename-and-flatten` into `milestone-1`.
 

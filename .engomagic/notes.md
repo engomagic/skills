@@ -92,6 +92,11 @@ install detail moved out of the README into it, and the README has a
 quick install and links to the manual. A task that adds a skill adds its
 page to the manual in its documentation commit.
 
+The user decided there are to be no hidden settings: every setting of
+every skill is in the default settings block of `eng-workflow`, and a
+task that adds a setting adds it there and to the settings reference of
+the manual.
+
 Smoke test: `.engomagic/doco/index.md` lists the User Manual, every page
 in the Structure of `.engomagic/doco/user-manual/AGENTS.md` has a file,
 the README has no Installation section and links to the manual, and
