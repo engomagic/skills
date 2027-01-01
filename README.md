@@ -9,15 +9,64 @@ Code or with an `npx` install for every other harness. The skills are
 divided into categories, and are tested and evaluated across multiple
 models and harnesses with the evals in this repo.
 
++ [Quick Install](#quick-install) - Afterwards run `/eng` in your harness, the entry point for the `eng-workflow` skill.
++ [Test Results](#test-results) - Which harnesses and models each skill has been run in.
 + [Skills](#skills) - The skills, what state they are in and how they depend on each other.
 + [Structure](#structure) - How the categories and skills are laid out.
-+ [Quick Install](#quick-install) - Afterwards run `/eng` in your harness, the entry point for the `eng-workflow` skill.
 + [Documentation](#documentation) - The user manual, with the full install.
-+ [Test Results](#test-results) - Which harnesses and models each skill has been run in.
 + [Contributing](#contributing) - How to add a skill, a fix or a test run, and the licence.
 
 This repository is used by [Embar](https://github.com/engomagic/embar), an
 agent harness. See that project to learn more about the harness.
+
+# Quick Install
+
+In Claude Code, as a plugin:
+
+```text
+/plugin marketplace add engomagic/skills
+/plugin install engomagic@engomagic-skills
+/reload-plugins
+```
+
+In any other harness, with the
+[skills](https://github.com/vercel-labs/skills) CLI, which needs Node.js
+22.20 or later. `-a pi` installs into `.agents/skills/`, which Pi,
+Opencode, Cursor and Hermes all read:
+
+```sh
+npx skills add engomagic/skills --skill '*' -a pi
+```
+
+Then start a new session in your project and run `/eng`, or
+`/engomagic:eng` when installed as a plugin. In a project with no
+`.engomagic/` directory the workflow offers to set itself up.
+
+This repo is not live on GitHub yet. Until it is, install from a local
+clone, see [Local Install](.engomagic/doco/user-manual/introduction/install.md#local-install).
+
+Every harness, installing only some skills, updating and where the skills
+are put are in [Install](.engomagic/doco/user-manual/introduction/install.md).
+
+The collection is versioned with git tags, `vX.Y.Z`, and the version of
+the plugin is in `.claude-plugin/marketplace.json`. The release notes
+are in [.engomagic/releases.md](.engomagic/releases.md).
+
+# Test Results
+
+A skill is tested by running its eval tasks in a harness with a model.
+The result of a run is the number of expected statements that were true
+out of the number checked. The latest results, with every run and its
+diff, are in [evals/results/results.md](evals/results/results.md).
+
+| Skill | Task | Model | <img src="https://cdn.simpleicons.org/claudecode" height="16" alt=""> Claude Code | <img src="https://cdn.simpleicons.org/pi/808080" height="16" alt=""> Pi | <img src="https://cdn.simpleicons.org/opencode/808080" height="16" alt=""> Opencode |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `eng-workflow` | blank-project | Opus 5.6 | 62/62 | | |
+| `eng-workflow` | blank-project | Opus, latest | | 62/62 | 62/62 |
+| `eng-workflow` | blank-project | Sonnet 5.5 | 62/62 | 61/62 | 56/62 |
+| `eng-workflow` | blank-project | Qwen 3.6 27b, local | | | Failed at step 2 |
+
+The other skills have eval tasks and have not been run in a harness yet.
 
 # Skills
 
@@ -58,22 +107,6 @@ task and milestone management.
 The `eng-forge` skill, which syncs the context with GitHub or GitLab when
 `forge` is `on`, and the `ops-workflow` skill, the operations workflow,
 are not written yet.
-
-## Test Results
-
-A skill is tested by running its eval tasks in a harness with a model.
-The result of a run is the number of expected statements that were true
-out of the number checked. The latest results, with every run and its
-diff, are in [evals/results/results.md](evals/results/results.md).
-
-| Skill | Task | Model | Claude Code | Pi | Opencode |
-| :-- | :-- | :-- | :-- | :-- | :-- |
-| `eng-workflow` | blank-project | Opus 5.6 | 62/62 | | |
-| `eng-workflow` | blank-project | Opus, latest | | 62/62 | 62/62 |
-| `eng-workflow` | blank-project | Sonnet 5.5 | 62/62 | 61/62 | 56/62 |
-| `eng-workflow` | blank-project | Qwen 3.6 27b, local | | | Failed at step 2 |
-
-The other skills have eval tasks and have not been run in a harness yet.
 
 ## Dependencies
 
@@ -154,39 +187,6 @@ CONTRIBUTING.md           How to contribute.
 different harnesses and models, what each should lead to, and the results
 of the runs. It is outside `skills/`, so it is not installed with a
 skill.
-
-# Quick Install
-
-In Claude Code, as a plugin:
-
-```text
-/plugin marketplace add engomagic/skills
-/plugin install engomagic@engomagic-skills
-/reload-plugins
-```
-
-In any other harness, with the
-[skills](https://github.com/vercel-labs/skills) CLI, which needs Node.js
-22.20 or later. `-a pi` installs into `.agents/skills/`, which Pi,
-Opencode, Cursor and Hermes all read:
-
-```sh
-npx skills add engomagic/skills --skill '*' -a pi
-```
-
-Then start a new session in your project and run `/eng`, or
-`/engomagic:eng` when installed as a plugin. In a project with no
-`.engomagic/` directory the workflow offers to set itself up.
-
-This repo is not live on GitHub yet. Until it is, install from a local
-clone, see [Local Install](.engomagic/doco/user-manual/introduction/install.md#local-install).
-
-Every harness, installing only some skills, updating and where the skills
-are put are in [Install](.engomagic/doco/user-manual/introduction/install.md).
-
-The collection is versioned with git tags, `vX.Y.Z`, and the version of
-the plugin is in `.claude-plugin/marketplace.json`. The release notes
-are in [.engomagic/releases.md](.engomagic/releases.md).
 
 # Documentation
 
