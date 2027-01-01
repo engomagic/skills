@@ -15,7 +15,7 @@ in place. This is defined as the MVP for release.
 - Task 3: Rename and Flatten [x]
 - Task 4: Systems Engineering and eng clarify and engsys [x]
 - Task 5: User Documentation and eng-doco [x]
-- Task 6: Publication Preparations [ ]
+- Task 6: Publication Preparations [/]
 - Task 7: Test Harness Isolation [ ]
 - Task 8: Test Harness Automation [ ]
 - Task 9: Rig Testing While Producing eng-forge [ ]

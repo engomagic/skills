@@ -103,12 +103,29 @@ the README has no Installation section and links to the manual, and
 `npx skills add ./ --list` shows `eng-doco` with no placeholder text in
 `skills/documentation/eng-doco/SKILL.md`.
 
+## Task 6 - Publication Preparations
+In progress. The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
+the README has what each skill was tested in, the results of
+`eng-workflow`, the install from GitHub and a Contributing section. The
+plugin has a version. The run rows of `evals/results/results.md` had
+moved under its Matrix heading and were put back under Runs. Not done:
+the `0.0.1` release is not planned, and the user has not confirmed the
+private repo holds the pushed branches.
+
+Smoke test: `ls LICENSE CONTRIBUTING.md` lists both, `claude plugin
+validate .` passes, `.claude-plugin/marketplace.json` has a `version`
+for the plugin, and the README has a Tested column and a Test Results
+section.
+
 # Carried Forward
 ## Task 6 - Publication Preparations
-- The README need wants the bulk of the README to be the skills, with
-  icons for the harness and model combinations each was tested in, the
-  score and links to the results. The task's description does not say
-  so: ask the user.
+- To decide with the user: the `0.0.1` release is to be planned as a
+  task after a merge of the milestone into `development`.
+
+## Task 12 - Release
+- The lines that say the repo is not live on GitHub, in the README,
+  `AGENTS.md` and the Install page of the user manual, are removed when
+  the repo is made public.
 
 ## Task 8 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
@@ -136,6 +153,11 @@ the README has no Installation section and links to the manual, and
   Claude Code runs.
 
 ## Not Yet Planned
+- Contributions by several people, to think through with `eng-forge`:
+  a task number that matches the issue on the forge, and a contributor's
+  milestone, perhaps titled `<git-user-name> - <N>`, with its own
+  directory in `.engomagic/` holding its tasks file, with the context
+  curated in directory mode for it.
 - The labelled needs of the categories are not derived from the files
   under `need/`. 41 of the 43 needs so far have no test.
 - No task makes `ops-workflow` yet, or the skills the operations
@@ -164,8 +186,13 @@ the README has no Installation section and links to the manual, and
   Pi and Opencode in place of Opus 5.5, and the local model run in
   Opencode in place of Pi. The rule in `tasks.md` still names Opus 5.5
   and Pi.
-- The version is not kept in `.claude-plugin/marketplace.json`, and a
-  dependency between skills is not declared there.
+- A dependency between skills is not declared in
+  `.claude-plugin/marketplace.json`.
+- The project's version file is `.claude-plugin/marketplace.json`,
+  decided on 2027-01-01 in place of an earlier decision to keep no
+  version there. The `version` of the `engomagic` plugin is set by each
+  release task, and is `0.0.0` until the first release. The `versions`
+  setting stays `default`.
 
 - The repo is one plugin, `engomagic`, decided on 2026-12-27. A skill's
   prefix says what it serves, `eng`, `ops`, `know` or `util`, and is
@@ -174,14 +201,30 @@ the README has no Installation section and links to the manual, and
 - Task 3 was reopened on 2026-12-27 as Rename and Flatten. Its earlier
   entry in `merges.md`, Set Up for Other Plugins, is superseded by it.
 
+- Decided on 2027-01-01 for publication. The licence is MIT with
+  Engomagic as the copyright holder. The repo has `CONTRIBUTING.md`,
+  written in the style of ASD-STE100 Simplified Technical English. A
+  contributors file, a code of conduct and a security policy are to be
+  introduced later, and are not part of Task 6, whose description still
+  names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
+  the pass count of its latest runs, with no icons and no other score
+  until the test automation of Task 8.
+- A contribution is worked with `eng-workflow`, as a milestone
+  of their own with its tasks, and sent as an ordinary GitHub pull
+  request from their fork into `development`, merged by a maintainer.
+  The guide says no more than that for now. Conflicts in the context
+  files and in the task numbers are sorted by the maintainer, until
+  `eng-forge` is in place and a task number matches its issue on the
+  forge.
+
 # Open Questions
 - The knowledge base skill is `know` in the need, the bare prefix, and
   the two knowledge sources of the operations workflow are
   `know-obsidian` and `know-sqlite`, with its time tools in
   `util-timewar`. These names are the agent's reading of the renaming
   and are not confirmed.
-- What is the score shown for a skill in the README? Open against
-  `NEED-5.2.2`.
+- What is the score shown for a skill in the README, once it is more
+  than the pass count? Open against `NEED-5.2.2`.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.

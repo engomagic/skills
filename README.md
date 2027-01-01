@@ -13,7 +13,8 @@ models and harnesses with the evals in this repo.
 + [Structure](#structure) - How the categories and skills are laid out.
 + [Quick Install](#quick-install) - Afterwards run `/eng` in your harness, the entry point for the `eng-workflow` skill.
 + [Documentation](#documentation) - The user manual, with the full install.
-+ Contributing - TBA. The intent is to verify these skills on various models and harnesses.
++ [Test Results](#test-results) - Which harnesses and models each skill has been run in.
++ [Contributing](#contributing) - How to add a skill, a fix or a test run, and the licence.
 
 This repository is used by [Embar](https://github.com/engomagic/embar), an
 agent harness. See that project to learn more about the harness.
@@ -45,18 +46,34 @@ them. By default it is in the simplest of modes and basically acts as a PA,
 and can be used for anything that does not require rigor but benefits from
 task and milestone management.
 
-| Skill | Category | State | Requires | Provides |
-| :-- | :-- | :-- | :-- | :-- |
-| [eng](skills/workflow/eng/SKILL.md) | workflow | In use | `eng-workflow` | The entry point, it starts `eng-workflow`. |
-| [eng-workflow](skills/workflow/eng-workflow/SKILL.md) | workflow | In use, under test | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
-| [eng-clarify](skills/workflow/eng-clarify/SKILL.md) | workflow | In use, not tested in a harness | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
-| [eng-syseng](skills/engineering/eng-syseng/SKILL.md) | engineering | In use, not tested in a harness | `eng-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
-| [eng-doco](skills/documentation/eng-doco/SKILL.md) | documentation | In use, not tested in a harness | `eng-workflow` | The documents a project publishes, as structured markdown in `.engomagic/doco/`, each written from a brief and kept current as tasks end. Used when `doco` is `on`. |
-| [know-curate](skills/knowledge/know-curate/SKILL.md) | knowledge | In use, not tested in a harness | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
+| Skill | Category | State | Tested | Requires | Provides |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| [eng](skills/workflow/eng/SKILL.md) | workflow | In use | With `eng-workflow` | `eng-workflow` | The entry point, it starts `eng-workflow`. |
+| [eng-workflow](skills/workflow/eng-workflow/SKILL.md) | workflow | In use, under test | [Tested](#test-results) in Claude Code, Pi and Opencode | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
+| [eng-clarify](skills/workflow/eng-clarify/SKILL.md) | workflow | In use | Not yet | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
+| [eng-syseng](skills/engineering/eng-syseng/SKILL.md) | engineering | In use | Not yet | `eng-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
+| [eng-doco](skills/documentation/eng-doco/SKILL.md) | documentation | In use | Not yet | `eng-workflow` | The documents a project publishes, as structured markdown in `.engomagic/doco/`, each written from a brief and kept current as tasks end. Used when `doco` is `on`. |
+| [know-curate](skills/knowledge/know-curate/SKILL.md) | knowledge | In use | Not yet | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 
 The `eng-forge` skill, which syncs the context with GitHub or GitLab when
 `forge` is `on`, and the `ops-workflow` skill, the operations workflow,
 are not written yet.
+
+## Test Results
+
+A skill is tested by running its eval tasks in a harness with a model.
+The result of a run is the number of expected statements that were true
+out of the number checked. The latest results, with every run and its
+diff, are in [evals/results/results.md](evals/results/results.md).
+
+| Skill | Task | Model | Claude Code | Pi | Opencode |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `eng-workflow` | blank-project | Opus 5.6 | 62/62 | | |
+| `eng-workflow` | blank-project | Opus, latest | | 62/62 | 62/62 |
+| `eng-workflow` | blank-project | Sonnet 5.5 | 62/62 | 61/62 | 56/62 |
+| `eng-workflow` | blank-project | Qwen 3.6 27b, local | | | Failed at step 2 |
+
+The other skills have eval tasks and have not been run in a harness yet.
 
 ## Dependencies
 
@@ -111,6 +128,8 @@ skills/
         ├── references/   Optional. Documents loaded only when needed.
         └── assets/       Optional. Templates and files used in output.
 evals/                    Prompts and results for trying the skills.
+LICENSE                   The MIT licence.
+CONTRIBUTING.md           How to contribute.
 ```
 
 - `<category>` groups related skills, e.g. `workflow`. It is for browsing
@@ -138,13 +157,10 @@ skill.
 
 # Quick Install
 
-This repo is not live on GitHub yet, so install from a local clone. The
-commands are run from the directory that contains the clone, `skills`.
-
 In Claude Code, as a plugin:
 
 ```text
-/plugin marketplace add ./skills
+/plugin marketplace add engomagic/skills
 /plugin install engomagic@engomagic-skills
 /reload-plugins
 ```
@@ -155,15 +171,22 @@ In any other harness, with the
 Opencode, Cursor and Hermes all read:
 
 ```sh
-npx skills add ./skills --skill '*' -a pi
+npx skills add engomagic/skills --skill '*' -a pi
 ```
 
 Then start a new session in your project and run `/eng`, or
 `/engomagic:eng` when installed as a plugin. In a project with no
 `.engomagic/` directory the workflow offers to set itself up.
 
+This repo is not live on GitHub yet. Until it is, install from a local
+clone, see [Local Install](.engomagic/doco/user-manual/introduction/install.md#local-install).
+
 Every harness, installing only some skills, updating and where the skills
 are put are in [Install](.engomagic/doco/user-manual/introduction/install.md).
+
+The collection is versioned with git tags, `vX.Y.Z`, and the version of
+the plugin is in `.claude-plugin/marketplace.json`. The release notes
+are in [.engomagic/releases.md](.engomagic/releases.md).
 
 # Documentation
 
@@ -173,3 +196,12 @@ The documentation is written and kept up to date with this repo's own
 - [User Manual](.engomagic/doco/user-manual/index.md) - What each skill
   is for, how to install and start with `/eng`, the settings, and how
   the skills are used together.
+
+# Contributing
+
+New skills, fixes and test runs in other harnesses and models are
+welcome. This repo is worked with its own `eng-workflow` skill, and a
+contribution is planned and done the same way, then sent as a pull
+request into `development`. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Engomagic Skills is published under the [MIT licence](LICENSE).
