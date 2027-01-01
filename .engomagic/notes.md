@@ -104,13 +104,13 @@ the README has no Installation section and links to the manual, and
 `skills/documentation/eng-doco/SKILL.md`.
 
 ## Task 6 - Publication Preparations
-In progress. The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
+The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
 the README has what each skill was tested in, the results of
 `eng-workflow`, the install from GitHub and a Contributing section. The
 plugin has a version. The run rows of `evals/results/results.md` had
 moved under its Matrix heading and were put back under Runs. The
-release is planned as Task 7. Not done: the user has not confirmed the
-private repo holds the pushed branches.
+release is planned as Task 7, and the plan was changed with it, see
+Decisions.
 
 Smoke test: `ls LICENSE CONTRIBUTING.md` lists both, `claude plugin
 validate .` passes, `.claude-plugin/marketplace.json` has a `version`
@@ -118,9 +118,6 @@ for the plugin, and the README has a Tested column and a Test Results
 section.
 
 # Carried Forward
-## Task 6 - Publication Preparations
-- The user is to confirm the private repo holds the pushed branches.
-
 ## Task 7 - Release v0.1.0-rc1
 - The lines that say the repo is not live on GitHub, in the README,
   `AGENTS.md` and the Install page of the user manual, are removed when
