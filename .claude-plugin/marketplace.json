@@ -9,7 +9,8 @@
   "plugins": [
     {
       "name": "engomagic",
-      "description": "Skills for robust engineering, operations management and other utilities: a project and git workflow with a local context committed with the project, optional systems engineering traceability and generated documentation, and the rules for keeping file based context small.",
+      "version": "0.0.0",
+      "description": "Skills for robust engineering, a project and git workflow with a local context committed with the project, optional systems engineering traceability and generated documentation.",
       "source": "./skills",
       "skills": [
         "./workflow/eng",

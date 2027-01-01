@@ -6,20 +6,20 @@ repo structure and how to install. These notes hold where the project is
 up to and what the next session needs that the README does not say.
 
 # Current Status
-- Milestone 1 [/] Publish Test Harness
-- Milestone 2 [ ] Knowledge Base MVP
-- Milestone 3 [ ] Hardware Interfacing and FPGA and Embedded
-- Milestone 4 [ ] Circuit Design and Schematic Capture
-- Milestone 5 [ ] Performance Testing
+- Milestone 1 [/] Publish minimum for the engineering workflow
+- Milestone 2 [ ] Test Harness, Forge and Extend
+- Milestone 3 [ ] Knowledge Base
+- Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
+- Milestone 5 [ ] Circuit Design and Schematic Capture
 
 # Completed Work
 ## Task 1 - Initial Scope and Plan
 The workflow was set up and Milestone 1 planned with the user.
-Milestones 2 to 5 are not planned, and 3 and 4 have no description yet.
+Milestones 3 to 5 are not planned and have no description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 12 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 7 under Milestone 1.
 
 ## Task 2 - Initial Manual Tests on Blank Projects
 `blank-project` was run in Claude Code, Pi and Opencode by driving each
@@ -103,26 +103,39 @@ the README has no Installation section and links to the manual, and
 `npx skills add ./ --list` shows `eng-doco` with no placeholder text in
 `skills/documentation/eng-doco/SKILL.md`.
 
-# Carried Forward
 ## Task 6 - Publication Preparations
-- The README need wants the bulk of the README to be the skills, with
-  icons for the harness and model combinations each was tested in, the
-  score and links to the results. The task's description does not say
-  so: ask the user.
+The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
+the README has what each skill was tested in, the results of
+`eng-workflow`, the install from GitHub and a Contributing section. The
+plugin has a version. The run rows of `evals/results/results.md` had
+moved under its Matrix heading and were put back under Runs. The
+release is planned as Task 7, and the plan was changed with it, see
+Decisions.
 
-## Task 8 - Test Harness Automation
+Smoke test: `ls LICENSE CONTRIBUTING.md` lists both, `claude plugin
+validate .` passes, `.claude-plugin/marketplace.json` has a `version`
+for the plugin, and the README has a Tested column and a Test Results
+section.
+
+# Carried Forward
+## Task 7 - Release v0.1.0-rc1
+- The lines that say the repo is not live on GitHub, in the README,
+  `AGENTS.md` and the Install page of the user manual, are removed when
+  the repo is made public.
+
+## Task 9 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
   `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
   and model.
 
-## Task 9 - Rig Testing While Producing eng-forge
+## Task 10 - Rig Testing While Producing eng-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
   `blank-project`, once in Claude Code and once in Pi, and waited only
   for the merge. Not fixed. Watch for it in the rigs, and tighten Working
   A Task in the skill if it shows again.
 
-## Task 7 - Test Harness Isolation
+## Task 8 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
   outside the project, such as one with `cd ..`, and the turn ends. It
   cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
@@ -136,6 +149,11 @@ the README has no Installation section and links to the manual, and
   Claude Code runs.
 
 ## Not Yet Planned
+- Contributions by several people, to think through with `eng-forge`:
+  a task number that matches the issue on the forge, and a contributor's
+  milestone, perhaps titled `<git-user-name> - <N>`, with its own
+  directory in `.engomagic/` holding its tasks file, with the context
+  curated in directory mode for it.
 - The labelled needs of the categories are not derived from the files
   under `need/`. 41 of the 43 needs so far have no test.
 - No task makes `ops-workflow` yet, or the skills the operations
@@ -148,7 +166,7 @@ the README has no Installation section and links to the manual, and
   `/eng-syseng`, are an aspiration and out of scope for now.
 
 # Decisions
-- Milestone 1 is the MVP and is completed by a release, Task 12. The
+- Milestone 1 is the MVP and is completed by a release, Task 7. The
   milestone's description in `plan.md` is the user's, and does not name
   the skills added to it since.
 - The tasks of Milestone 1 that were not started were reordered and
@@ -164,8 +182,13 @@ the README has no Installation section and links to the manual, and
   Pi and Opencode in place of Opus 5.5, and the local model run in
   Opencode in place of Pi. The rule in `tasks.md` still names Opus 5.5
   and Pi.
-- The version is not kept in `.claude-plugin/marketplace.json`, and a
-  dependency between skills is not declared there.
+- A dependency between skills is not declared in
+  `.claude-plugin/marketplace.json`.
+- The project's version file is `.claude-plugin/marketplace.json`,
+  decided on 2027-01-01 in place of an earlier decision to keep no
+  version there. The `version` of the `engomagic` plugin is set by each
+  release task, and is `0.0.0` until the first release. The `versions`
+  setting stays `default`.
 
 - The repo is one plugin, `engomagic`, decided on 2026-12-27. A skill's
   prefix says what it serves, `eng`, `ops`, `know` or `util`, and is
@@ -174,14 +197,39 @@ the README has no Installation section and links to the manual, and
 - Task 3 was reopened on 2026-12-27 as Rename and Flatten. Its earlier
   entry in `merges.md`, Set Up for Other Plugins, is superseded by it.
 
+- Decided on 2027-01-01 for publication. The licence is MIT with
+  Engomagic as the copyright holder. The repo has `CONTRIBUTING.md`,
+  written in the style of ASD-STE100 Simplified Technical English. A
+  contributors file, a code of conduct and a security policy are to be
+  introduced later, and are not part of Task 6, whose description still
+  names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
+  the pass count of its latest runs, with no icons and no other score
+  until the test automation of Task 9.
+- A contribution is worked with `eng-workflow`, as a milestone
+  of their own with its tasks, and sent as an ordinary GitHub pull
+  request from their fork into `development`, merged by a maintainer.
+  The guide says no more than that for now. Conflicts in the context
+  files and in the task numbers are sorted by the maintainer, until
+  `eng-forge` is in place and a task number matches its issue on the
+  forge.
+
+- The plan was changed by the user on 2027-01-01. Milestone 1 ends with
+  Task 7, Release v0.1.0-rc1, straight after Task 6. The test harness,
+  `eng-forge`, `eng-extend` and Organic Growth and Help moved to a new
+  Milestone 2, Test Harness, Forge and Extend, renumbered as Tasks 8 to
+  12, with its release, `v0.2.0-rc1`, as Task 13. The knowledge base is
+  Milestone 3, with no description, the two milestones after it moved
+  down, and the Performance Testing milestone was deleted. A task number
+  from 7 to 12 in a commit before that date is the number of its day.
+
 # Open Questions
 - The knowledge base skill is `know` in the need, the bare prefix, and
   the two knowledge sources of the operations workflow are
   `know-obsidian` and `know-sqlite`, with its time tools in
   `util-timewar`. These names are the agent's reading of the renaming
   and are not confirmed.
-- What is the score shown for a skill in the README? Open against
-  `NEED-5.2.2`.
+- What is the score shown for a skill in the README, once it is more
+  than the pass count? Open against `NEED-5.2.2`.
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.

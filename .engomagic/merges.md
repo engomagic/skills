@@ -1,6 +1,58 @@
 MERGES
 ======
 
+# Task 6: Publication Preparations
+`task-6-publication-preparations` into `milestone-1`.
+
+Gets the repo ready to publish: the licence, a contributing guide, the
+README for a published repo and a version for the plugin. The plan is
+changed so that Milestone 1 ends with its release straight after this
+task.
+
+## Added
+- `LICENSE`, the MIT licence, with Engomagic as the copyright holder.
+- `CONTRIBUTING.md`, in the style of ASD-STE100 Simplified Technical
+  English: a contribution is planned and done with `eng-workflow`, and
+  sent as a pull request from a fork into `development`.
+- A `version` for the `engomagic` plugin in
+  `.claude-plugin/marketplace.json`, `0.0.0` until the first release.
+  It is the project's version file, and a release task sets it.
+- A Test Results section in the README, with the results of
+  `eng-workflow` by harness and model and the logos of the harnesses,
+  and a Tested column in the Skills table.
+- A Contributing section in the README, with the licence.
+- Task 7, Release v0.1.0-rc1, and Milestone 2, Test Harness, Forge and
+  Extend, with its release v0.2.0-rc1 as Task 13.
+
+## Changed
+- The README goes from the introduction to Quick Install, then Test
+  Results, then the rest. The install names `engomagic/skills` on
+  GitHub, with a note to install from a local clone until the repo is
+  live.
+- The description of the plugin in `.claude-plugin/marketplace.json`.
+- The test harness, `eng-forge`, `eng-extend` and Organic Growth and
+  Help moved from Milestone 1 to Milestone 2, as Tasks 8 to 12. The
+  knowledge base is Milestone 3, and the two milestones after it moved
+  down.
+
+## Fixed
+- The run rows of `evals/results/results.md` were under its Matrix
+  heading, and are back under Runs.
+
+## Removed
+- The Performance Testing milestone.
+
+## Known issues
+- The repo has no contributors file, code of conduct or security policy.
+  They are to be introduced later.
+- The harness logos in the README load from an outside icon service.
+- Two contributors working at once will both write in the same context
+  files and take the same task numbers. A maintainer sorts the conflicts
+  until `eng-forge` is in place.
+- The description of Milestone 1 in `plan.md` still names the forge
+  adaptor, the extender and the test harness, which are now in
+  Milestone 2.
+
 # Task 5: User Documentation and eng-doco
 `task-5-user-documentation-eng-doco` into `milestone-1`.
 

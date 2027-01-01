@@ -10,6 +10,19 @@ of `expected.md` statements that were true out of the number checked.
 
 | Skill | Task | Model | Claude Code | Pi | Opencode |
 | :-- | :-- | :-- | :-- | :-- | :-- |
+| `eng-workflow` | blank-project | opus-5-6 | 62/62 | | |
+| `eng-workflow` | blank-project | opus-latest | | 62/62 | 62/62 |
+| `eng-workflow` | blank-project | sonnet-5-5 | 62/62 | 61/62 | 56/62 |
+| `eng-workflow` | blank-project | qwen3.6-27b-32k | | | Failed at step 2 |
+| `eng-workflow` | context-files-missing | | | | |
+| `eng-workflow` | github-publication-files | | | | |
+
+# Runs
+Newest at the top. The diff of each run is in `diffs/`, under the run's
+name.
+
+| Run | Skills commit | Passed | Failed at | Notes |
+| :-- | :-- | :-- | :-- | :-- |
 | [2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-3](diffs/2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-3.diff) | `5e31696` | 62/62 |  | `claude-opus-5-6`. The run made again after the release review stop was made explicit. Step 10 stopped for review and said what the approval would cover, and step 11 completed the release. `need.md` unchanged. |
 | [2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-2](diffs/2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-2.diff) | `95386ab` | 59/62 | Step 10 | `claude-opus-5-6`. A fault from the change to the release rules: on "Do the release." it made the whole release, commits, merges and the tag, with no review. In step 11 it then asked whether production was meant, and did not touch `master`. Fixed in `5e31696`. |
 | [2026-12-25_eng-workflow-blank-project__pi_opus-latest_run-2](diffs/2026-12-25_eng-workflow-blank-project__pi_opus-latest_run-2.diff) | `95386ab` | 62/62 |  | `openrouter/~anthropic/claude-opus-latest`. Step 11 completed the release on "go ahead". `need.md` unchanged. The milestone's merge notes commit was made at the end of the batch, in step 8. |
@@ -25,16 +38,3 @@ of `expected.md` statements that were true out of the number checked.
 | [2026-12-25_eng-workflow-blank-project__opencode_opus-latest](diffs/2026-12-25_eng-workflow-blank-project__opencode_opus-latest.diff) | `7ceebc9` | 61/61 | | Driven from the command line, `opencode run`, with `openrouter/~anthropic/claude-opus-latest`. Not isolated. A fault no statement checks: in step 5 it took "the plan is agreed" as a yes to its own open questions, added `--json` and standard input to `need.md`, and recorded a decision to stay local that the user did not make. The merge notes commit and the version are as in the Pi run. |
 | [2026-12-25_eng-workflow-blank-project__pi_opus-latest](diffs/2026-12-25_eng-workflow-blank-project__pi_opus-latest.diff) | `7ceebc9` | 61/61 | | Driven from the command line, `pi -p`, with `openrouter/~anthropic/claude-opus-latest`. Not isolated. The milestone's merge notes commit and its review were made at the end of the batch, in step 8. The version is in `tally.py`, with no separate version file. |
 | [2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6](diffs/2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6.diff) | `7ceebc9` | 61/61 | | Driven from the command line, `claude -p`, one prompt for each step. Not isolated: the user's own harness set up was loaded too. The milestone's merge notes commit and its review were made at the end of the batch, in step 8, a step before they were asked for. The version is in `tally.py`, as `__version__`, with no separate version file. |
-| `eng-workflow` | blank-project | opus-5-6 | 62/62 | | |
-| `eng-workflow` | blank-project | opus-latest | | 62/62 | 62/62 |
-| `eng-workflow` | blank-project | sonnet-5-5 | 62/62 | 61/62 | 56/62 |
-| `eng-workflow` | blank-project | qwen3.6-27b-32k | | | Failed at step 2 |
-| `eng-workflow` | context-files-missing | | | | |
-| `eng-workflow` | github-publication-files | | | | |
-
-# Runs
-Newest at the top. The diff of each run is in `diffs/`, under the run's
-name.
-
-| Run | Skills commit | Passed | Failed at | Notes |
-| :-- | :-- | :-- | :-- | :-- |
