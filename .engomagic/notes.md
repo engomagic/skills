@@ -8,14 +8,15 @@ up to and what the next session needs that the README does not say.
 # Current Status
 - Milestone 1 [x] Publish minimum for the engineering workflow
   - `v0.1.0-rc1` tagged on `staging`
-- Milestone 2 [ ] Test Harness, Forge and Extend
+  - `v0.1.0` tagged on `master`
+- Milestone 2 [/] Test Harness, Forge and Extend
 - Milestone 3 [ ] Knowledge Base
 - Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
 - Milestone 5 [ ] Circuit Design and Schematic Capture
 
 # Completed Work
 ## Milestone 1 - Publish minimum for the engineering workflow
-Tasks 1 to 6 are merged, and the release, Task 7, is left.
+Tasks 1 to 7 are complete, and the milestone is released as `v0.1.0`.
 
 The collection is one plugin of six skills, see Skills in the README.
 Three were distilled from the reference examples in `.examples/`:
@@ -57,19 +58,23 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   `AGENTS.md` and the Install page of the user manual, are removed.
   They were kept in `v0.1.0-rc1`, and are a known issue of it.
 
-## Task 9 - Test Harness Automation
+## Task 9 - eng-workflow Fixes and Test Case Updates
+- `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
+  `releases.md`: the entry there is headed `v0.1.0-rc1`. The production
+  step of the skill has no step to write one. The entry is added in a
+  release task, and the tag is not moved.
+- Sonnet 5.5 committed a task before the user's word, in step 6 of
+  `blank-project`, once in Claude Code and once in Pi, and waited only
+  for the merge. Not fixed.
+- No eval task releases to production, so none checks it.
+
+## Task 10 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
   `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
   and model.
 
-## Task 10 - Rig Testing While Producing eng-forge
-- Sonnet 5.5 committed a task before the user's word, in step 6 of
-  `blank-project`, once in Claude Code and once in Pi, and waited only
-  for the merge. Not fixed. Watch for it in the rigs, and tighten Working
-  A Task in the skill if it shows again.
-
-## Task 8 - Test Harness Isolation
+## Task 11 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
   outside the project, such as one with `cd ..`, and the turn ends. It
   cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
@@ -83,6 +88,12 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   Claude Code runs.
 
 ## Not Yet Planned
+- Organic Growth and Help, dropped from Milestone 2: the workflow
+  suggesting the next step up at set triggers, and `/eng help` answering
+  from the user documentation. Its description is in the git history of
+  `tasks.md`.
+- Rig testing, dropped from the tasks that write `eng-forge` and
+  `eng-extend`. Rigs are in `eng-workflow` and have not been used.
 - Contributions by several people, to think through with `eng-forge`:
   a task number that matches the issue on the forge, and a contributor's
   milestone, perhaps titled `<git-user-name> - <N>`, with its own
@@ -131,7 +142,7 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   introduced later, and are not part of Task 6, whose description still
   names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
   the pass count of its latest runs, with no icons and no other score
-  until the test automation of Task 9.
+  until the test automation of Task 10.
 - A contribution is worked with `eng-workflow`, as a milestone
   of their own with its tasks, and sent as an ordinary GitHub pull
   request from their fork into `development`, merged by a maintainer.
@@ -141,13 +152,17 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   forge.
 
 - The plan was changed by the user on 2027-01-01. Milestone 1 ends with
-  Task 7, Release v0.1.0-rc1, straight after Task 6. The test harness,
-  `eng-forge`, `eng-extend` and Organic Growth and Help moved to a new
-  Milestone 2, Test Harness, Forge and Extend, renumbered as Tasks 8 to
-  12, with its release, `v0.2.0-rc1`, as Task 13. The knowledge base is
-  Milestone 3, with no description, the two milestones after it moved
-  down, and the Performance Testing milestone was deleted. A task number
-  from 7 to 12 in a commit before that date is the number of its day.
+  Task 7, its release, straight after Task 6. The test harness,
+  `eng-forge` and `eng-extend` moved to a new Milestone 2. The knowledge
+  base is Milestone 3, with no description, the two milestones after it
+  moved down, and the Performance Testing milestone was deleted. A task
+  number from 7 up in a commit before that date is the number of its
+  day.
+- Milestone 2 was planned by the user on 2027-01-01, as Task 8. Its
+  tasks are renumbered from the plan of earlier that day: Tasks 8 and 9
+  are new, the automation comes before the isolation, the tasks for
+  `eng-forge` and `eng-extend` have no rigs, and the milestone ends with
+  a release to `staging`, Task 14, and a release to `master`, Task 15.
 
 # Open Questions
 - The knowledge base skill is `know` in the need, the bare prefix, and
