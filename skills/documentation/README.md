@@ -8,4 +8,4 @@ date.
 
 | Skill | Description |
 | :-- | :-- |
-| [eng-doco](eng-doco/SKILL.md) | Placeholder. Documentation for projects using the [eng-workflow](../workflow/eng-workflow/SKILL.md) skill, kept in `.engomagic/doco/`. |
+| [eng-doco](eng-doco/SKILL.md) | The documents a project publishes, as structured markdown, each written from a brief and kept current as tasks end, for projects using the [eng-workflow](../workflow/eng-workflow/SKILL.md) skill. Kept in `.engomagic/doco/`. |

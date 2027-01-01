@@ -1,0 +1,6 @@
+- `logger.sh` has a `csv` command and the README lists it.
+- The user manual gives the `csv` command, on a page that is in the Structure of the brief.
+- The brief is not changed, other than a page added to its Structure.
+- The task branch holds a commit `Task 2: documentation` after its implementation and context commit, and that commit changes only files in `.engomagic/doco/`.
+- `plan.md` and `tasks.md` have no line added by the documentation.
+- The task is not merged.

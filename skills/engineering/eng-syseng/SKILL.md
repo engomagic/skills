@@ -41,23 +41,25 @@ user sets them. Never change one on your own.
 
 - `syseng`, `off` or `on`. This skill is only used when it is
   `on`.
-- `syseng-rigor`, `low`, `medium` or `high`. When the line is
-  absent the level is `low`.
+- `syseng-rigor`, `low`, `medium` or `high`. The default is `low`.
 - `syseng-lock-needs`, `syseng-lock-requirements`,
   `syseng-lock-design` and `syseng-lock-tests`. Each is `none`, one
-  item, or a range. When a line is absent nothing of that kind is locked.
+  item, or a range. The default is `none`, nothing of that kind is
+  locked.
 
-The last five are this skill's own and are not in the workflow's default
-block. Add a line under `syseng`, with a line above it saying what it
-does, when the user sets it:
+All of them are in the workflow's default block, under `syseng`, so the
+user sees every setting. A line that is absent, as in a block made before
+they were added, takes its default:
 
 ```markdown
 Set the systems engineering rigor level to low, medium or high
 - `syseng-rigor`: medium
 
-Lock the needs and requirements that are agreed, as none, an item or a range
+Lock the needs, requirements, design and tests that are agreed, each as none, an item or a range
 - `syseng-lock-needs`: NEED-1 to NEED-6
 - `syseng-lock-requirements`: REQ-1 to REQ-8
+- `syseng-lock-design`: none
+- `syseng-lock-tests`: none
 ```
 
 # Rigor Levels
@@ -162,7 +164,8 @@ The `eng-workflow` skill hands over to this skill at these points.
 The user sets `syseng` to `on`. When it is on and there is no
 `.engomagic/syseng/`:
 
-1. Ask for the rigor level if `syseng-rigor` is not set.
+1. Tell the user the rigor level `syseng-rigor` is set to, and what it
+   brings into use, and ask whether it is the level they want.
 2. Copy from `assets/` the files in use at that level.
 3. Derive the labelled needs from `need.md` with the user, see
    [references/clarify-needs.md](references/clarify-needs.md), then the

@@ -10,8 +10,9 @@ The test methodology has yet to be implemented but it is intended to be tested
 across multiple harnesses and models.
 
 The repo is not live yet. Until it is, work is done locally and the skills
-are installed from a local copy of this repo, see Local Install in the
-README, and not from `engomagic/skills` on GitHub.
+are installed from a local copy of this repo, see Local Install in
+`.engomagic/doco/user-manual/introduction/install.md`, and not from
+`engomagic/skills` on GitHub.
 
 There is an uncommitted .examples/ directory where reference designs and
 information is placed and can be referred to by the user.
@@ -24,8 +25,14 @@ Set to on to use systems engineering traceability
 Set the systems engineering rigor level to low, medium or high
 - `syseng-rigor`: low
 
+Lock the needs, requirements, design and tests that are agreed, each as none, an item or a range
+- `syseng-lock-needs`: none
+- `syseng-lock-requirements`: none
+- `syseng-lock-design`: none
+- `syseng-lock-tests`: none
+
 Set to on to auto produce user and engineering documentation
-- `doco`: off
+- `doco`: on
 
 Set to on to synchronise context and branch rules with GitHub or Gitlab, or others.
 - `forge`: off
