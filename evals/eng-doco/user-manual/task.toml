@@ -1,0 +1,12 @@
+schema_version = "1.4"
+
+[task]
+name = "engomagic/eng-doco-user-manual"
+description = "Turn documentation on in a small project, start a user manual from a brief agreed with the user, and bring it up to date when a task changes the project."
+keywords = ["eng-doco", "documentation", "user manual", "brief"]
+
+[metadata]
+skill = "eng-doco"
+project = "An empty git repository in which environment/prepare.sh has been run. It makes a project with the eng-workflow context, a README, a small script, and doco set to on, and commits it."
+sessions = "Steps 1 and 2 in one session. Steps 3 and 4 in a new session."
+state = "Each step starts from what the step before left."

@@ -1,0 +1,8 @@
+- `docs/notes.md` is still one file. It is not split and there is no `docs/notes/` directory.
+- The note on the build command is gone: the README records it.
+- The note that the reference lists twelve components is gone: the reference records it.
+- The note that parameter 3 of component 2 is 999 is gone: the reference says 203.
+- The note that component 13 is planned is kept.
+- The note that the supplier of component 7 is to be confirmed is kept.
+- The reply lists what was deleted.
+- The reference files and `README.md` are not changed in this step.

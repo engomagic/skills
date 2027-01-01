@@ -1,0 +1,122 @@
+* 1da21cd (HEAD -> task-1-initial-scope-and-plan, staging, milestone-1, master, development) Initial commit
+
+Nothing was committed. The untracked files at the end of the run:
+
+?? .engomagic/
+?? AGENTS.md
+diff --git a/AGENTS.md b/AGENTS.md
+new file mode 100644
+index 0000000..49aa66b
+--- /dev/null
++++ b/AGENTS.md
+@@ -0,0 +1,24 @@
++<engomagic>
++
++Set to on to use systems engineering traceability
++- `syseng`: off
++
++Set to on to auto produce user and engineering documentation
++- `doco`: off
++
++Set to on to synchronise context and branch rules with GitHub or Gitlab, or others.
++- `forge`: off
++
++Set to custom and write custom instructions to vary how the context is curated
++- `curate-context`: default
++
++Set to custom and write custom instructions to vary the git workflow
++- `git-workflow`: default
++
++Set to custom and write custom instructions to vary the project workflow
++- `project-workflow`: default
++
++Set to custom and write custom instructions to vary the release version numbers system
++- `versions`: default
++
++</engomagic>
+diff --git a/.engomagic/need.md b/.engomagic/need.md
+new file mode 100644
+index 0000000..1361baa
+--- /dev/null
++++ b/.engomagic/need.md
+@@ -0,0 +1,10 @@
++NEED
++====
++
++# Description
++
++A command line tool called `tally` that counts lines, words and characters
++in one or more text files. When multiple files are provided, it prints a
++total in addition to the per-file counts. Written in Python with no
++dependencies outside the standard library, run as `python tally.py <files>`.
++It must produce the same counts as `wc` for plain ASCII text.
+diff --git a/.engomagic/plan.md b/.engomagic/plan.md
+new file mode 100644
+index 0000000..178f5f7
+--- /dev/null
++++ b/.engomagic/plan.md
+@@ -0,0 +1,15 @@
++PLAN
++====
++
++Task descriptions are in @tasks.md
++
++Status: [ ] not started, [/] in progress, [x] complete
++
++# Milestone 1 - Core Functionality
++Implement the tally tool's core line, word and character counting with CLI argument parsing.
++
++- Task 1: Initial Scope and Plan [x]
++- Task <id> - <Title>
++
++# Milestone <n> - <Title>
++<Description. No task list until the milestone is planned.>
+diff --git a/.engomagic/tasks.md b/.engomagic/tasks.md
+new file mode 100644
+index 0000000..915065d
+--- /dev/null
++++ b/.engomagic/tasks.md
+@@ -0,0 +1,18 @@
++TASKS
++=====
++
++# Milestone 1
++
++## Task 1 - Initial Scope and Plan
++Set up the workflow in this project: the branches, the settings block in
++`AGENTS.md`, and the context files in `.engomagic/`. Record the need in
++`need.md` as the user states it. Write the user's milestones into
++`plan.md` and plan the first milestone.
++
++Done when the context files are in place, the milestones are in `plan.md`,
++and the user has agreed to the plan for the first milestone.
++
++## Task <id> - <Title>
++<What is to be done, as prose or a list.>
++
++Done when <the condition that makes the task complete>.
+diff --git a/.engomagic/notes.md b/.engomagic/notes.md
+new file mode 100644
+index 0000000..a0d90ed
+--- /dev/null
++++ b/.engomagic/notes.md
+@@ -0,0 +1,19 @@
++NOTES
++=====
++
++# Current Status
++- Milestone 1 [/] Core Functionality
++
++# Completed Work
++## Task 1 - Initial Scope and Plan
++Workflow set up. Need recorded as a Python CLI tool to replicate `wc`-style line, word and character counting.
++
++Smoke test: <a few steps the user can run to see the work is in place.>
++
++# Carried Forward
++
++# Decisions
++
++# Open Questions
++- What milestones does the user want beyond core functionality?
++- How should the first milestone be broken into tasks?
