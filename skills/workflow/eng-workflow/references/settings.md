@@ -15,17 +15,19 @@ When creating the block, copy that file exactly, tags included.
 - A setting that is missing from the block, or has a value that is not one
   of its values, takes its default. Tell the user and do not correct it
   without being asked.
-- Other lines the user has added inside the block, and settings this skill
-  does not list, are left as they are. Another Engomagic skill can keep its
-  own settings in the block, on lines under the setting that turns it on.
-  The `eng-syseng` skill keeps the rigor level there, as
-  `syseng-rigor`, with its locks. Each skill says what its settings
-  are.
+- Every setting of every Engomagic skill is in the default block, so no
+  setting is hidden. A skill's own settings are on the lines under the
+  setting that turns it on, and that skill says what they mean. When a
+  skill gains a setting, it is added to the default block and to the table
+  below.
+- Other lines the user has added inside the block are left as they are.
 
 | Setting | Values | Meaning |
 | :-- | :-- | :-- |
 | `syseng` | `off`, `on` | `off`: this workflow runs on its own, with a need, milestones and tasks, and no requirements, traceability or test records. `on`: the `eng-syseng` skill is used. |
-| `doco` | `off`, `on` | `on`: the `eng-doco` skill is used, with `syseng` `on` or `off`. |
+| `syseng-rigor` | `low`, `medium`, `high` | The rigor level of the `eng-syseng` skill, which defines the levels. Read only when `syseng` is `on`. |
+| `syseng-lock-needs`, `syseng-lock-requirements`, `syseng-lock-design`, `syseng-lock-tests` | `none`, one item, or a range | What is locked of each kind, as the `eng-syseng` skill defines. Read only when `syseng` is `on`. |
+| `doco` | `off`, `on` | `on`: the `eng-doco` skill is used, with `syseng` `on` or `off`. It has no settings of its own. |
 | `forge` | `off`, `on` | `off`: the repo is the only record. `on`: the `eng-forge` skill syncs the context and the branch rules with the forge. |
 | `curate-context` | `default`, `custom` | `default`: the context files, their formats and when they are updated, in [curate-context.md](curate-context.md), apply. |
 | `git-workflow` | `default`, `custom` | `default`: the branches, merges and messages in [git-workflow.md](git-workflow.md) apply. |

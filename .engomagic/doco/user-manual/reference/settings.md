@@ -17,6 +17,15 @@ value. The line above it says what it does.
 Set to on to use systems engineering traceability
 - `syseng`: off
 
+Set the systems engineering rigor level to low, medium or high
+- `syseng-rigor`: low
+
+Lock the needs, requirements, design and tests that are agreed, each as none, an item or a range
+- `syseng-lock-needs`: none
+- `syseng-lock-requirements`: none
+- `syseng-lock-design`: none
+- `syseng-lock-tests`: none
+
 Set to on to auto produce user and engineering documentation
 - `doco`: off
 
@@ -46,6 +55,11 @@ value that is not one of its values, takes its default, and you are told.
 | Setting | Values | Default | Meaning |
 | :-- | :-- | :-- | :-- |
 | `syseng` | `off`, `on` | `off` | `on`: the `eng-syseng` skill is used. |
+| `syseng-rigor` | `low`, `medium`, `high` | `low` | The level of rigor `eng-syseng` works at, see [Systems Engineering Settings](#systems-engineering-settings). |
+| `syseng-lock-needs` | `none`, one item, or a range | `none` | The needs that are agreed and locked. |
+| `syseng-lock-requirements` | `none`, one item, or a range | `none` | The requirements that are agreed and locked. |
+| `syseng-lock-design` | `none`, one item, or a range | `none` | The design items that are agreed and locked. |
+| `syseng-lock-tests` | `none`, one item, or a range | `none` | The tests that are agreed and locked. |
 | `doco` | `off`, `on` | `off` | `on`: the `eng-doco` skill is used, with `syseng` `on` or `off`. |
 | `forge` | `off`, `on` | `off` | `on`: the `eng-forge` skill syncs the context with a forge such as GitHub or GitLab. That skill is not written yet. |
 | `curate-context` | `default`, `custom` | `default` | `custom`: your instructions add to or override how the context files are kept. |
@@ -61,30 +75,30 @@ to happen to that skill's directory. Nothing is deleted without your
 word.
 
 # Systems Engineering Settings
-`eng-syseng` keeps its own settings in the same block, under `syseng`.
-Add a line when you set one. When a line is absent it takes its default.
+The settings of `eng-syseng` are under `syseng` in the block. They are
+read only when `syseng` is `on`.
 
-| Setting | Values | Default |
-| :-- | :-- | :-- |
-| `syseng-rigor` | `low`, `medium`, `high` | `low` |
-| `syseng-lock-needs` | `none`, one item, or a range | Nothing locked |
-| `syseng-lock-requirements` | `none`, one item, or a range | Nothing locked |
-| `syseng-lock-design` | `none`, one item, or a range | Nothing locked |
-| `syseng-lock-tests` | `none`, one item, or a range | Nothing locked |
+`syseng-rigor` sets the level of rigor, `low`, `medium` or `high`. What
+each level brings into use is in
+[Rigor Levels](../skills/eng-syseng.md#rigor-levels).
+
+The four lock settings each hold `none`, one item, or a range:
 
 ```markdown
-Set the systems engineering rigor level to low, medium or high
-- `syseng-rigor`: medium
-
-Lock the needs and requirements that are agreed, as none, an item or a range
+Lock the needs, requirements, design and tests that are agreed, each as none, an item or a range
 - `syseng-lock-needs`: NEED-1 to NEED-6
 - `syseng-lock-requirements`: REQ-1 to REQ-8
+- `syseng-lock-design`: none
+- `syseng-lock-tests`: none
 ```
 
 A lock covers the item named and everything under it, and a range covers
 both ends and all between. See [eng-syseng](../skills/eng-syseng.md).
 
-`eng-doco` has no settings of its own.
+# Documentation Settings
+`eng-doco` has `doco` and no other setting. The documents it keeps are
+the directories in `.engomagic/doco/`, and what each is to be is in its
+own brief, see [eng-doco](../skills/eng-doco.md).
 
 # Custom Instructions
 Set `curate-context`, `git-workflow`, `project-workflow` or

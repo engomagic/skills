@@ -25,6 +25,12 @@ Set to on to use systems engineering traceability
 Set the systems engineering rigor level to low, medium or high
 - `syseng-rigor`: low
 
+Lock the needs, requirements, design and tests that are agreed, each as none, an item or a range
+- `syseng-lock-needs`: none
+- `syseng-lock-requirements`: none
+- `syseng-lock-design`: none
+- `syseng-lock-tests`: none
+
 Set to on to auto produce user and engineering documentation
 - `doco`: on
 

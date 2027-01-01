@@ -16,8 +16,10 @@ milestones: it writes nothing in the plan or the tasks.
 
 # Turning It On
 Set `syseng` to `on` in the `<engomagic>` block of your project's
-`AGENTS.md`, see [Settings](../reference/settings.md). At the next
-start up the agent asks for the rigor level if it is not set, creates
+`AGENTS.md`, and the level you want in `syseng-rigor` under it, see
+[Settings](../reference/settings.md). At the next start up the agent
+tells you the level that is set and asks whether it is the one you want,
+creates
 `.engomagic/syseng/`, and derives the labelled needs from your
 `need.md` with you. `need.md` itself is not moved or changed.
 

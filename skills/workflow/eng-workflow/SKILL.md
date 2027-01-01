@@ -118,6 +118,8 @@ between `<engomagic>` and `</engomagic>` tags. The default block is
 | Setting | Default | Otherwise |
 | :-- | :-- | :-- |
 | `syseng` | `off` | `on`: the `eng-syseng` skill is used. |
+| `syseng-rigor` | `low` | `medium` or `high`: the rigor level of the `eng-syseng` skill. |
+| `syseng-lock-needs`, `syseng-lock-requirements`, `syseng-lock-design`, `syseng-lock-tests` | `none` | An item or a range: what the `eng-syseng` skill has locked. |
 | `doco` | `off` | `on`: the `eng-doco` skill is used. |
 | `forge` | `off` | `on`: the `eng-forge` skill is used. |
 | `curate-context` | `default` | `custom`: the user's instructions under the setting add to or override how the context is curated. |
