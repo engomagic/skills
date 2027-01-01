@@ -51,10 +51,10 @@ Smoke test: `claude plugin validate .` passes, `npx skills add ./
 Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
 # Carried Forward
-## Task 7 - Release v0.1.0-rc1
+## When The Repo Is Made Public
 - The lines that say the repo is not live on GitHub, in the README,
-  `AGENTS.md` and the Install page of the user manual, are removed when
-  the repo is made public.
+  `AGENTS.md` and the Install page of the user manual, are removed.
+  They were kept in `v0.1.0-rc1`, and are a known issue of it.
 
 ## Task 9 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or

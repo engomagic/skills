@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "engomagic",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "description": "Skills for robust engineering, a project and git workflow with a local context committed with the project, optional systems engineering traceability and generated documentation.",
       "source": "./skills",
       "skills": [

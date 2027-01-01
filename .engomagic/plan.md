@@ -16,7 +16,7 @@ in place. This is defined as the MVP for release.
 - Task 4: Systems Engineering and eng clarify and engsys [x]
 - Task 5: User Documentation and eng-doco [x]
 - Task 6: Publication Preparations [x]
-- Task 7: Release v0.1.0-rc1 [ ]
+- Task 7: Release v0.1.0-rc1 [/]
 
 # Milestone 2 - Test Harness, Forge and Extend
 
