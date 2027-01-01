@@ -1,6 +1,70 @@
 MERGES
 ======
 
+# Milestone 1: Publish minimum for the engineering workflow
+`milestone-1` into `development`.
+
+The first merge of the milestone: Tasks 1 to 6, everything before its
+release. It brings the collection to the minimum for the engineering
+workflow: six skills in one plugin, installable in any harness, with a
+user manual, eval tasks, first test results and the files a published
+repo needs. Task 7, the release of `v0.1.0-rc1`, follows it.
+
+## Added
+- The skills `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
+  `eng-doco` and `know-curate`, in the categories workflow,
+  engineering, documentation and knowledge.
+- One plugin, `engomagic`, in `.claude-plugin/marketplace.json`, with
+  its version, and an install with the skills CLI for every other
+  harness.
+- The prefixes `eng`, `ops`, `know` and `util`, which say what a skill
+  serves.
+- The user manual in `.engomagic/doco/user-manual/`, written with
+  `eng-doco`: an overview, the install, a quick start, a page for each
+  skill, a guide from need to release and the settings reference.
+- An eval task or more for each skill under `evals/`, and the results of
+  15 runs of `blank-project` by hand in Claude Code, Pi and Opencode in
+  `evals/results/`.
+- This repo's own context in `.engomagic/`: the need, split into a file
+  for each category, the plan, the labelled needs and the first test of
+  systems engineering at `low` rigor.
+- `LICENSE`, the MIT licence, and `CONTRIBUTING.md`.
+- Every setting of every skill in the default settings block of
+  `eng-workflow`.
+
+## Changed
+- The README: an introduction, a quick install, the test results, the
+  skills with their state and what each was tested in, the structure,
+  and links to the manual and the contributing guide.
+- `eng-workflow`, from what the runs showed: the need is changed only
+  as the user states or agrees, the approval of a reviewed release
+  covers the whole release candidate, and a release stops for review
+  before anything is committed.
+- The rules for how a context file grows moved from `eng-workflow` to
+  `know-curate`, with a copy kept in the workflow.
+- The plan: the test harness, `eng-forge`, `eng-extend` and Organic
+  Growth and Help are Milestone 2.
+
+## Not functional yet
+- `eng-forge`, `eng-extend`, `ops-workflow` and the other skills named
+  in the need are not written.
+- The test harness: runs are made by hand, and are not isolated from the
+  user's own harness set up.
+
+## Known issues
+- Only `eng-workflow` has been run in a harness. The eval tasks of the
+  other five skills have not.
+- 41 of the 43 labelled needs have no test, and the needs of the
+  categories are not derived.
+- The local model run failed, Sonnet 5.5 committed a task before the
+  user's word in two runs, and Opencode refuses some commands when
+  driven from the command line.
+- The git history holds the names the skills had before they were
+  renamed.
+- The repo is not live on GitHub, and the README, `AGENTS.md` and the
+  Install page say so.
+- The repo has no contributors file, code of conduct or security policy.
+
 # Task 6: Publication Preparations
 `task-6-publication-preparations` into `milestone-1`.
 

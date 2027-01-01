@@ -13,109 +13,42 @@ up to and what the next session needs that the README does not say.
 - Milestone 5 [ ] Circuit Design and Schematic Capture
 
 # Completed Work
-## Task 1 - Initial Scope and Plan
-The workflow was set up and Milestone 1 planned with the user.
-Milestones 3 to 5 are not planned and have no description yet.
+## Milestone 1 - Publish minimum for the engineering workflow
+Tasks 1 to 6 are merged, and the release, Task 7, is left.
 
-Smoke test: `git branch` lists `development`, `staging` and
-`milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 7 under Milestone 1.
+The collection is one plugin of six skills, see Skills in the README.
+Three were distilled from the reference examples in `.examples/`:
+`know-curate`, `eng-clarify` and `eng-syseng`, and `eng-doco` after
+them. The user decided their design. Systems engineering keeps its own
+records and is not linked to tasks or milestones, its items can be
+renumbered until a setting locks them, a test report is separate from
+its test and gives the conditions of its run, and a systems engineering
+document is never made automatically. A document's brief is the user's,
+as the need is. There are no hidden settings: every setting of every
+skill is in the default settings block of `eng-workflow`.
 
-## Task 2 - Initial Manual Tests on Blank Projects
-`blank-project` was run in Claude Code, Pi and Opencode by driving each
-from its command line, see Running A Task By Hand in `evals/README.md`.
-The matrix and the log of the 15 runs are in
-`evals/results/results.md`, with a diff for each. Each run's directory is
-kept beside the repo, named for the run, with `_run-<n>` on a repeat.
-The runs changed the skill: the need rules, what the approval of a
-reviewed release covers, and the stop for the release review. The user
-added a set with Sonnet 5.5. No run was isolated, the user's own harness
-set up was loaded in each.
+The skills are used here. The need was clarified and split into
+`need.md` and the files under `need/`. `syseng` is on at `low` rigor: a
+test of a skill is one of its eval tasks, with the harness and model as
+the conditions of each run, to be tallied at a release. `doco` is on, and
+a task that adds a skill adds its page to the user manual, and its
+settings to the default block and the settings reference.
 
-Smoke test: the matrix in `evals/results/results.md` has a result for
-Opus and Sonnet in each harness, `ls evals/results/diffs/*.diff | wc -l`
-gives 15, and Release in the skill's `project-workflow.md` says what
-the approval covers.
+`blank-project` was run 15 times by hand in Claude Code, Pi and Opencode,
+see `evals/results/results.md`. Each run's directory is kept beside the
+repo. The runs changed `eng-workflow`: the need rules, what the approval
+of a reviewed release covers, and the stop for the release review. No
+run was isolated.
 
-## Task 4 - Systems Engineering and eng clarify and engsys
-Three skills were distilled from the reference examples: `know-curate`
-in a new `knowledge` category, `eng-clarify`, and `eng-syseng` in
-place of its placeholder. The user decided their design: systems
-engineering keeps its own records and is not linked to tasks or
-milestones, its items can be renumbered until a setting locks them, a
-test report is separate from its test and gives the conditions of its
-run, and each requirement has a status. The file growth rules moved out
-of `eng-workflow` into `know-curate`, with a copy kept in the
-workflow as `curate-ref.md` for when that skill is not installed.
+The skills were renamed once, and the old names were replaced in every
+committed file, the records of earlier runs and merges included. The git
+history before that still holds the old names, and an install made
+before it is made again.
 
-The skills were then used here. The need was clarified, split into
-`need.md` and the files under `need/`, and rewritten from the user's
-answers. `syseng` is on at `low` rigor, needs and tests: the needs of
-the common need are derived, and the needs in the category files are
-not. A test of a skill is one of its eval tasks, with
-the harness and model as the conditions of each run, to be tallied at a
-release.
-
-Smoke test: `npx skills add ./ --list` lists `know-curate`,
-`eng-clarify` and `eng-syseng`, `claude plugin validate .` passes,
-`.engomagic/need/` holds the category needs, and
-`.engomagic/syseng/traceability.md` links `NEED-1.2.1` to `TEST-1`,
-which has a passing report in `test-reports.md`.
-
-## Task 3 - Rename and Flatten
-The repo went back to one plugin, `engomagic`, and the skills were
-renamed by what they serve: `eng`, `ops`, `know` and `util`, see
-Skills in the README. The need now goes from `need.md` straight to one
-file for each category under `need/`. The old names were replaced in
-every committed file, the records of earlier runs and merges included,
-so those records give the names of today and not of their day. The git
-history before this task still holds the old names. An install made
-before this task holds the old skills and is made again, see Local
-Install in the user manual.
-
-Smoke test: `ls plugins` fails, and a search of the committed files for
-the old prefix or the name of the old second plugin finds nothing. `npx
-skills add ./ --list` lists `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`,
-`eng-doco` and `know-curate`, and `claude plugin validate .` passes.
-
-## Task 5 - User Documentation and eng-doco
-`eng-doco` is written in place of its placeholder. A document is a
-directory in `.engomagic/doco/` with a brief, `AGENTS.md`, that is the
-user's as the need is, and its pages are written only from the project's
-files. The user decided that a systems engineering document is never
-made automatically: the records are the primary reference, and a document
-of them is written only when asked for, for publication, from a selection.
-The skill has no settings of its own and adds no lines to tasks.
-
-`doco` is on here, and the user manual was written with the skill. The
-install detail moved out of the README into it, and the README has a
-quick install and links to the manual. A task that adds a skill adds its
-page to the manual in its documentation commit.
-
-The user decided there are to be no hidden settings: every setting of
-every skill is in the default settings block of `eng-workflow`, and a
-task that adds a setting adds it there and to the settings reference of
-the manual.
-
-Smoke test: `.engomagic/doco/index.md` lists the User Manual, every page
-in the Structure of `.engomagic/doco/user-manual/AGENTS.md` has a file,
-the README has no Installation section and links to the manual, and
-`npx skills add ./ --list` shows `eng-doco` with no placeholder text in
-`skills/documentation/eng-doco/SKILL.md`.
-
-## Task 6 - Publication Preparations
-The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
-the README has what each skill was tested in, the results of
-`eng-workflow`, the install from GitHub and a Contributing section. The
-plugin has a version. The run rows of `evals/results/results.md` had
-moved under its Matrix heading and were put back under Runs. The
-release is planned as Task 7, and the plan was changed with it, see
-Decisions.
-
-Smoke test: `ls LICENSE CONTRIBUTING.md` lists both, `claude plugin
-validate .` passes, `.claude-plugin/marketplace.json` has a `version`
-for the plugin, and the README has a Tested column and a Test Results
-section.
+Smoke test: `claude plugin validate .` passes, `npx skills add ./
+--list` lists the six skills, `ls LICENSE CONTRIBUTING.md` lists both,
+`.engomagic/doco/index.md` lists the User Manual, the README has a Test
+Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
 # Carried Forward
 ## Task 7 - Release v0.1.0-rc1
@@ -189,13 +122,6 @@ section.
   version there. The `version` of the `engomagic` plugin is set by each
   release task, and is `0.0.0` until the first release. The `versions`
   setting stays `default`.
-
-- The repo is one plugin, `engomagic`, decided on 2026-12-27. A skill's
-  prefix says what it serves, `eng`, `ops`, `know` or `util`, and is
-  not the name of a plugin. The Engomagic name, the `.engomagic/`
-  directory and the `<engomagic>` settings are kept.
-- Task 3 was reopened on 2026-12-27 as Rename and Flatten. Its earlier
-  entry in `merges.md`, Set Up for Other Plugins, is superseded by it.
 
 - Decided on 2027-01-01 for publication. The licence is MIT with
   Engomagic as the copyright holder. The repo has `CONTRIBUTING.md`,
