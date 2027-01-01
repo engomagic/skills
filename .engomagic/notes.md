@@ -6,20 +6,20 @@ repo structure and how to install. These notes hold where the project is
 up to and what the next session needs that the README does not say.
 
 # Current Status
-- Milestone 1 [/] Publish Test Harness
-- Milestone 2 [ ] Knowledge Base MVP
-- Milestone 3 [ ] Hardware Interfacing and FPGA and Embedded
-- Milestone 4 [ ] Circuit Design and Schematic Capture
-- Milestone 5 [ ] Performance Testing
+- Milestone 1 [/] Publish minimum for the engineering workflow
+- Milestone 2 [ ] Test Harness, Forge and Extend
+- Milestone 3 [ ] Knowledge Base
+- Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
+- Milestone 5 [ ] Circuit Design and Schematic Capture
 
 # Completed Work
 ## Task 1 - Initial Scope and Plan
 The workflow was set up and Milestone 1 planned with the user.
-Milestones 2 to 5 are not planned, and 3 and 4 have no description yet.
+Milestones 3 to 5 are not planned and have no description yet.
 
 Smoke test: `git branch` lists `development`, `staging` and
 `milestone-1`, `AGENTS.md` ends with the `<engomagic>` block, and
-`.engomagic/plan.md` lists Tasks 1 to 12 under Milestone 1.
+`.engomagic/plan.md` lists Tasks 1 to 7 under Milestone 1.
 
 ## Task 2 - Initial Manual Tests on Blank Projects
 `blank-project` was run in Claude Code, Pi and Opencode by driving each
@@ -108,8 +108,8 @@ In progress. The repo has its MIT `LICENSE` and a `CONTRIBUTING.md`, and
 the README has what each skill was tested in, the results of
 `eng-workflow`, the install from GitHub and a Contributing section. The
 plugin has a version. The run rows of `evals/results/results.md` had
-moved under its Matrix heading and were put back under Runs. Not done:
-the `0.0.1` release is not planned, and the user has not confirmed the
+moved under its Matrix heading and were put back under Runs. The
+release is planned as Task 7. Not done: the user has not confirmed the
 private repo holds the pushed branches.
 
 Smoke test: `ls LICENSE CONTRIBUTING.md` lists both, `claude plugin
@@ -119,27 +119,26 @@ section.
 
 # Carried Forward
 ## Task 6 - Publication Preparations
-- To decide with the user: the `0.0.1` release is to be planned as a
-  task after a merge of the milestone into `development`.
+- The user is to confirm the private repo holds the pushed branches.
 
-## Task 12 - Release
+## Task 7 - Release v0.1.0-rc1
 - The lines that say the repo is not live on GitHub, in the README,
   `AGENTS.md` and the Install page of the user manual, are removed when
   the repo is made public.
 
-## Task 8 - Test Harness Automation
+## Task 9 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
   `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
   and model.
 
-## Task 9 - Rig Testing While Producing eng-forge
+## Task 10 - Rig Testing While Producing eng-forge
 - Sonnet 5.5 committed a task before the user's word, in step 6 of
   `blank-project`, once in Claude Code and once in Pi, and waited only
   for the merge. Not fixed. Watch for it in the rigs, and tighten Working
   A Task in the skill if it shows again.
 
-## Task 7 - Test Harness Isolation
+## Task 8 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
   outside the project, such as one with `cd ..`, and the turn ends. It
   cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
@@ -170,7 +169,7 @@ section.
   `/eng-syseng`, are an aspiration and out of scope for now.
 
 # Decisions
-- Milestone 1 is the MVP and is completed by a release, Task 12. The
+- Milestone 1 is the MVP and is completed by a release, Task 7. The
   milestone's description in `plan.md` is the user's, and does not name
   the skills added to it since.
 - The tasks of Milestone 1 that were not started were reordered and
@@ -208,7 +207,7 @@ section.
   introduced later, and are not part of Task 6, whose description still
   names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
   the pass count of its latest runs, with no icons and no other score
-  until the test automation of Task 8.
+  until the test automation of Task 9.
 - A contribution is worked with `eng-workflow`, as a milestone
   of their own with its tasks, and sent as an ordinary GitHub pull
   request from their fork into `development`, merged by a maintainer.
@@ -216,6 +215,15 @@ section.
   files and in the task numbers are sorted by the maintainer, until
   `eng-forge` is in place and a task number matches its issue on the
   forge.
+
+- The plan was changed by the user on 2027-01-01. Milestone 1 ends with
+  Task 7, Release v0.1.0-rc1, straight after Task 6. The test harness,
+  `eng-forge`, `eng-extend` and Organic Growth and Help moved to a new
+  Milestone 2, Test Harness, Forge and Extend, renumbered as Tasks 8 to
+  12, with its release, `v0.2.0-rc1`, as Task 13. The knowledge base is
+  Milestone 3, with no description, the two milestones after it moved
+  down, and the Performance Testing milestone was deleted. A task number
+  from 7 to 12 in a commit before that date is the number of its day.
 
 # Open Questions
 - The knowledge base skill is `know` in the need, the bare prefix, and

@@ -16,25 +16,19 @@ in place. This is defined as the MVP for release.
 - Task 4: Systems Engineering and eng clarify and engsys [x]
 - Task 5: User Documentation and eng-doco [x]
 - Task 6: Publication Preparations [/]
-- Task 7: Test Harness Isolation [ ]
-- Task 8: Test Harness Automation [ ]
-- Task 9: Rig Testing While Producing eng-forge [ ]
-- Task 10: Rig Testing While Producing eng-extend [ ]
-- Task 11: Organic Growth and Help [ ]
-- Task 12: Release v0.1.0-rc1 [ ]
+- Task 7: Release v0.1.0-rc1 [ ]
 
-# Milestone 2 - Knowledge Base MVP
-Implement the knowledge base as a docker image with rag, with self growing
-and knowing when to add and reference and how. This will implement know,
-know-rag, and know-logic.
+# Milestone 2 - Test Harness, Forge and Extend
 
-# Milestone 3 - Hardware Interfacing and FPGA and Embedded
+- Task 8: Test Harness Isolation [ ]
+- Task 9: Test Harness Automation [ ]
+- Task 10: Rig Testing While Producing eng-forge [ ]
+- Task 11: Rig Testing While Producing eng-extend [ ]
+- Task 12: Organic Growth and Help [ ]
+- Task 13: Release v0.2.0-rc1 [ ]
 
-# Milestone 4 - Circuit Design and Schematic Capture
+# Milestone 3 - Knowledge Base
 
-# Milestone 5 - Performance Testing
-A number of test cases a harness and model complertes a need with the
-eng-workflow and without. The metric we are looking for is increase token cost
-vs inaccuracy's in result. So pick 3 needs small medium and large, do them each in claude pi and
-opencode in a high medium and low model, so 27 test cases.
+# Milestone 4 - Hardware Interfacing and FPGA and Embedded
 
+# Milestone 5 - Circuit Design and Schematic Capture

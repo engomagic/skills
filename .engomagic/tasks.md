@@ -5,9 +5,8 @@ TASKS
 
 Rules for every task in this milestone:
 - The skills of this milestone are `eng-workflow` with its `eng` entry
-  point, `eng-clarify`, `know-curate`, `eng-syseng`, `eng-doco`,
-  `eng-forge` and `eng-extend`. What each is to provide is under
-  Skills in `need.md`.
+  point, `eng-clarify`, `know-curate`, `eng-syseng` and `eng-doco`.
+  What each is to provide is under Skills in `need.md`.
 - The reference examples are in `.examples/`, which is not committed. A
   skill takes from them only what still holds, rewritten for this
   collection. Nothing committed copies them or says where they came from.
@@ -184,18 +183,43 @@ Decide with the user how the collection is versioned:
 - What the `skills-lock.json` of the skills CLI records, and whether
   this repo is to hold one or say anything about it in the install.
 
-When the rest is done, plan a release before the milestone is complete
-with the user: `0.0.1`, the engineering workflow minimum, of what is
-merged to that point. It is a release task added to the plan with the
-user's word, after a merge of the milestone into `development`.
+The release of what is merged to that point, the engineering workflow
+minimum, is planned with the user. It is Task 7, Release v0.1.0-rc1.
 
 Done when the licence and CONTRIBUTORS files are in place, the README
 reads correctly for the published repo, the versioning decisions are made
 and in place, the user confirms the private repo holds the pushed
-branches, and the `0.0.1` release is planned with the user as a task
-in the plan.
+branches, and the release is planned with the user as a task in the
+plan.
 
-## Task 7 - Test Harness Isolation
+## Task 7 - Release v0.1.0-rc1
+The release of Milestone 1, the engineering workflow minimum: the release
+notes in `releases.md`, the version set, `development` merged into
+`staging` and tagged, each step at the user's direction.
+
+Done when `v0.1.0-rc1` is tagged on `staging` with its entry in
+`releases.md`, and the user has said whether it goes on to `master`.
+
+# Milestone 2
+
+Rules for every task in this milestone:
+- The skills of this milestone are `eng-forge` and `eng-extend`. What
+  each is to provide is under Skills in `need.md`.
+- The reference examples are in `.examples/`, which is not committed. A
+  skill takes from them only what still holds, rewritten for this
+  collection. Nothing committed copies them or says where they came from.
+- A new skill is added to `.claude-plugin/marketplace.json`, to the table
+  in its category's README and to the Skills table in the README, and has
+  at least one eval task under `evals/<skill>/`.
+- A run is named `<skill>-<task>__<harness>_<model>`, and its results go
+  in `evals/results/`, see `evals/README.md`.
+- A fault a test or a rig finds in a skill is fixed in the task that found
+  it, and the run that found it is made again.
+- Tests cost tokens. The runs and rigs in this milestone are limited to
+  Claude Code, Pi and Opencode with Opus 5.5, and Pi with a local Qwen
+  model on localhost, on a 3090 with 24GB. Which Qwen model is TBA.
+
+## Task 8 - Test Harness Isolation
 Make a run of an eval task isolated: it starts from a clean project and a
 clean harness set up, holding only the skills under test and the
 supporting skills, and nothing of the user's own harness configuration,
@@ -209,7 +233,7 @@ rules in isolation on a prepared project, with only the chosen skills
 installed, and a run by hand in it is shown to leave the user's own set
 up untouched.
 
-## Task 8 - Test Harness Automation
+## Task 9 - Test Harness Automation
 Run the eval tasks in the isolated set up without a person typing the
 prompts. Runs are selected by skill, task, harness and model, never all
 by default, and a task that needs hardware can be left out. Each
@@ -222,7 +246,7 @@ fail for each check into the results matrix, shown working for at least
 two harnesses and two models, and the eval tasks of the skills written in
 Tasks 4 and 5 have results in the matrix.
 
-## Task 9 - Rig Testing While Producing eng-forge
+## Task 10 - Rig Testing While Producing eng-forge
 Write the `eng-forge` skill with rigs: each harness and model of the
 milestone's rules makes its own attempt at the skill on a rig branch, and
 the user compares them and picks the one to merge. The skill is the
@@ -239,9 +263,9 @@ in the matrix, the README no longer says the skill is not written, the
 comparison of the rigs is recorded in `evals/results/`, and what the
 rigs showed about `eng-workflow` is fixed or carried forward.
 
-## Task 10 - Rig Testing While Producing eng-extend
+## Task 11 - Rig Testing While Producing eng-extend
 Write the `eng-extend` skill, in a new `extension` category, with
-rigs, as in Task 9. It holds what a new Engomagic skill needs to fit the
+rigs, as in Task 10. It holds what a new Engomagic skill needs to fit the
 collection, drawn from how the skills of this milestone were produced, so
 the skills of later milestones are produced with it.
 
@@ -250,7 +274,7 @@ is merged, `eng-extend` is installable, its eval task runs in the test
 harness with the results in the matrix, and the comparison of the rigs is
 recorded in `evals/results/`.
 
-## Task 11 - Organic Growth and Help
+## Task 12 - Organic Growth and Help
 Add two things to the workflow, so a project can start light and grow.
 
 Suggestions. At set triggers the workflow suggests the next step up, and
@@ -275,10 +299,10 @@ user's word and not repeated once declined, another shows help answering
 a question from the documentation, both run in the test harness with the
 results in the matrix, and the user documentation covers both.
 
-## Task 12 - Release v0.1.0-rc1
-The release of Milestone 1, the MVP: the release notes in `releases.md`,
-the version set, `development` merged into `staging` and tagged, each
-step at the user's direction.
+## Task 13 - Release v0.2.0-rc1
+The release of Milestone 2: the release notes in `releases.md`, the
+version set, `development` merged into `staging` and tagged, each step
+at the user's direction.
 
-Done when `v0.1.0-rc1` is tagged on `staging` with its entry in
+Done when `v0.2.0-rc1` is tagged on `staging` with its entry in
 `releases.md`, and the user has said whether it goes on to `master`.
