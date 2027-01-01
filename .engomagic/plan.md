@@ -20,7 +20,7 @@ in place. This is defined as the MVP for release.
 
 # Milestone 2 - Test Harness, Forge and Extend
 
-- Task 8: Milestone 2 Plan and Scope [/]
+- Task 8: Milestone 2 Plan and Scope [x]
 - Task 9: eng-workflow Fixes and Test Case Updates [ ]
 - Task 10: Test Harness Automation [ ]
 - Task 11: Test Harness Isolation [ ]

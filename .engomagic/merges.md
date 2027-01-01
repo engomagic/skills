@@ -1,6 +1,36 @@
 MERGES
 ======
 
+# Task 8: Milestone 2 Plan and Scope
+`task-8-milestone-2-plan-and-scope` into
+`milestone-2-test-harness-forge-extend`.
+
+Plans Milestone 2, Test Harness, Forge and Extend, with the user. No
+skill or eval is changed.
+
+## Added
+- Task 9, eng-workflow Fixes and Test Case Updates: what the first
+  release showed in the workflow, each fix with eval statements that
+  check it.
+- Task 14, Release v0.2.0-rc1, to `staging`, and Task 15, Release
+  v0.2.0, to `master`, as two tasks.
+
+## Changed
+- The test automation, Task 10, comes before the test isolation,
+  Task 11, which runs the automated command in the isolated set up.
+- The tasks that write `eng-forge` and `eng-extend`, Tasks 12 and 13,
+  have no rig testing.
+- The rules of Milestone 2: a new skill also has its page in the user
+  manual and its settings in the default settings block.
+- The notes carried forward are under the tasks that will do them.
+
+## Removed
+- The Organic Growth and Help task, noted under Not Yet Planned.
+
+## Known issues
+- `v0.1.0` is tagged on `master` with no `v0.1.0` entry in
+  `releases.md`. It is carried to Task 9.
+
 # Task 7: Release v0.1.0-rc1
 `release-task-7-v0.1.0-rc1` into `development`. The release of `v0.1.0-rc1`, see `releases.md`.
 
