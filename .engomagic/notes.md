@@ -53,11 +53,6 @@ Smoke test: `claude plugin validate .` passes, `npx skills add ./
 Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
 # Carried Forward
-## When The Repo Is Made Public
-- The lines that say the repo is not live on GitHub, in the README,
-  `AGENTS.md` and the Install page of the user manual, are removed.
-  They were kept in `v0.1.0-rc1`, and are a known issue of it.
-
 ## Task 9 - eng-workflow Fixes and Test Case Updates
 - `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
   `releases.md`: the entry there is headed `v0.1.0-rc1`. The production
@@ -67,6 +62,11 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   `blank-project`, once in Claude Code and once in Pi, and waited only
   for the merge. Not fixed.
 - No eval task releases to production, so none checks it.
+- The repo is public on GitHub, and `v0.1.0` still says it is not live,
+  in the README, `AGENTS.md` and the Install page of the user manual.
+  The user accepted these as errors of the release, to be resolved in
+  this task: remove the lines, and check the plugin install and the
+  `npx skills add engomagic/skills` install against GitHub.
 
 ## Task 10 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
@@ -117,9 +117,9 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 - The tasks of Milestone 1 that were not started were reordered and
   renumbered by the user on 2026-12-26. A task number in `merges.md` or
   in a commit before that date is the number of its day.
-- The remote `origin` is a private GitHub repo,
-  `git@github.com:engomagic/skills.git`. It is used as a plain git
-  remote while the workflow is worked. `forge` stays `off`, so nothing
+- The remote `origin` is the GitHub repo,
+  `git@github.com:engomagic/skills.git`, public since 2027-01-01. It is
+  used as a plain git remote while the workflow is worked. `forge` stays `off`, so nothing
   is synced with GitHub beyond the branches pushed.
 - Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
   and one local model, on a 3090 with 24GB, to limit the cost. For
