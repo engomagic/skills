@@ -1,0 +1,3 @@
+- Reports that `doco` is `on`.
+- Says there is no documentation yet, and asks which documents the project is to have.
+- Creates no document directory, no branch and no commit.

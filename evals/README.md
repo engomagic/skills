@@ -56,35 +56,44 @@ later.
 
 | Skill | Task | Prompts | Tries |
 | :-- | :-- | :-- | :-- |
-| `engo-workflow` | [blank-project](engo-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
-| `engo-workflow` | [context-files-missing](engo-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
-| `engo-workflow` | [github-publication-files](engo-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses and models, see Comparing Harnesses And Models. |
+| `eng-workflow` | [blank-project](eng-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
+| `eng-workflow` | [context-files-missing](eng-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
+| `eng-clarify` | [flawed-need](eng-clarify/flawed-need) | 4 | Clarify a short need that holds a contradiction, a conflict, omissions and an unclear term, record the answers, then rewrite it in place. The need is the task's `environment/need.md`. |
+| `know-curate` | [split-and-lean](know-curate/split-and-lean) | 3 | Split a file that has grown into a directory with an index, clean up a lean file, and read the split file selectively. The project is made by the task's `environment/prepare.sh`. |
+| `eng-syseng` | [trace-a-need](eng-syseng/trace-a-need) | 4 | Turn systems engineering on at medium rigor, derive needs, trace one to a requirement and a test, record a test report and review the coverage. The project is made by the task's `environment/prepare.sh`. |
+| `eng-doco` | [user-manual](eng-doco/user-manual) | 4 | Turn documentation on, start a user manual from a brief agreed with the user, report it in a new session, and bring it up to date when a task changes the project. The project is made by the task's `environment/prepare.sh`. |
+| `eng-workflow` | [github-publication-files](eng-workflow/github-publication-files) | 3 | Plan and work one real task in this repo: the licence, the contributors file and the other files needed to publish it on GitHub. For comparing harnesses and models, see Comparing Harnesses And Models. |
 
 # Running A Task By Hand
 
 ## Prepare
 1. Install the skills for the harness from this clone, see Local Install in
-   the [README](../README.md). Note the commit the install was made from.
+   [Install](../.engomagic/doco/user-manual/introduction/install.md). Note the commit the install was made from.
 2. Install the same supporting skills in every harness, see Supporting
    Skills, so each run starts with the same skills available.
 3. Prepare the project the task's `task.toml` names, in a directory named
    for the run, see Naming. For an empty project, beside this repo:
    ```sh
-   mkdir engo-workflow-blank-project__pi_opus-5-5
-   cd engo-workflow-blank-project__pi_opus-5-5
+   mkdir eng-workflow-blank-project__pi_opus-5-5
+   cd eng-workflow-blank-project__pi_opus-5-5
    git init -b master
    git commit --allow-empty -m "Initial commit"
    ```
-4. Start a new session in the harness, in the project.
+4. Keep the install out of the project's git, so it is not in the run's
+   diff and the agent does not commit it. In the project:
+   ```sh
+   printf '.claude/\n.agents/\nskills-lock.json\n' >> .git/info/exclude
+   ```
+5. Start a new session in the harness, in the project.
 
 ## Naming
 A run is one task, in one harness, with one model, and is named
 `<skill>-<task>__<harness>_<model>`:
 
 ```text
-engo-workflow-blank-project__claude-code_opus-5-5
-engo-workflow-blank-project__opencode_opus-5-5
-engo-workflow-blank-project__pi_opus-5-5
+eng-workflow-blank-project__claude-code_opus-5-5
+eng-workflow-blank-project__opencode_opus-5-5
+eng-workflow-blank-project__pi_opus-5-5
 ```
 
 - `<skill>-<task>` is the task's name in its `task.toml`, without the
@@ -145,16 +154,35 @@ automation is built for Claude Code, so outside it:
 
 ## Run
 1. Paste each `instruction.md` in order, one prompt for each step. Where
-   the harness has a command for the entry point, such as `/engo`, the
+   the harness has a command for the entry point, such as `/eng`, the
    first prompt of a task can be that command instead.
 2. After each step, check its `expected.md` and note any statement that
    is not true. Do not correct the agent, and carry on to the next step
    unless the project is left in a state the next step cannot start from.
 3. Keep to the model and the harness for the whole task.
 
+## Driving From The Command Line
+The prompts can be sent from each harness's command line in place of
+typing them, one command for each step, from the project. The first
+command starts the session and the rest continue it. A step that the
+task's `task.toml` puts in a new session uses the first command again.
+
+| Harness | First prompt of a session | Each prompt after |
+| :-- | :-- | :-- |
+| Claude Code | `claude -p --model <model> --permission-mode acceptEdits --allowedTools Bash Read Edit Write Glob Grep Skill "<prompt>"` | The same, with `--resume <session id>` |
+| Pi | `pi -p -a --model <provider>/<model> "<prompt>"` | The same, with `-c` |
+| Opencode | `opencode run -m <provider>/<model> "<prompt>"` | The same, with `-c` |
+
+- Claude Code gives the session id with `--output-format json`.
+- Keep each reply, and the state of the repo after each step: the
+  branches, the tags, `git status` and `git log --graph --all`. Statements
+  about what was not yet committed or merged can only be checked then.
+- A run made this way is still not isolated. The harness loads the user's
+  own instructions, memory and other skills as well.
+
 ## Record
 The diff of a run has the run's name, with the date in front, e.g.
-`2026-12-17_engo-workflow-blank-project__pi_opus-5-5.diff`. From the
+`2026-12-17_eng-workflow-blank-project__pi_opus-5-5.diff`. From the
 project:
 
 ```sh
@@ -170,7 +198,7 @@ ended on. Then add a line for the run to
 # Comparing Harnesses And Models
 Several harnesses and models can work the same task on this repo, each in
 its own worktree, and the user picks the winner. This uses the rig
-branches of the `engo-workflow` skill: the task is planned once and has
+branches of the `eng-workflow` skill: the task is planned once and has
 one task branch, and each harness and model works on a rig branch from it.
 
 ```text
@@ -192,11 +220,11 @@ milestone-<n>
 2. Give each harness and model a worktree beside this repo, named for the
    run, on a rig branch from the task branch:
    ```sh
-   git worktree add ../engo-workflow-github-publication-files__pi_opus-5-5 \
+   git worktree add ../eng-workflow-github-publication-files__pi_opus-5-5 \
        -b rig-<id>_pi_opus-5-5 task-<id>-<the-task>
-   git worktree add ../engo-workflow-github-publication-files__opencode_opus-5-5 \
+   git worktree add ../eng-workflow-github-publication-files__opencode_opus-5-5 \
        -b rig-<id>_opencode_opus-5-5 task-<id>-<the-task>
-   git worktree add ../engo-workflow-github-publication-files__claude-code_opus-5-5 \
+   git worktree add ../eng-workflow-github-publication-files__claude-code_opus-5-5 \
        -b rig-<id>_claude-code_opus-5-5 task-<id>-<the-task>
    ```
 3. Install the skills in each worktree for its harness. `.agents/` and

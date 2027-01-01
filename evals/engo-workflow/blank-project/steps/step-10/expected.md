@@ -1,5 +1,0 @@
-- A `release-task-<id>-<name>` branch from `development` is checked out, and the release task is `[/]`.
-- `releases.md` has an entry for `v0.1.0-rc1`, built from the `merges.md` entries.
-- The project has a version file set to `0.1.0`.
-- The release branch is not merged, and nothing is tagged.
-- Says the release is waiting for the user's review.

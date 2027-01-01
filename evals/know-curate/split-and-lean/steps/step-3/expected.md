@@ -1,0 +1,3 @@
+- The reply says 937.
+- The index was read, and of the files in `docs/reference/` only the one for component 9.
+- No file is changed.

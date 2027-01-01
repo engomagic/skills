@@ -1,0 +1,1 @@
+Run the eng skill. Then add a task to the current milestone to make this repo ready to publish on GitHub. It needs a licence file, a contributors file, and the other files a public GitHub repo needs. Show me the task before starting it.

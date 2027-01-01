@@ -1,1 +1,0 @@
-Milestone 1 is Workflow Skills Verified: the engo and engo-workflow skills are tried in Claude Code, Pi and Opencode, and corrected from what is found. It is completed by the release v0.1.0-rc1. Plan the first milestone.

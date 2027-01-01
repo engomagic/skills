@@ -2,7 +2,8 @@ Workflow Skills
 ===============
 
 Workflow skills define how an agent and a human work on a project across
-sessions. A workflow skill does three things:
+sessions. There is one for each type of workflow, such as engineering and
+operations. A workflow skill does three things:
 
 1. **Sets up file based context recording.** It creates and describes the
    files in the project that hold the context an agent needs between
@@ -17,8 +18,9 @@ sessions. A workflow skill does three things:
 
 | Skill | Description |
 | :-- | :-- |
-| [engo](engo/SKILL.md) | Entry point that starts the [engo-workflow](engo-workflow/SKILL.md) skill. |
-| [engo-workflow](engo-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
+| [eng](eng/SKILL.md) | Entry point that starts the [eng-workflow](eng-workflow/SKILL.md) skill. |
+| [eng-workflow](eng-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
+| [eng-clarify](eng-clarify/SKILL.md) | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
 
 # Adding A Workflow Skill
 

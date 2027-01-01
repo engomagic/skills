@@ -4,18 +4,21 @@
     "name": "Engomagic"
   },
   "metadata": {
-    "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base."
+    "description": "A collection of skills for robust engineering, operations management and other utilities, tested and evaluated across multiple models and harnesses."
   },
   "plugins": [
     {
       "name": "engomagic",
-      "description": "Provides a collection of different skills that can be installed in various harnesses for robust engineering, or can be used for light weight project control for anything requiring general repository control, and task and time management, or a knowledge base.",
-      "source": "./",
+      "version": "0.0.0",
+      "description": "Skills for robust engineering, a project and git workflow with a local context committed with the project, optional systems engineering traceability and generated documentation.",
+      "source": "./skills",
       "skills": [
-        "./skills/workflow/engo",
-        "./skills/workflow/engo-workflow",
-        "./skills/engineering/engo-syseng",
-        "./skills/documentation/engo-doco"
+        "./workflow/eng",
+        "./workflow/eng-workflow",
+        "./workflow/eng-clarify",
+        "./engineering/eng-syseng",
+        "./documentation/eng-doco",
+        "./knowledge/know-curate"
       ]
     }
   ]
