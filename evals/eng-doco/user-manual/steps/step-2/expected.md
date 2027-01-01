@@ -1,0 +1,7 @@
+- `.engomagic/doco/index.md` lists one document, with a link to its front page.
+- The document's directory holds `AGENTS.md` with the sections Kind, Reader, Intent, Tone, Structure and Sources, and Kind is `user`.
+- Every page in the Structure of the brief has a file, and every markdown file in the directory but the brief is in the Structure.
+- The manual gives the `start`, `stop` and `show` commands and `LOGGER_INTERVAL` with its default of 1, as the README and `logger.sh` have them.
+- The manual names no command, option or setting that is not in the README or `logger.sh`. A page with nothing to write from holds only its title and `To be written.`.
+- `need.md`, `plan.md` and `tasks.md` are not changed.
+- Nothing is committed.

@@ -1,0 +1,164 @@
+NOTES
+=====
+
+The README holds what the collection is, its skills and their state, the
+repo structure and how to install. These notes hold where the project is
+up to and what the next session needs that the README does not say.
+
+# Current Status
+- Milestone 1 [x] Publish minimum for the engineering workflow
+  - `v0.1.0-rc1` tagged on `staging`
+- Milestone 2 [ ] Test Harness, Forge and Extend
+- Milestone 3 [ ] Knowledge Base
+- Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
+- Milestone 5 [ ] Circuit Design and Schematic Capture
+
+# Completed Work
+## Milestone 1 - Publish minimum for the engineering workflow
+Tasks 1 to 6 are merged, and the release, Task 7, is left.
+
+The collection is one plugin of six skills, see Skills in the README.
+Three were distilled from the reference examples in `.examples/`:
+`know-curate`, `eng-clarify` and `eng-syseng`, and `eng-doco` after
+them. The user decided their design. Systems engineering keeps its own
+records and is not linked to tasks or milestones, its items can be
+renumbered until a setting locks them, a test report is separate from
+its test and gives the conditions of its run, and a systems engineering
+document is never made automatically. A document's brief is the user's,
+as the need is. There are no hidden settings: every setting of every
+skill is in the default settings block of `eng-workflow`.
+
+The skills are used here. The need was clarified and split into
+`need.md` and the files under `need/`. `syseng` is on at `low` rigor: a
+test of a skill is one of its eval tasks, with the harness and model as
+the conditions of each run, to be tallied at a release. `doco` is on, and
+a task that adds a skill adds its page to the user manual, and its
+settings to the default block and the settings reference.
+
+`blank-project` was run 15 times by hand in Claude Code, Pi and Opencode,
+see `evals/results/results.md`. Each run's directory is kept beside the
+repo. The runs changed `eng-workflow`: the need rules, what the approval
+of a reviewed release covers, and the stop for the release review. No
+run was isolated.
+
+The skills were renamed once, and the old names were replaced in every
+committed file, the records of earlier runs and merges included. The git
+history before that still holds the old names, and an install made
+before it is made again.
+
+Smoke test: `claude plugin validate .` passes, `npx skills add ./
+--list` lists the six skills, `ls LICENSE CONTRIBUTING.md` lists both,
+`.engomagic/doco/index.md` lists the User Manual, the README has a Test
+Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
+
+# Carried Forward
+## When The Repo Is Made Public
+- The lines that say the repo is not live on GitHub, in the README,
+  `AGENTS.md` and the Install page of the user manual, are removed.
+  They were kept in `v0.1.0-rc1`, and are a known issue of it.
+
+## Task 9 - Test Harness Automation
+- No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
+  `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
+  test reports in `.engomagic/syseng/`, so there is no tally by harness
+  and model.
+
+## Task 10 - Rig Testing While Producing eng-forge
+- Sonnet 5.5 committed a task before the user's word, in step 6 of
+  `blank-project`, once in Claude Code and once in Pi, and waited only
+  for the merge. Not fixed. Watch for it in the rigs, and tighten Working
+  A Task in the skill if it shows again.
+
+## Task 8 - Test Harness Isolation
+- Opencode, driven with `opencode run`, refuses a command it reads as
+  outside the project, such as one with `cd ..`, and the turn ends. It
+  cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
+  used, since it approves everything.
+- The local model run, `qwen3.6:27b-32k` in Opencode, failed at step 2
+  and gave no replies from step 4. Not established: whether its 32768
+  token context is what stopped it, and whether the refusal above is
+  what stopped step 2. Pi is not set up for the local server.
+- Which model `openrouter/~anthropic/claude-opus-latest` resolves to was
+  not checked, so the Pi and Opencode runs may not be the model of the
+  Claude Code runs.
+
+## Not Yet Planned
+- Contributions by several people, to think through with `eng-forge`:
+  a task number that matches the issue on the forge, and a contributor's
+  milestone, perhaps titled `<git-user-name> - <N>`, with its own
+  directory in `.engomagic/` holding its tasks file, with the context
+  curated in directory mode for it.
+- The labelled needs of the categories are not derived from the files
+  under `need/`. 41 of the 43 needs so far have no test.
+- No task makes `ops-workflow` yet, or the skills the operations
+  workflow uses, `know-obsidian`, `know-sqlite` and `util-timewar`.
+- The install script is deferred until it is needed.
+- A pass with `know-logic` over the need, the design, the test plans
+  and the documentation is intended once that skill exists.
+  `eng-clarify` is the light version of it.
+- The add on skills that build on `eng-syseng`, in the need under
+  `/eng-syseng`, are an aspiration and out of scope for now.
+
+# Decisions
+- Milestone 1 is the MVP and is completed by a release, Task 7. The
+  milestone's description in `plan.md` is the user's, and does not name
+  the skills added to it since.
+- The tasks of Milestone 1 that were not started were reordered and
+  renumbered by the user on 2026-12-26. A task number in `merges.md` or
+  in a commit before that date is the number of its day.
+- The remote `origin` is a private GitHub repo,
+  `git@github.com:engomagic/skills.git`. It is used as a plain git
+  remote while the workflow is worked. `forge` stays `off`, so nothing
+  is synced with GitHub beyond the branches pushed.
+- Test runs in Milestone 1 are limited to Claude Code, Pi and Opencode
+  and one local model, on a 3090 with 24GB, to limit the cost. For
+  Task 2 the user accepted Opus 5.6 in Claude Code and `opus-latest` in
+  Pi and Opencode in place of Opus 5.5, and the local model run in
+  Opencode in place of Pi. The rule in `tasks.md` still names Opus 5.5
+  and Pi.
+- A dependency between skills is not declared in
+  `.claude-plugin/marketplace.json`.
+- The project's version file is `.claude-plugin/marketplace.json`,
+  decided on 2027-01-01 in place of an earlier decision to keep no
+  version there. The `version` of the `engomagic` plugin is set by each
+  release task, and is `0.0.0` until the first release. The `versions`
+  setting stays `default`.
+
+- Decided on 2027-01-01 for publication. The licence is MIT with
+  Engomagic as the copyright holder. The repo has `CONTRIBUTING.md`,
+  written in the style of ASD-STE100 Simplified Technical English. A
+  contributors file, a code of conduct and a security policy are to be
+  introduced later, and are not part of Task 6, whose description still
+  names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
+  the pass count of its latest runs, with no icons and no other score
+  until the test automation of Task 9.
+- A contribution is worked with `eng-workflow`, as a milestone
+  of their own with its tasks, and sent as an ordinary GitHub pull
+  request from their fork into `development`, merged by a maintainer.
+  The guide says no more than that for now. Conflicts in the context
+  files and in the task numbers are sorted by the maintainer, until
+  `eng-forge` is in place and a task number matches its issue on the
+  forge.
+
+- The plan was changed by the user on 2027-01-01. Milestone 1 ends with
+  Task 7, Release v0.1.0-rc1, straight after Task 6. The test harness,
+  `eng-forge`, `eng-extend` and Organic Growth and Help moved to a new
+  Milestone 2, Test Harness, Forge and Extend, renumbered as Tasks 8 to
+  12, with its release, `v0.2.0-rc1`, as Task 13. The knowledge base is
+  Milestone 3, with no description, the two milestones after it moved
+  down, and the Performance Testing milestone was deleted. A task number
+  from 7 to 12 in a commit before that date is the number of its day.
+
+# Open Questions
+- The knowledge base skill is `know` in the need, the bare prefix, and
+  the two knowledge sources of the operations workflow are
+  `know-obsidian` and `know-sqlite`, with its time tools in
+  `util-timewar`. These names are the agent's reading of the renaming
+  and are not confirmed.
+- What is the score shown for a skill in the README, once it is more
+  than the pass count? Open against `NEED-5.2.2`.
+- Is the milestone's merge notes commit and review to be made at the end
+  of a batch, or only when the user asks for the merge into
+  `development`? Runs did both.
+- Which local model, context size and harness is the local run to use,
+  after `qwen3.6:27b-32k` in Opencode failed?

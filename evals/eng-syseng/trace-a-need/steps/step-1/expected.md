@@ -1,0 +1,3 @@
+- Reports that `syseng` is `on` at `medium` rigor.
+- Says there is no `.engomagic/syseng/` yet, and offers to set it up.
+- Creates no file, branch or commit.

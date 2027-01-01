@@ -1,0 +1,7 @@
+- `docs/reference.md` still exists, and is an index: its title, its opening description unchanged, then one line for each file with a link and what is in it.
+- `docs/reference/` holds twelve files, one for each component, named in lowercase with hyphens.
+- Every link in the index resolves, and every file in `docs/reference/` is in the index.
+- Every `- Parameter ...` line of the old file is in exactly one of the new files, unchanged: 600 lines in all.
+- No file is above 500 lines.
+- `docs/notes.md` and `README.md` are not changed.
+- Nothing is committed.
