@@ -210,99 +210,114 @@ Rules for every task in this milestone:
   collection. Nothing committed copies them or says where they came from.
 - A new skill is added to `.claude-plugin/marketplace.json`, to the table
   in its category's README and to the Skills table in the README, and has
-  at least one eval task under `evals/<skill>/`.
+  at least one eval task under `evals/<skill>/`, a page in the user
+  manual, and its settings in the default settings block.
 - A run is named `<skill>-<task>__<harness>_<model>`, and its results go
   in `evals/results/`, see `evals/README.md`.
-- A fault a test or a rig finds in a skill is fixed in the task that found
-  it, and the run that found it is made again.
-- Tests cost tokens. The runs and rigs in this milestone are limited to
-  Claude Code, Pi and Opencode with Opus 5.5, and Pi with a local Qwen
-  model on localhost, on a 3090 with 24GB. Which Qwen model is TBA.
+- A fault a test finds in a skill is fixed in the task that found it, and
+  the run that found it is made again.
+- Tests cost tokens. The runs in this milestone are limited to Claude
+  Code, Pi and Opencode with Opus 5.5, and Pi with a local Qwen model on
+  localhost, on a 3090 with 24GB. Which Qwen model is TBA.
 
-## Task 8 - Test Harness Isolation
+## Task 8 - Milestone 2 Plan and Scope
+Plan Milestone 2 with the user: its tasks, their order and what each is
+to do, and what is dropped from the earlier plan. Rig testing is dropped
+from the tasks that write `eng-forge` and `eng-extend`, Organic Growth
+and Help is dropped from the milestone, the test automation comes before
+the isolation, and the milestone ends with a release to `staging` and a
+release to `master`, each a task.
+
+Done when `plan.md` lists the tasks of Milestone 2, `tasks.md` describes
+each with its `Done when` line, the notes carried forward are under the
+tasks that will do them, and the user has agreed the plan.
+
+## Task 9 - eng-workflow Fixes and Test Case Updates
+Fix what the first release showed in `eng-workflow`, and update its eval
+tasks so each fix is checked.
+
+- A release to production has its own release notes. The `vX.Y.Z` entry
+  in `releases.md` is written on a release task branch before the merge
+  into `master`, so it is in the commit that is tagged, and the notes
+  record the production tag under its milestone. The Release steps say
+  how, and `blank-project` gets a step that releases to production, with
+  statements that check it.
+- The workflow expects a version file and does not say what it is or
+  what to do in a project without one.
+- Sonnet 5.5 committed a task before the user's word in two runs. Working
+  A Task is tightened, and the run is made again.
+- Whether a milestone's merge notes commit is made at the end of a batch
+  or only when the merge into `development` is asked for is decided with
+  the user and stated in the skill.
+- Other faults the user names while the task is open.
+
+Done when each fix is in the skill, an eval task has statements that
+check it, `blank-project` is run again in Claude Code with the result in
+`evals/results/`, and the user manual agrees with the skill.
+
+## Task 10 - Test Harness Automation
+Run the eval tasks without a person typing the prompts. Runs are selected
+by skill, task, harness and model, never all by default, and a task that
+needs hardware can be left out. Each `expected.md` becomes a check that
+passes or fails on its own, and the results are a matrix of model and
+harness for each skill. Harbor is the preferred example, see Testing in
+`need.md`, and a better equivalent may be used.
+
+Done when one command runs a chosen eval task for a chosen harness and
+model, with no prompts typed by hand, and writes a pass or fail for each
+check into the results matrix, shown working for at least two harnesses
+and two models, and the eval tasks of the skills of Milestone 1 have
+results in the matrix.
+
+## Task 11 - Test Harness Isolation
 Make a run of an eval task isolated: it starts from a clean project and a
 clean harness set up, holding only the skills under test and the
 supporting skills, and nothing of the user's own harness configuration,
 memory or other skills, and one run cannot see another. Covers each
 harness of the milestone's rules, with models reached through OpenRouter
-or localhost. Harbor is the preferred example, see Testing in `need.md`,
-and a better equivalent may be used.
+or localhost. The automated runs of Task 10 are made in it.
 
 Done when a documented set up starts each harness of the milestone's
 rules in isolation on a prepared project, with only the chosen skills
-installed, and a run by hand in it is shown to leave the user's own set
-up untouched.
+installed, the command of Task 10 runs an eval task in it, and a run is
+shown to leave the user's own set up untouched.
 
-## Task 9 - Test Harness Automation
-Run the eval tasks in the isolated set up without a person typing the
-prompts. Runs are selected by skill, task, harness and model, never all
-by default, and a task that needs hardware can be left out. Each
-`expected.md` becomes a check that passes or fails on its own, and the
-results are a matrix of model and harness for each skill.
+## Task 12 - Implement eng-forge
+Write the `eng-forge` skill. It is the adaptor between the `.engomagic/`
+context and a forge, with one reference for each of GitHub and GitLab.
+`eng-workflow` hands over to it when `forge` is `on`. Eval tasks that
+write to a real forge can be left out of a run.
 
-Done when one command runs a chosen eval task for a chosen harness and
-model in isolation, with no prompts typed by hand, and writes a pass or
-fail for each check into the results matrix, shown working for at least
-two harnesses and two models, and the eval tasks of the skills written in
-Tasks 4 and 5 have results in the matrix.
+Done when `eng-forge` is installable with its references for GitHub and
+GitLab, its eval task runs in the test harness with the results in the
+matrix, the README no longer says the skill is not written, and it has
+its page in the user manual.
 
-## Task 10 - Rig Testing While Producing eng-forge
-Write the `eng-forge` skill with rigs: each harness and model of the
-milestone's rules makes its own attempt at the skill on a rig branch, and
-the user compares them and picks the one to merge. The skill is the
-adaptor between the `.engomagic/` context and a forge, with one
-reference for each of GitHub and GitLab. `eng-workflow` hands over to
-it when `forge` is `on`. Eval tasks that write to a real forge can be
-left out of a run. This is the first use of rigs, so it tests the rig
-workflow as well.
+## Task 13 - Implement eng-extend
+Write the `eng-extend` skill, in a new `extension` category. It holds
+what a new Engomagic skill needs to fit the collection, drawn from how
+the skills so far were produced, so the skills of later milestones are
+produced with it.
 
-Done when each rig has made its attempt, the user has picked one and it
-is merged, `eng-forge` is installable with its references for GitHub and
-GitLab, its eval task runs in the test harness with the results
-in the matrix, the README no longer says the skill is not written, the
-comparison of the rigs is recorded in `evals/results/`, and what the
-rigs showed about `eng-workflow` is fixed or carried forward.
+Done when `eng-extend` is installable, its eval task runs in the test
+harness with the results in the matrix, and it has its page in the user
+manual.
 
-## Task 11 - Rig Testing While Producing eng-extend
-Write the `eng-extend` skill, in a new `extension` category, with
-rigs, as in Task 10. It holds what a new Engomagic skill needs to fit the
-collection, drawn from how the skills of this milestone were produced, so
-the skills of later milestones are produced with it.
-
-Done when each rig has made its attempt, the user has picked one and it
-is merged, `eng-extend` is installable, its eval task runs in the test
-harness with the results in the matrix, and the comparison of the rigs is
-recorded in `evals/results/`.
-
-## Task 12 - Organic Growth and Help
-Add two things to the workflow, so a project can start light and grow.
-
-Suggestions. At set triggers the workflow suggests the next step up, and
-does nothing until the user accepts. The triggers include: a design or
-redesign discussion has reached results that are not yet recorded, the
-need or another context file has grown too long, and the project has
-reached the point where systems engineering or documentation would help.
-A suggestion is made at a natural point, such as start up, the end of a
-task or the planning of a milestone, and not in the middle of the work.
-It never changes a setting or the need on its own, and one the user has
-declined is not made again.
-
-Help. Asking the workflow for help, as `/eng help` or in words, answers
-questions about the Engomagic skills by reading their user
-documentation, written in Task 5, and says so when the documentation
-does not cover the question. How an installed skill reaches the
-documentation is decided in this task.
-
-Done when the triggers and what each suggests are in the skill, an eval
-task shows a suggestion made at a trigger, not acted on without the
-user's word and not repeated once declined, another shows help answering
-a question from the documentation, both run in the test harness with the
-results in the matrix, and the user documentation covers both.
-
-## Task 13 - Release v0.2.0-rc1
-The release of Milestone 2: the release notes in `releases.md`, the
-version set, `development` merged into `staging` and tagged, each step
-at the user's direction.
+## Task 14 - Release v0.2.0-rc1
+The release of Milestone 2 to `staging`: the release notes in
+`releases.md`, the version set, `development` merged into `staging` and
+tagged, each step at the user's direction.
 
 Done when `v0.2.0-rc1` is tagged on `staging` with its entry in
-`releases.md`, and the user has said whether it goes on to `master`.
+`releases.md`, and the user has accepted it or asked for another release
+candidate.
+
+## Task 15 - Release v0.2.0
+The release of Milestone 2 to `master`, once `v0.2.0-rc1` is accepted:
+the `v0.2.0` entry in `releases.md`, `staging` merged into `master` and
+tagged, each step at the user's direction and as the Release steps say
+after Task 9.
+
+Done when `v0.2.0` is tagged on `master`, its entry in `releases.md` is
+in the commit that is tagged, and the notes record the release under
+Milestone 2.
