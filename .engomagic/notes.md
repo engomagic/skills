@@ -6,7 +6,8 @@ repo structure and how to install. These notes hold where the project is
 up to and what the next session needs that the README does not say.
 
 # Current Status
-- Milestone 1 [/] Publish minimum for the engineering workflow
+- Milestone 1 [x] Publish minimum for the engineering workflow
+  - `v0.1.0-rc1` tagged on `staging`
 - Milestone 2 [ ] Test Harness, Forge and Extend
 - Milestone 3 [ ] Knowledge Base
 - Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded

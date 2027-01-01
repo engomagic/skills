@@ -1,6 +1,9 @@
 MERGES
 ======
 
+# Task 7: Release v0.1.0-rc1
+`release-task-7-v0.1.0-rc1` into `development`. The release of `v0.1.0-rc1`, see `releases.md`.
+
 # Milestone 1: Publish minimum for the engineering workflow
 `milestone-1` into `development`.
 
