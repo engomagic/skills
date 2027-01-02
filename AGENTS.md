@@ -9,6 +9,14 @@ and other utilities.
 The test methodology has yet to be implemented but it is intended to be tested
 across multiple harnesses and models.
 
+The evals in `evals/` are the tests of the skills. They are summarised in
+the tests and the test reports of the systems engineering records,
+`.engomagic/syseng/tests.md` and `.engomagic/syseng/test-reports.md`: a
+test names the eval tasks that show each need, and a report summarises
+their runs. When an eval task is added, changed or run, bring both up to
+date. The prompts, the expected statements and the log of runs stay in
+`evals/` and are not copied.
+
 The repo is public on GitHub as `engomagic/skills`. To try a change to a
 skill before it is released, install from a local copy of this repo, see
 Local Install in `.engomagic/doco/user-manual/introduction/install.md`.

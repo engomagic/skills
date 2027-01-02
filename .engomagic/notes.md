@@ -68,6 +68,8 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   made again.
 
 ## Task 14 - Release v0.2.0-rc1
+- A review of the documentation, and the changes that come from it, are
+  part of this release task.
 - `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
   `releases.md`: the entry there is headed `v0.1.0-rc1`. The entry is
   written in this release task, saying it was written after the tag, and
@@ -105,8 +107,11 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   directory in `.engomagic/` holding its tasks file, with the context
   curated in directory mode for it.
 - The labelled needs of the categories are not derived from the files
-  under `need/`. The labelled needs are `NEED-1` Framework only, for
-  `need.md`, with one test, `TEST-1`, and a report for each section.
+  under `need/` for the skills that are not made or planned yet: each
+  is named at the end of its group in `syseng/needs.md`. `NEED-1` is
+  for `need.md` and `NEED-2` to `NEED-7` for the categories, each with
+  one test. Most of the tests of the skills are SKIPPED: their eval
+  tasks are not run.
 - No task makes `ops-workflow` yet, or the skills the operations
   workflow uses, `know-obsidian`, `know-sqlite` and `util-timewar`.
 - The install script is deferred until it is needed.
