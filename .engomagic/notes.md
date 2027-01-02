@@ -74,6 +74,10 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   the tag is not moved.
 
 ## Task 10 - Test Harness Automation
+- `npx skills add --list` gives the skills in the order of the category
+  directories, not the order of the Skills table in the README. It is
+  the one FAIL of `TEST-1.2`, and is to be addressed next. Which task
+  does it is not decided.
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
   `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
@@ -105,7 +109,8 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   directory in `.engomagic/` holding its tasks file, with the context
   curated in directory mode for it.
 - The labelled needs of the categories are not derived from the files
-  under `need/`. 41 of the 43 needs so far have no test.
+  under `need/`. The labelled needs are `NEED-1` Framework only, for
+  `need.md`, with one test, `TEST-1`, and a report for each section.
 - No task makes `ops-workflow` yet, or the skills the operations
   workflow uses, `know-obsidian`, `know-sqlite` and `util-timewar`.
 - The install script is deferred until it is needed.
@@ -176,7 +181,7 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   `util-timewar`. These names are the agent's reading of the renaming
   and are not confirmed.
 - What is the score shown for a skill in the README, once it is more
-  than the pass count? Open against `NEED-5.2.2`.
+  than the pass count?
 - Is the milestone's merge notes commit and review to be made at the end
   of a batch, or only when the user asks for the merge into
   `development`? Runs did both.
