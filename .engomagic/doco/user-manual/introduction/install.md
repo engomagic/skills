@@ -4,10 +4,6 @@ Install
 Every way of installing the skills, for each harness, and where the
 skills are put.
 
-This repo is not live on GitHub yet. Until it is, the commands that name
-`engomagic/skills` do not work: install from a local copy, see
-[Local Install](#local-install).
-
 There are two ways to install:
 
 - **Claude Code plugin.** Installs every skill. Skills are namespaced by
@@ -183,7 +179,8 @@ Where the skills CLI puts a skill, as `<location>/<name>/`:
 # Local Install
 
 Both ways of installing work from a clone of this repo on the local
-system, with no GitHub remote needed.
+system, with no GitHub remote needed. Use it to try a change to a skill
+before it is released.
 
 ```sh
 git clone https://github.com/engomagic/skills.git
