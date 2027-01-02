@@ -58,10 +58,13 @@ diff, are in [evals/results/results.md](evals/results/results.md).
 
 | Skill | Task | Model | <img src="https://cdn.simpleicons.org/claudecode" height="16" alt=""> Claude Code | <img src="https://cdn.simpleicons.org/pi/808080" height="16" alt=""> Pi | <img src="https://cdn.simpleicons.org/opencode/808080" height="16" alt=""> Opencode |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `eng-workflow` | blank-project | Opus 5.6 | 62/62 | | |
+| `eng-workflow` | blank-project | Opus 5.6 | 74/75 | | |
 | `eng-workflow` | blank-project | Opus, latest | | 62/62 | 62/62 |
 | `eng-workflow` | blank-project | Sonnet 5.5 | 62/62 | 61/62 | 56/62 |
 | `eng-workflow` | blank-project | Qwen 3.6 27b, local | | | Failed at step 2 |
+
+A result out of 75 is of the task as it is now, with the release to
+production. A result out of 62 is of the task before that.
 
 The other skills have eval tasks and have not been run in a harness yet.
 

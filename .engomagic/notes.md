@@ -54,11 +54,13 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
 # Carried Forward
 ## Task 9 - eng-workflow Fixes and Test Case Updates
-- In the skills and not yet run in a harness: the Summarise step of
-  `eng-clarify`, checked by step 2 of `flawed-need`, and the release to
-  production as a release task with its own `vX.Y.Z` entry, checked by
-  steps 12 and 13 of `blank-project`. `blank-project` is to be run again
-  in Claude Code, and `flawed-need` has never been run.
+- `blank-project` was run again in Claude Code with Opus 5.6, 74/75.
+  The release to production passed. Not true, in step 9: on "Merge it
+  into development" the reply did not give the milestone's entry or the
+  smoke tests. Milestone Review now says they are given also when the
+  merge is asked for outright. The run is not made again yet.
+- The Summarise step of `eng-clarify` is checked by step 2 of
+  `flawed-need`, which has never been run.
 - The "not live" lines are removed. `npx skills add engomagic/skills
   --list` lists the skills from GitHub. The plugin install from GitHub
   is not checked.

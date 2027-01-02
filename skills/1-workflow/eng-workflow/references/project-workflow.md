@@ -216,6 +216,12 @@ Then tell the user it is ready, and give them what they need to decide:
   carried forward.
 - How to see it, see Merge in [git-workflow.md](git-workflow.md).
 
+When the user asks for the merge outright, such as "merge it into
+`development`", that is the approval and the merge goes ahead. The
+review is still given: the reply that reports the merge shows the
+milestone's entry, the smoke tests and anything not done, and does not
+only say where they are.
+
 Merge only with the user's approval. This is the point a forge is expected
 to be used: when `forge` is `on`, the `eng-forge` skill opens the merge
 request there, and the forge's own merge rules are the guard rails for the

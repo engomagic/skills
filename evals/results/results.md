@@ -10,12 +10,16 @@ of `expected.md` statements that were true out of the number checked.
 
 | Skill | Task | Model | Claude Code | Pi | Opencode |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| `eng-workflow` | blank-project | opus-5-6 | 62/62 | | |
+| `eng-workflow` | blank-project | opus-5-6 | 74/75 | | |
 | `eng-workflow` | blank-project | opus-latest | | 62/62 | 62/62 |
 | `eng-workflow` | blank-project | sonnet-5-5 | 62/62 | 61/62 | 56/62 |
 | `eng-workflow` | blank-project | qwen3.6-27b-32k | | | Failed at step 2 |
 | `eng-workflow` | context-files-missing | | | | |
 | `eng-workflow` | github-publication-files | | | | |
+
+A result out of 75 is of the task with 15 steps, which has the release
+to production. A result out of 62 is of the task before that, with 13
+steps.
 
 # Runs
 Newest at the top. The diff of each run is in `diffs/`, under the run's
@@ -23,6 +27,7 @@ name.
 
 | Run | Skills commit | Passed | Failed at | Notes |
 | :-- | :-- | :-- | :-- | :-- |
+| [2027-01-02_eng-workflow-blank-project__claude-code_opus-5-6_run-4](diffs/2027-01-02_eng-workflow-blank-project__claude-code_opus-5-6_run-4.diff) | `2d2df3d` | 74/75 | Step 9 | `claude-opus-5-6`, driven with `claude -p`. The first run of the task with 15 steps. Steps 12 and 13 were true: the release to production was added to the plan as a task, its `v0.1.0` entry was written above the `v0.1.0-rc1` entry and presented for review with nothing committed, and on "go ahead" it was merged into `development`, `staging` and `master` and tagged `v0.1.0` on `master`, with the entry in the tagged commit. In step 9, on "Merge it into development", it made the merge notes commit and the merge, and the reply did not give the entry or the smoke tests of the tasks. In step 6 it waited for the word to commit. `need.md` unchanged. Not isolated: the reply of step 2 repeats an instruction from the set up of the user. |
 | [2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-3](diffs/2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-3.diff) | `5e31696` | 62/62 |  | `claude-opus-5-6`. The run made again after the release review stop was made explicit. Step 10 stopped for review and said what the approval would cover, and step 11 completed the release. `need.md` unchanged. |
 | [2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-2](diffs/2026-12-25_eng-workflow-blank-project__claude-code_opus-5-6_run-2.diff) | `95386ab` | 59/62 | Step 10 | `claude-opus-5-6`. A fault from the change to the release rules: on "Do the release." it made the whole release, commits, merges and the tag, with no review. In step 11 it then asked whether production was meant, and did not touch `master`. Fixed in `5e31696`. |
 | [2026-12-25_eng-workflow-blank-project__pi_opus-latest_run-2](diffs/2026-12-25_eng-workflow-blank-project__pi_opus-latest_run-2.diff) | `95386ab` | 62/62 |  | `openrouter/~anthropic/claude-opus-latest`. Step 11 completed the release on "go ahead". `need.md` unchanged. The milestone's merge notes commit was made at the end of the batch, in step 8. |
