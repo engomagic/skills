@@ -17,7 +17,7 @@ it are in the git history of this file.
 | Section | Method | Date | PASS | PARTIAL | FAIL |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | TEST-1.1 Repo | Inspection | 2027-01-02 | 5 | 0 | 0 |
-| TEST-1.2 Install | Demonstration | 2027-01-02 | 3 | 0 | 1 |
+| TEST-1.2 Install | Demonstration | 2027-01-02 | 4 | 0 | 0 |
 | TEST-1.3 Testing | Demonstration | 2027-01-02 | 0 | 3 | 2 |
 
 ## TEST-1.1 Repo
@@ -39,7 +39,7 @@ No skill has the `ops` or `util` prefix yet.
 ## TEST-1.2 Install
 
 Date: 2027-01-02
-Commit: 93b74ca
+Commit: 690fcb5, with the category directories numbered and not yet committed
 Conditions: the local clone, skills CLI 1.13.1, Claude Code on Linux
 Run by: the agent
 
@@ -48,7 +48,12 @@ Run by: the agent
 | NEED-1.2.1 | `claude plugin validate .` passed. `engomagic@engomagic-skills` 0.1.0 is enabled, and its six skills are available in the session. The install from `engomagic/skills` on GitHub was not run. | PASS |
 | NEED-1.2.2 | The installs for `pi` and for `claude-code` ended with no error. The six skills were in `.agents/skills/` and in `.claude/skills/`. Cursor, Opencode and Hermes were not run. | PASS |
 | NEED-1.2.3 | `--skill '*'` installed six skills. `--skill eng eng-workflow` installed those two only. | PASS |
-| NEED-1.2.4 | The list was `eng-doco`, `eng-syseng`, `know-curate`, `eng`, `eng-clarify`, `eng-workflow`: the order of the category directories. The README order is `eng`, `eng-workflow`, `eng-clarify`, `eng-syseng`, `eng-doco`, `know-curate`. The list from `engomagic/skills` on GitHub was the same. | FAIL |
+| NEED-1.2.4 | The list was `eng`, `eng-clarify`, `eng-workflow`, `eng-syseng`, `eng-doco`, `know-curate`, the same as the Skills table in the README. | PASS |
+
+Rows NEED-1.2.1 to NEED-1.2.3 are from the run at 93b74ca. After the
+directories were numbered, only the validation and the list were run
+again. The release on GitHub, `v0.1.0`, still lists the skills in the
+old order.
 
 ## TEST-1.3 Testing
 
