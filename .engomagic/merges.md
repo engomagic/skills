@@ -1,6 +1,9 @@
 MERGES
 ======
 
+# Task 10: Release v0.1.1-rc1 and v0.1.1
+`release-task-10-v0.1.1` into `development`, two times. The release of `v0.1.1-rc1`, then the release of `v0.1.1` to `master`, see `releases.md`.
+
 # Milestone 2: Test Harness, Forge and Extend
 `milestone-2-test-harness-forge-extend` into `development`.
 
