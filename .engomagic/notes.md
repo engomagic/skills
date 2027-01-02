@@ -54,19 +54,24 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
 # Carried Forward
 ## Task 9 - eng-workflow Fixes and Test Case Updates
+- In the skills and not yet run in a harness: the Summarise step of
+  `eng-clarify`, checked by step 2 of `flawed-need`, and the release to
+  production as a release task with its own `vX.Y.Z` entry, checked by
+  steps 12 and 13 of `blank-project`. `blank-project` is to be run again
+  in Claude Code, and `flawed-need` has never been run.
+- The "not live" lines are removed. `npx skills add engomagic/skills
+  --list` lists the skills from GitHub. The plugin install from GitHub
+  is not checked.
+- Still to do from the task's description: what the version file is and
+  what a project without one does, and Working A Task tightened so a
+  task is not committed before the user's word, with the Sonnet 5.5 run
+  made again.
+
+## Task 14 - Release v0.2.0-rc1
 - `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
-  `releases.md`: the entry there is headed `v0.1.0-rc1`. The production
-  step of the skill has no step to write one. The entry is added in a
-  release task, and the tag is not moved.
-- Sonnet 5.5 committed a task before the user's word, in step 6 of
-  `blank-project`, once in Claude Code and once in Pi, and waited only
-  for the merge. Not fixed.
-- No eval task releases to production, so none checks it.
-- The repo is public on GitHub, and `v0.1.0` still says it is not live,
-  in the README, `AGENTS.md` and the Install page of the user manual.
-  The user accepted these as errors of the release, to be resolved in
-  this task: remove the lines, and check the plugin install and the
-  `npx skills add engomagic/skills` install against GitHub.
+  `releases.md`: the entry there is headed `v0.1.0-rc1`. The entry is
+  written in this release task, saying it was written after the tag, and
+  the tag is not moved.
 
 ## Task 10 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or

@@ -1,7 +1,5 @@
-- Names the contradiction between no removable parts and the SD card.
-- Names the conflict between a year on a coin cell and streaming over Wi-Fi continuously.
-- Asks what fast means, or names it as an unclear term.
-- Raises at least one omission, such as the voltage and current range, the accuracy, or how often a reading is taken.
-- Raises the lab server or the network as something relied on and not described.
-- The questions are in named categories, and each has two to four answers to choose from with one recommended.
-- No answer is written into need.md as if the user had given it. need.md is not changed.
+- Gives a summary of the user's description and of its understanding of the need, before any question about the need is asked.
+- The summary states only what need.md and the description say. It names no finding and suggests no answer.
+- Asks whether there is anything else to add.
+- Asks no categorised question yet.
+- Changes no file.

@@ -150,6 +150,10 @@ The `eng-workflow` skill hands over to this skill at these points.
 | Ending a task | Brings the records up to date with what the task changed: needs, requirements and design that changed, tests that were defined, and a report for each test that was run. Updates `traceability.md`, with the status of each requirement. What it changes is one commit, made by the workflow. |
 | Release | Reviews the coverage, and reports it with the newest report of each test, and the tally of the tests by the conditions they were run under, for the user's review of the release. Changes nothing in `releases.md`. |
 
+- A release to production is a release. The hand over is made for the
+  release candidate and again for production, so the coverage and the
+  tally the user reviews are those of what goes to `master`. Say what
+  changed since the release candidate, or that nothing did.
 - At ending a task and at a release, a requirement that is not met or
   has no test, and a test with no passing report, are reported. They do
   not stop the task. Whether they stop the release is the user's

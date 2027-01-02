@@ -20,7 +20,7 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 | Plan a milestone | Its tasks are drafted. | The plan is agreed before a task starts. |
 | Tasks | Each is worked on its own branch and merged into its parent. | Depends on the mode, see Modes. |
 | Milestone review | The milestone is merged into `development`. | Always. |
-| Release | A release task takes `development` to `staging`, then `master`. | Always, at each step. |
+| Release | A release task takes `development` to `staging` as a release candidate. A second release task takes it to `master`. | Always, at each. |
 
 # Need
 - The user controls `need.md`. When they state a new or changed need,
@@ -77,7 +77,8 @@ first task of the milestone, e.g. `Task 12: Milestone 2 Planning`.
    can be reviewed and merged on its own.
 3. Add the checklist to the milestone in `plan.md`, numbered on from the
    last task in the project. End it with the release task if the milestone
-   is completed by a release.
+   is completed by a release, and with a second release task after it if
+   the release is to go to production.
 4. Most tasks are direct children of the milestone. Where several only
    make sense delivered together, nest them under a parent task.
 5. Hand over to the skills that are switched on, see Hand Over Points.
@@ -258,6 +259,10 @@ user's review, and what their approval covers is in step 4. When `forge`
 is `on`, every merge and tag of a
 release goes through the `eng-forge` skill, and none is made locally.
 
+The steps below are for a release candidate, which goes to `staging`. A
+release to production is a release task of its own and follows the same
+steps, with the differences in Production.
+
 1. Start once the user has merged into `development` what the release is
    to hold: the milestone, or the fixes since the last release.
 2. Write the release's entry in `releases.md`, and set the version in the
@@ -271,7 +276,7 @@ release goes through the `eng-forge` skill, and none is made locally.
    covers the whole of the release candidate: steps 5 to 7, the commits,
    the merges into `development` and `staging` and the release candidate
    tag. Do not stop to ask for each. It covers less only where the user
-   says so. It never covers production, step 9.
+   says so. It never covers production.
 5. After review, make the implementation and context commit and hand over
    at the Release point. The release task is still `[/]`.
 6. Make the final commit. It marks
@@ -284,9 +289,53 @@ release goes through the `eng-forge` skill, and none is made locally.
 8. A failed review, or a fault found after tagging, means a new release
    candidate: a fix, then a new release task added to the plan with the
    user's word.
-9. Production, with an approval of its own and only once the release
-   candidate is accepted on `staging`: merge `staging` into `master` and
-   tag the version.
+9. Production is a release of its own, see Production. Being told the
+   release candidate is accepted is not the approval of it.
+
+## Production
+A release to production takes the release candidate the user has accepted
+on `staging` to `master`, and tags it `vX.Y.Z`. It has release notes of
+its own, and a review and an approval of its own.
+
+It is a release task in the plan, e.g. `- Task 5: Release v0.1.0 [ ]`,
+on a release branch from `development`. Where the plan has none, add it
+with the user's word. Being asked to release to production is that word.
+The steps are those of Release, with these differences:
+
+- **Start.** Only once the user says the release candidate is accepted.
+  `development` is to hold nothing that is not on `staging`. If it does,
+  stop and tell the user what: that work needs a release candidate of its
+  own first, and the choice is theirs.
+- **Step 2, the release notes.** Write the `vX.Y.Z` entry in
+  `releases.md`, above the entries of its release candidates, see
+  releases.md in [curate-context.md](curate-context.md). It is a full
+  entry and not a line that points to a release candidate: what the
+  version holds, from the entries of its release candidates, with what is
+  not functional and the known issues as they stand now. The version file
+  already holds `X.Y.Z`. Check it, and set it if it does not.
+- **Step 3, the review.** Present the `vX.Y.Z` entry. It is the
+  description of the merge into `master`: the user reviews that merge by
+  it. Say what the approval will cover.
+- **Step 4, the approval** covers the commits, the merges into
+  `development`, `staging` and `master`, and the `vX.Y.Z` tag. It covers
+  no deployment beyond them, and no push.
+- **Step 6, the final commit.** The line under the milestone in Current
+  Status is for `master`, e.g. ``  - `v0.1.0` tagged on `master` ``,
+  beside the line of its release candidate.
+- **Step 7, the merges.** Merge the release branch into `development`,
+  `development` into `staging`, and `staging` into `master`, then tag
+  `vX.Y.Z` on `master`. No release candidate tag is made: `staging`
+  receives only the release notes. Before tagging, check that
+  `releases.md` in the commit to be tagged has the `vX.Y.Z` entry. If it
+  has not, stop and do not tag.
+- **With a forge.** When `forge` is `on`, the `eng-forge` skill opens
+  the merge request into `master` with the `vX.Y.Z` entry as its
+  description, and puts the same entry on the release it makes for the
+  tag. Neither is left empty or with a title only.
+- **A version tagged without its entry.** A tag is never moved or
+  deleted. Write the missing `vX.Y.Z` entry in the next release task, in
+  its place in the order, and say in it that it was written after the
+  tag.
 
 # Hand Over Points
 At each point, do this workflow's own part, then hand over to each skill
@@ -298,7 +347,7 @@ named that is switched on. That skill defines what it does there.
 | Planning | When a milestone's tasks are drafted or a task's scope changes, before the plan is presented to the user. | All that are on. |
 | Ending a task | After the task's implementation and context commit. | Systems engineering, then documentation. |
 | Merging | When a branch is ready to merge into `development`, `staging` or `master`, and for a tag. For a merge into any other branch, only when the user has asked for it to go through the forge. | The `eng-forge` skill. |
-| Release | On a release task, in place of Ending a task. | Systems engineering, then documentation. |
+| Release | On a release task, in place of Ending a task. For a release candidate and again for a release to production. | Systems engineering, then documentation. |
 
 If a setting is `on` and its skill is not available, stop at the hand over
 point and tell the user. Do not do that skill's work in its place.

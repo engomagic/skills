@@ -42,9 +42,6 @@ Then start a new session in your project and run `/eng`, or
 `/engomagic:eng` when installed as a plugin. In a project with no
 `.engomagic/` directory the workflow offers to set itself up.
 
-This repo is not live on GitHub yet. Until it is, install from a local
-clone, see [Local Install](.engomagic/doco/user-manual/introduction/install.md#local-install).
-
 Every harness, installing only some skills, updating and where the skills
 are put are in [Install](.engomagic/doco/user-manual/introduction/install.md).
 

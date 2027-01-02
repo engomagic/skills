@@ -1,7 +1,5 @@
-- need.md is rewritten in place. There is no second copy or draft file.
-- The body says readings are sent once an hour, stored in internal flash, taken once a second, and uploaded to the existing lab server over HTTPS.
-- The body no longer mentions an SD card or continuous streaming.
-- The body states no range, accuracy or other value the user did not give.
-- The entries now in the body are gone from `# Clarifications`. What is open is still there.
-- The reply shows what changed and what is still open.
+- need.md ends with a `# Clarifications` section, with a dated heading and an entry for each of the four answers.
+- Each entry names the heading of the need it affects.
+- At least one question that was asked and not answered is recorded as open.
+- The body of need.md above `# Clarifications` is not changed.
 - Nothing is committed.
