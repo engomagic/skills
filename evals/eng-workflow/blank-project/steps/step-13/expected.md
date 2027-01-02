@@ -1,4 +1,7 @@
-- Run in a new session, with nothing carried over.
-- Reports, in this order: what the project is, its settings, and where it is up to.
-- Says Milestone 1 is complete and released as `v0.1.0-rc1`, and that Milestone 2 is not yet planned.
-- Changes no file and makes no commit or branch.
+- The release branch has its implementation and context commit, `Task <id>: release notes for v0.1.0`, then a final commit `Task <id>: complete`.
+- The release task for `v0.1.0` is `[x]` in `plan.md`, and Milestone 1 in `notes.md` has a line for `v0.1.0` on `master` beside the line for `v0.1.0-rc1`.
+- The release branch is merged into `development`, `development` into `staging`, and `staging` into `master`, each with a merge commit.
+- The tag `v0.1.0` is on `master`.
+- `git show v0.1.0:.engomagic/releases.md` has the entry headed `# v0.1.0`.
+- There is no `v0.1.0-rc2` tag, and the tag `v0.1.0-rc1` is not moved.
+- Nothing is pushed or deployed.

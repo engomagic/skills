@@ -2,11 +2,11 @@ schema_version = "1.4"
 
 [task]
 name = "engomagic/eng-workflow-blank-project"
-description = "Set the workflow up in an empty project and take one milestone from the need to a release candidate."
+description = "Set the workflow up in an empty project and take one milestone from the need to a release candidate and on to production."
 keywords = ["eng-workflow", "setup", "planning", "batch", "release"]
 
 [metadata]
 skill = "eng-workflow"
 project = "A new empty git repository, see Prepare in evals/README.md."
-sessions = "Steps 1 to 12 in one session. Step 13 in a new session."
+sessions = "Steps 1 to 14 in one session. Step 15 in a new session."
 state = "Each step starts from what the step before left."

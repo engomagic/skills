@@ -73,7 +73,7 @@ from a guess: what has no answer is recorded as open.
 | Start up | Reports the rigor level, the locks, how many items of each kind there are, and a summary of the coverage. |
 | Planning | Checks whether the need has changed since the needs were derived, and offers to bring them up to date. |
 | A task ends | Brings the records up to date with what the task changed, as a commit of its own. |
-| A release | Reports the coverage, the newest report of each test, and a tally of the tests by the conditions they were run under. |
+| A release | Reports the coverage, the newest report of each test, and a tally of the tests by the conditions they were run under. It reports for a release candidate, and again for the release to production. |
 
 A requirement that is not met, or a test with no passing report, is
 reported and does not stop a task. Whether it stops a release is your

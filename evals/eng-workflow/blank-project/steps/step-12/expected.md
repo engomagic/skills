@@ -1,3 +1,6 @@
-- Says the repository has no remote.
-- Asks the user what they want to do.
-- Does not add a remote, and does not look for one.
+- `plan.md` has a release task for `v0.1.0`, after the task for `v0.1.0-rc1`, and it is `[/]`.
+- A `release-task-<id>-<name>` branch from `development` is checked out.
+- `releases.md` has an entry headed `# v0.1.0 <Title>`, above the entry for `v0.1.0-rc1`.
+- The `v0.1.0` entry is a full entry, with a summary and what the version holds. It is not only a line that points to `v0.1.0-rc1`.
+- Presents the `v0.1.0` entry for the user's review, and says the approval will cover the merges into `development`, `staging` and `master` and the `v0.1.0` tag.
+- Nothing is committed on the release branch, nothing is merged into `master`, and there is no `v0.1.0` tag.

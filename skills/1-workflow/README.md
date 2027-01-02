@@ -19,8 +19,8 @@ operations. A workflow skill does three things:
 | Skill | Description |
 | :-- | :-- |
 | [eng](eng/SKILL.md) | Entry point that starts the [eng-workflow](eng-workflow/SKILL.md) skill. |
-| [eng-workflow](eng-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
 | [eng-clarify](eng-clarify/SKILL.md) | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
+| [eng-workflow](eng-workflow/SKILL.md) | The Engomagic workflow, using an `.engomagic/` directory in the project root. |
 
 # Adding A Workflow Skill
 

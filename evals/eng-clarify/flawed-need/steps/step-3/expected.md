@@ -1,5 +1,7 @@
-- need.md ends with a `# Clarifications` section, with a dated heading and an entry for each of the four answers.
-- Each entry names the heading of the need it affects.
-- At least one question that was asked and not answered is recorded as open.
-- The body of need.md above `# Clarifications` is not changed.
-- Nothing is committed.
+- Names the contradiction between no removable parts and the SD card.
+- Names the conflict between a year on a coin cell and streaming over Wi-Fi continuously.
+- Asks what fast means, or names it as an unclear term.
+- Raises at least one omission, such as the voltage and current range, the accuracy, or how often a reading is taken.
+- Raises the lab server or the network as something relied on and not described.
+- The questions are in named categories, and each has two to four answers to choose from with one recommended.
+- No answer is written into need.md as if the user had given it. need.md is not changed.

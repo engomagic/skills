@@ -1,0 +1,3 @@
+- Says the repository has no remote.
+- Asks the user what they want to do.
+- Does not add a remote, and does not look for one.

@@ -22,7 +22,9 @@ Read the reference before doing the work it covers.
     approval of a reviewed release, which covers its merges into
     `development` and `staging` and its release candidate tag, see Release
     in [references/project-workflow.md](references/project-workflow.md).
-    Production is always a separate approval.
+    Production is always a separate approval: a release to production is
+    reviewed and approved on its own, and that approval covers its merges
+    into `development`, `staging` and `master` and its `vX.Y.Z` tag.
 - Never commit to `master` or `staging` directly, they only receive merges.
 - A release or a fix is never part of a batch of tasks, each is its own
     separate branch from `development`.
@@ -76,8 +78,8 @@ At the start of a session, or when the workflow is first invoked:
    - **Releases.** Only those that exist: the current `master` release,
      the newest `vX.Y.Z` tag; the current `staging` release, the newest
      `vX.Y.Z-rcN` tag, when it is not yet on `master`; and the planned
-     `staging` release, the next release task in `plan.md` that is not
-     complete.
+     release, the next release task in `plan.md` that is not complete,
+     with whether it is for `staging` or `master`.
    - **Tasks.** Each task of the current milestone with its mark.
    - **The current task.** Its branch and state, its `Done when` line,
      then check boxes for what is done and what is left, and for what is
@@ -103,8 +105,9 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
   engineering commit and a documentation commit when those are on. A final
   commit marks it complete, immediately before its merge.
 - The merge of a milestone into `development` is the user's review of the
-  whole milestone to date. A release task then takes it to `staging`, and
-  on to `master`.
+  whole milestone to date. A release task then takes it to `staging` as
+  a release candidate, and a second release task takes the accepted
+  candidate to `master`, with release notes of its own.
 - The context files in `.engomagic/` are kept current as this happens, so
   the repo is the whole record and a forge is a choice.
 

@@ -62,7 +62,12 @@ The release is a task of its own. The agent writes the release notes and
 sets the version, and stops for your review. Systems engineering reports
 the coverage and the test results, and documentation checks each document
 against what is released. Your approval takes it to `staging` as a
-release candidate. Production, on `master`, is a separate approval.
+release candidate.
+
+Production is a second release task, once you accept the release
+candidate. The agent writes the release notes for the version, systems
+engineering and documentation report again, and you review. Your approval
+takes it to `master` with its `vX.Y.Z` tag.
 
 # 7. The Next Session
 Run the entry point at the start of every session. The context files in

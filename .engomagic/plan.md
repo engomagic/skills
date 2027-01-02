@@ -20,12 +20,15 @@ in place. This is defined as the MVP for release.
 
 # Milestone 2 - Test Harness, Forge and Extend
 
-- Task 8: Test Harness Isolation [ ]
-- Task 9: Test Harness Automation [ ]
-- Task 10: Rig Testing While Producing eng-forge [ ]
-- Task 11: Rig Testing While Producing eng-extend [ ]
-- Task 12: Organic Growth and Help [ ]
-- Task 13: Release v0.2.0-rc1 [ ]
+- Task 8: Milestone 2 Plan and Scope [x]
+- Task 9: eng-workflow Fixes and Test Case Updates [x]
+- Task 10: Release v0.1.1-rc1 and v0.1.1 [ ]
+- Task 11: Test Harness Automation [ ]
+- Task 12: Test Harness Isolation [ ]
+- Task 13: Implement eng-forge [ ]
+- Task 14: Implement eng-extend [ ]
+- Task 15: Release v0.2.0-rc1 [ ]
+- Task 16: Release v0.2.0 [ ]
 
 # Milestone 3 - Knowledge Base
 

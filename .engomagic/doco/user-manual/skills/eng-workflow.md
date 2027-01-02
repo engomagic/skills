@@ -20,7 +20,7 @@ need -> milestones -> plan a milestone -> tasks -> milestone review -> release
 | Plan a milestone | Its tasks are drafted, each with a `Done when` line. | The plan is agreed before a task starts. |
 | Tasks | Each is worked on its own branch and merged into its milestone's branch. | Depends on the mode, see Modes. |
 | Milestone review | The milestone is merged into `development`. | Always. |
-| Release | A release task takes `development` to `staging`, then `master`. | Always, at each step. |
+| Release | A release task takes `development` to `staging` as a release candidate. A second release task takes it to `master`. | Always, at each. |
 
 # The Context Files
 The workflow keeps these in `.engomagic/`, committed with your project.
@@ -106,9 +106,16 @@ A release is a task in the plan, normally the last of its milestone. The
 agent writes the release notes and sets the version, then stops for your
 review with nothing committed. Your approval of the reviewed release
 covers the release candidate: its commits, the merges into
-`development` and `staging`, and the `vX.Y.Z-rcN` tag. Production,
-the merge into `master` and the `vX.Y.Z` tag, is always a separate
-approval.
+`development` and `staging`, and the `vX.Y.Z-rcN` tag.
+
+Production is a release task of its own, started once you accept the
+release candidate on `staging`. The agent writes a `vX.Y.Z` entry in
+`releases.md`, above the entries of its release candidates, and stops
+for your review. That entry is the description of the merge into
+`master`. Your approval covers the merges into `development`, `staging`
+and `master` and the `vX.Y.Z` tag, and the entry is in the commit that is
+tagged. It is always a separate approval from that of the release
+candidate.
 
 # Pruning
 Ask the workflow to prune and it deletes the short lived branches that
