@@ -1,6 +1,46 @@
 MERGES
 ======
 
+# Milestone 2: Test Harness, Forge and Extend
+`milestone-2-test-harness-forge-extend` into `development`.
+
+The first merge of the milestone, before it is complete: Task 8, its
+plan, and Task 9, the fixes from the first release. It is merged now so
+that an interim patch release, `v0.1.1`, can be made from it, Task 10.
+The test harness, `eng-forge` and `eng-extend` are not started, and the
+milestone branch is kept for them.
+
+## Added
+- The plan of Milestone 2, Tasks 8 to 16, with the interim release as
+  Task 10 and the releases of the milestone as Tasks 15 and 16.
+- `eng-clarify` summarises the user's description, and asks for
+  anything else, before it asks a question.
+- `eng-workflow`: a release to production is a release task of its own,
+  with a `vX.Y.Z` entry in `releases.md` that describes the merge into
+  `master` and is in the commit that is tagged.
+- `eng-workflow`: the milestone review is given in the reply also when
+  the merge is asked for outright.
+- Eval steps that check the summary and the release to production, and
+  a run of `blank-project` with its 15 steps, 74/75.
+- Labelled needs, tests and test reports for `need.md` and each
+  category, which summarise the evals.
+
+## Changed
+- The category directories are numbered, `skills/<n>-<category>/`, so
+  the skills CLI lists the skills in the order of the README.
+- `eng-syseng` and `eng-doco` hand over at a release to production.
+- The user manual follows the skills.
+
+## Removed
+- The lines that said the repo is not live on GitHub.
+
+## Known issues
+- The fix for step 9 of `blank-project` is not run again.
+- Two items of Task 9 are not done and have no task: what the version
+  file is, and a task committed before the user's word with Sonnet 5.5.
+- Only `eng-workflow` has been run in a harness.
+- `v0.1.0` has no entry in `releases.md`. It is written in Task 10.
+
 # Task 9: eng-workflow Fixes and Test Case Updates
 `task-9-eng-workflow-fixes` into
 `milestone-2-test-harness-forge-extend`.

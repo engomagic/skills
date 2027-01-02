@@ -52,9 +52,10 @@ Smoke test: `claude plugin validate .` passes, `npx skills add ./
 `.engomagic/doco/index.md` lists the User Manual, the README has a Test
 Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
-## Task 9 - eng-workflow Fixes and Test Case Updates
-The user ended the task with three fixes in place, and part of its
-description not done, see Carried Forward. `eng-clarify` summarises the
+## Milestone 2 - Test Harness, Forge and Extend
+Merged into `development` so far: Task 8, its plan, and Task 9, the
+fixes from the first release. The user ended Task 9 with three fixes in
+place, and part of its description not done, see Carried Forward. `eng-clarify` summarises the
 description before it asks a question. A release to production is a
 release task with its own `vX.Y.Z` entry in `releases.md`, which
 describes the merge into `master`. The repo is public, and the lines
