@@ -10,6 +10,7 @@ up to and what the next session needs that the README does not say.
   - `v0.1.0-rc1` tagged on `staging`
   - `v0.1.0` tagged on `master`
 - Milestone 2 [/] Test Harness, Forge and Extend
+  - `v0.1.1-rc1` tagged on `staging`
 - Milestone 3 [ ] Knowledge Base
 - Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
 - Milestone 5 [ ] Circuit Design and Schematic Capture
@@ -82,10 +83,10 @@ AGENTS.md` finds nothing.
 
 # Carried Forward
 ## Task 10 - Release v0.1.1-rc1 and v0.1.1
-- `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
-  `releases.md`: the entry there is headed `v0.1.0-rc1`. The entry is
-  written in this release task, saying it was written after the tag, and
-  the tag is not moved.
+- `v0.1.1` to `master` is still to do, once `v0.1.1-rc1` is accepted:
+  its own entry in `releases.md`, review and approval. Then `master`
+  and the tag are pushed, and `npx skills add engomagic/skills --list`
+  is checked against GitHub.
 
 ## Task 15 - Release v0.2.0-rc1
 - A review of the documentation, and the changes that come from it, are
