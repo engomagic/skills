@@ -10,6 +10,7 @@ up to and what the next session needs that the README does not say.
   - `v0.1.0-rc1` tagged on `staging`
   - `v0.1.0` tagged on `master`
 - Milestone 2 [/] Test Harness, Forge and Extend
+  - `v0.1.1-rc1` tagged on `staging`
 - Milestone 3 [ ] Knowledge Base
 - Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
 - Milestone 5 [ ] Circuit Design and Schematic Capture
