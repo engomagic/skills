@@ -1,6 +1,64 @@
 RELEASES
 ========
 
+# v0.1.1 Fixes From The First Release
+Tagged on `master` after human review. Release candidates:
+`v0.1.1-rc1`.
+
+A patch release before the new features of the next version, with what
+`v0.1.1-rc1` holds and no change to the skills since it. It fixes what
+the first release showed: a release to production now has release notes
+of its own, the need clarifier confirms its understanding before it asks
+a question, and the skills are listed in a set order when they are
+installed. The repo is public, and the install from GitHub is the
+install to use.
+
+## Added
+- `eng-workflow`: a release to production is a release task of its own.
+  It has a `vX.Y.Z` entry in `releases.md`, which describes the merge
+  into `master`, and a review and an approval of its own. The entry is
+  in the commit that is tagged.
+- `eng-clarify`: a summary of the user's description and of the
+  agent's understanding of the need, with a request for anything else,
+  before a question is asked.
+- `eng-workflow`: at a milestone review, the merge entry, the smoke
+  tests and anything not done are given also when the merge is asked for
+  outright.
+- Eval steps for the release to production and for the summary.
+
+## Changed
+- The category directories are numbered, `skills/1-workflow/`,
+  `skills/2-engineering/`, `skills/3-documentation/` and
+  `skills/4-knowledge/`. The skills CLI lists the skills in this order:
+  `eng`, `eng-clarify`, `eng-workflow`, `eng-syseng`, `eng-doco`,
+  `know-curate`. The names of the skills and how they are installed are
+  not changed.
+- `eng-syseng` and `eng-doco` report at a release to production as well
+  as at a release candidate.
+- The user manual follows these changes.
+
+## Fixed
+- The README, the Install page and `AGENTS.md` no longer say the repo is
+  not live on GitHub.
+- `v0.1.0` has its entry in these notes, below. It was tagged without
+  one.
+
+## Not functional yet
+- `eng-forge`, `eng-extend`, `ops-workflow` and the utility skills.
+- The test harness. Runs are made by hand, and are not isolated from the
+  user's own harness set up.
+
+## Known issues
+- Only `eng-workflow` has been run in a harness. Its latest run, in
+  Claude Code with Opus 5.6, had 74 of 75 statements true. The one that
+  was not has a fix in this release, and the run is not made again.
+- The eval tasks of the other skills have not been run.
+- With Sonnet 5.5 the workflow committed a task before the user's word
+  in two runs. Not fixed.
+- The workflow does not say what the version file of a project is, or
+  what a project without one does.
+- The plugin install from GitHub has not been checked.
+
 # v0.1.1-rc1 Fixes From The First Release
 Tagged on `staging` after human review. Not deployed.
 
