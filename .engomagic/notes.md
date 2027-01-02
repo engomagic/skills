@@ -52,23 +52,34 @@ Smoke test: `claude plugin validate .` passes, `npx skills add ./
 `.engomagic/doco/index.md` lists the User Manual, the README has a Test
 Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
 
-# Carried Forward
 ## Task 9 - eng-workflow Fixes and Test Case Updates
-- `blank-project` was run again in Claude Code with Opus 5.6, 74/75.
-  The release to production passed. Not true, in step 9: on "Merge it
-  into development" the reply did not give the milestone's entry or the
-  smoke tests. Milestone Review now says they are given also when the
-  merge is asked for outright. The run is not made again yet.
-- The Summarise step of `eng-clarify` is checked by step 2 of
-  `flawed-need`, which has never been run.
-- The "not live" lines are removed. `npx skills add engomagic/skills
-  --list` lists the skills from GitHub. The plugin install from GitHub
-  is not checked.
-- Still to do from the task's description: what the version file is and
-  what a project without one does, and Working A Task tightened so a
-  task is not committed before the user's word, with the Sonnet 5.5 run
-  made again.
+The user ended the task with three fixes in place, and part of its
+description not done, see Carried Forward. `eng-clarify` summarises the
+description before it asks a question. A release to production is a
+release task with its own `vX.Y.Z` entry in `releases.md`, which
+describes the merge into `master`. The repo is public, and the lines
+that said it was not are removed.
 
+The category directories are numbered, `skills/<n>-<category>/`, since
+the skills CLI lists the skills in the order of their directories and
+has no other way to set one. The user had the systems engineering
+records rewritten as labels for the need: one group of needs and one
+test for `need.md` and for each category, a report for each section,
+and one row of traceability for each group. This layout is the user's,
+and is not the one the `eng-syseng` skill writes. The evals are
+summarised in the tests and the reports, see `AGENTS.md`.
+
+`blank-project`, now 15 steps, was run in Claude Code with Opus 5.6:
+74/75. Not true, in step 9: the reply did not give the milestone's entry
+or the smoke tests. Milestone Review was changed for it, and the run was
+not made again.
+
+Smoke test: `npx skills add ./ --list` lists `eng`, `eng-clarify`,
+`eng-workflow`, `eng-syseng`, `eng-doco`, `know-curate` in that order,
+`claude plugin validate .` passes, and `grep -rn "not live" README.md
+AGENTS.md` finds nothing.
+
+# Carried Forward
 ## Task 14 - Release v0.2.0-rc1
 - A review of the documentation, and the changes that come from it, are
   part of this release task.
@@ -78,10 +89,12 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   the tag is not moved.
 
 ## Task 10 - Test Harness Automation
-- No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
-  `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
-  test reports in `.engomagic/syseng/`, so there is no tally by harness
-  and model.
+- No eval of `know-curate`, `eng-clarify`, `eng-syseng` or `eng-doco`
+  has been run in a harness, so their tests are SKIPPED. `flawed-need`
+  checks the Summarise step of `eng-clarify` in its step 2.
+- `blank-project` is to be run again for step 9, after the change to
+  Milestone Review, and in Pi and Opencode with its 15 steps.
+- The plugin install from `engomagic/skills` on GitHub is not checked.
 
 ## Task 11 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
@@ -97,6 +110,10 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   Claude Code runs.
 
 ## Not Yet Planned
+- Left from the description of Task 9, with no task yet: the workflow
+  says what the version file is and what a project without one does,
+  and Working A Task is tightened so a task is not committed before the
+  user's word, with the Sonnet 5.5 run made again.
 - Organic Growth and Help, dropped from Milestone 2: the workflow
   suggesting the next step up at set triggers, and `/eng help` answering
   from the user documentation. Its description is in the git history of
