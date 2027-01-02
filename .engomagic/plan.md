@@ -22,7 +22,7 @@ in place. This is defined as the MVP for release.
 
 - Task 8: Milestone 2 Plan and Scope [x]
 - Task 9: eng-workflow Fixes and Test Case Updates [x]
-- Task 10: Release v0.1.1-rc1 and v0.1.1 [/]
+- Task 10: Release v0.1.1-rc1 and v0.1.1 [x]
 - Task 11: Test Harness Automation [ ]
 - Task 12: Test Harness Isolation [ ]
 - Task 13: Implement eng-forge [ ]

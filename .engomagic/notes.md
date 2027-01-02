@@ -11,6 +11,7 @@ up to and what the next session needs that the README does not say.
   - `v0.1.0` tagged on `master`
 - Milestone 2 [/] Test Harness, Forge and Extend
   - `v0.1.1-rc1` tagged on `staging`
+  - `v0.1.1` tagged on `master`
 - Milestone 3 [ ] Knowledge Base
 - Milestone 4 [ ] Hardware Interfacing and FPGA and Embedded
 - Milestone 5 [ ] Circuit Design and Schematic Capture
@@ -82,12 +83,6 @@ Smoke test: `npx skills add ./ --list` lists `eng`, `eng-clarify`,
 AGENTS.md` finds nothing.
 
 # Carried Forward
-## Task 10 - Release v0.1.1-rc1 and v0.1.1
-- `v0.1.1` to `master` is still to do, once `v0.1.1-rc1` is accepted:
-  its own entry in `releases.md`, review and approval. Then `master`
-  and the tag are pushed, and `npx skills add engomagic/skills --list`
-  is checked against GitHub.
-
 ## Task 15 - Release v0.2.0-rc1
 - A review of the documentation, and the changes that come from it, are
   part of this release task.
