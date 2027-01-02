@@ -255,7 +255,20 @@ Done when each fix is in the skill, an eval task has statements that
 check it, `blank-project` is run again in Claude Code with the result in
 `evals/results/`, and the user manual agrees with the skill.
 
-## Task 10 - Test Harness Automation
+## Task 10 - Release v0.1.1-rc1 and v0.1.1
+An interim patch release of what Task 9 merged, before the new features
+of the milestone: to `staging` as `v0.1.1-rc1`, then to `master` as
+`v0.1.1`, so that the install from GitHub can be tried live. The user
+made it one task for both releases. The release to production still has
+its own entry in `releases.md`, its own review and its own approval, as
+the Release steps say, and the task stays `[/]` between the two.
+
+Done when `v0.1.1` is tagged on `master` with its entry in `releases.md`
+in the commit that is tagged, and `npx skills add engomagic/skills
+--list` lists the skills from GitHub in the order of the Skills table in
+the README.
+
+## Task 11 - Test Harness Automation
 Run the eval tasks without a person typing the prompts. Runs are selected
 by skill, task, harness and model, never all by default, and a task that
 needs hardware can be left out. Each `expected.md` becomes a check that
@@ -269,20 +282,20 @@ check into the results matrix, shown working for at least two harnesses
 and two models, and the eval tasks of the skills of Milestone 1 have
 results in the matrix.
 
-## Task 11 - Test Harness Isolation
+## Task 12 - Test Harness Isolation
 Make a run of an eval task isolated: it starts from a clean project and a
 clean harness set up, holding only the skills under test and the
 supporting skills, and nothing of the user's own harness configuration,
 memory or other skills, and one run cannot see another. Covers each
 harness of the milestone's rules, with models reached through OpenRouter
-or localhost. The automated runs of Task 10 are made in it.
+or localhost. The automated runs of Task 11 are made in it.
 
 Done when a documented set up starts each harness of the milestone's
 rules in isolation on a prepared project, with only the chosen skills
-installed, the command of Task 10 runs an eval task in it, and a run is
+installed, the command of Task 11 runs an eval task in it, and a run is
 shown to leave the user's own set up untouched.
 
-## Task 12 - Implement eng-forge
+## Task 13 - Implement eng-forge
 Write the `eng-forge` skill. It is the adaptor between the `.engomagic/`
 context and a forge, with one reference for each of GitHub and GitLab.
 `eng-workflow` hands over to it when `forge` is `on`. Eval tasks that
@@ -293,7 +306,7 @@ GitLab, its eval task runs in the test harness with the results in the
 matrix, the README no longer says the skill is not written, and it has
 its page in the user manual.
 
-## Task 13 - Implement eng-extend
+## Task 14 - Implement eng-extend
 Write the `eng-extend` skill, in a new `extension` category. It holds
 what a new Engomagic skill needs to fit the collection, drawn from how
 the skills so far were produced, so the skills of later milestones are
@@ -303,7 +316,7 @@ Done when `eng-extend` is installable, its eval task runs in the test
 harness with the results in the matrix, and it has its page in the user
 manual.
 
-## Task 14 - Release v0.2.0-rc1
+## Task 15 - Release v0.2.0-rc1
 The release of Milestone 2 to `staging`: the release notes in
 `releases.md`, the version set, `development` merged into `staging` and
 tagged, each step at the user's direction.
@@ -312,7 +325,7 @@ Done when `v0.2.0-rc1` is tagged on `staging` with its entry in
 `releases.md`, and the user has accepted it or asked for another release
 candidate.
 
-## Task 15 - Release v0.2.0
+## Task 16 - Release v0.2.0
 The release of Milestone 2 to `master`, once `v0.2.0-rc1` is accepted:
 the `v0.2.0` entry in `releases.md`, `staging` merged into `master` and
 tagged, each step at the user's direction and as the Release steps say

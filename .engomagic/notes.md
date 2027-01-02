@@ -80,15 +80,17 @@ Smoke test: `npx skills add ./ --list` lists `eng`, `eng-clarify`,
 AGENTS.md` finds nothing.
 
 # Carried Forward
-## Task 14 - Release v0.2.0-rc1
-- A review of the documentation, and the changes that come from it, are
-  part of this release task.
+## Task 10 - Release v0.1.1-rc1 and v0.1.1
 - `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
   `releases.md`: the entry there is headed `v0.1.0-rc1`. The entry is
   written in this release task, saying it was written after the tag, and
   the tag is not moved.
 
-## Task 10 - Test Harness Automation
+## Task 15 - Release v0.2.0-rc1
+- A review of the documentation, and the changes that come from it, are
+  part of this release task.
+
+## Task 11 - Test Harness Automation
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or `eng-doco`
   has been run in a harness, so their tests are SKIPPED. `flawed-need`
   checks the Summarise step of `eng-clarify` in its step 2.
@@ -96,7 +98,7 @@ AGENTS.md` finds nothing.
   Milestone Review, and in Pi and Opencode with its 15 steps.
 - The plugin install from `engomagic/skills` on GitHub is not checked.
 
-## Task 11 - Test Harness Isolation
+## Task 12 - Test Harness Isolation
 - Opencode, driven with `opencode run`, refuses a command it reads as
   outside the project, such as one with `cd ..`, and the turn ends. It
   cost a Sonnet run steps 2 and 13. `--auto` would allow it and was not
@@ -172,7 +174,7 @@ AGENTS.md` finds nothing.
   introduced later, and are not part of Task 6, whose description still
   names the CONTRIBUTORS file. The README shows what each skill was tested in as text,
   the pass count of its latest runs, with no icons and no other score
-  until the test automation of Task 10.
+  until the test automation of Task 11.
 - A contribution is worked with `eng-workflow`, as a milestone
   of their own with its tasks, and sent as an ordinary GitHub pull
   request from their fork into `development`, merged by a maintainer.
@@ -193,6 +195,12 @@ AGENTS.md` finds nothing.
   are new, the automation comes before the isolation, the tasks for
   `eng-forge` and `eng-extend` have no rigs, and the milestone ends with
   a release to `staging`, Task 14, and a release to `master`, Task 15.
+- The user added an interim patch release on 2027-01-02, as Task 10:
+  `v0.1.1-rc1` and `v0.1.1` in one task, to try the install from GitHub
+  live before the new features. The tasks after it moved down by one, so
+  Tasks 10 to 15 of the plan of 2027-01-01 are now Tasks 11 to 16. A
+  task number from 10 up in a commit or in `merges.md` before this is
+  the number of its day.
 
 # Open Questions
 - The knowledge base skill is `know` in the need, the bare prefix, and
