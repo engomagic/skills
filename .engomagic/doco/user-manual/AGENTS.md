@@ -41,12 +41,12 @@ marketing.
 
 # Sources
 - `README.md` : What the collection is, the skills and their state.
-- `skills/workflow/eng/SKILL.md` : The entry point.
-- `skills/workflow/eng-workflow/` : The workflow, its references and its default settings.
-- `skills/workflow/eng-clarify/SKILL.md` : The clarifier.
-- `skills/engineering/eng-syseng/` : Systems engineering.
-- `skills/documentation/eng-doco/` : Documentation.
-- `skills/knowledge/know-curate/SKILL.md` : The curator.
+- `skills/1-workflow/eng/SKILL.md` : The entry point.
+- `skills/1-workflow/eng-workflow/` : The workflow, its references and its default settings.
+- `skills/1-workflow/eng-clarify/SKILL.md` : The clarifier.
+- `skills/2-engineering/eng-syseng/` : Systems engineering.
+- `skills/3-documentation/eng-doco/` : Documentation.
+- `skills/4-knowledge/know-curate/SKILL.md` : The curator.
 - `.claude-plugin/marketplace.json` : The plugin and marketplace names.
 
 # Guidelines
