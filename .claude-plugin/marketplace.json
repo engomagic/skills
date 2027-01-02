@@ -9,16 +9,16 @@
   "plugins": [
     {
       "name": "engomagic",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Skills for robust engineering, a project and git workflow with a local context committed with the project, optional systems engineering traceability and generated documentation.",
       "source": "./skills",
       "skills": [
-        "./workflow/eng",
-        "./workflow/eng-workflow",
-        "./workflow/eng-clarify",
-        "./engineering/eng-syseng",
-        "./documentation/eng-doco",
-        "./knowledge/know-curate"
+        "./1-workflow/eng",
+        "./1-workflow/eng-clarify",
+        "./1-workflow/eng-workflow",
+        "./2-engineering/eng-syseng",
+        "./3-documentation/eng-doco",
+        "./4-knowledge/know-curate"
       ]
     }
   ]

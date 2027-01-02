@@ -43,7 +43,7 @@ Merge order: [rig ->] task -> [feature ->] milestone -> development -> staging -
   optional, `milestone-1` is a complete name.
 - `<id>` is the number of the task or fix in `plan.md`, and `<name>` a
   short kebab case name, e.g. `task-12-uart-driver`,
-  `release-task-14-v0.2.0-rc1`.
+  `release-task-14-v0.2.0-rc1`, `release-task-15-v0.2.0`.
 
 # New Repo
 When the project is not a git repository yet, or the repo has only its
@@ -105,7 +105,8 @@ A task branch holds these commits, in this order:
   into `development`. It holds the milestone's `merges.md` entry and the
   notes cleaned up over the milestone.
 - A release task's implementation and context commit is
-  `Task <id>: release notes for vX.Y.Z-rcN`.
+  `Task <id>: release notes for vX.Y.Z-rcN`, or
+  `Task <id>: release notes for vX.Y.Z` for a release to production.
 
 # Merge
 Every merge is `--no-ff`, so a branch has one merge commit for each child,
@@ -155,15 +156,28 @@ git merge --no-ff development -m "Merge development into staging for vX.Y.Z-rcN"
 git tag -a vX.Y.Z-rcN -m "vX.Y.Z-rcN <release title>"
 ```
 
-Production, with the user's approval:
+Production, after the final commit of its own release branch, which holds
+the `vX.Y.Z` entry in `releases.md`, and with the user's approval of
+that reviewed release:
 ```sh
+git checkout development
+git merge --no-ff release-task-<id>-<name> -m "Merge release-task-<id>-<name> into development"
+git checkout staging
+git merge --no-ff development -m "Merge development into staging for vX.Y.Z"
 git checkout master
 git merge --no-ff staging -m "Merge staging into master for vX.Y.Z"
+git show HEAD:.engomagic/releases.md | grep -n '^# vX.Y.Z '    # the entry is in the commit to be tagged
 git tag -a vX.Y.Z -m "vX.Y.Z <release title>"
 ```
 
-The `releases.md` entry for a version must be in the commit that is
-tagged, with `forge` `on` or `off`.
+- The `releases.md` entry for a version must be in the commit that is
+  tagged, with `forge` `on` or `off`: the `vX.Y.Z-rcN` entry for a
+  release candidate and the `vX.Y.Z` entry for production. If the check
+  above finds nothing, do not tag.
+- The merge into `staging` for production carries the release notes only
+  and has no tag.
+- A merge request into `master` on a forge has the `vX.Y.Z` entry as its
+  description, and the release made for the tag has it as its notes.
 
 ## Versions
 Semantic versions: `v[major].[feature].[patch]`.

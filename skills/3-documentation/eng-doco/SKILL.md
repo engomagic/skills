@@ -133,6 +133,8 @@ after the `eng-syseng` skill when both are on.
 | Ending a task | Brings the documents up to date with what the task changed, see Bringing Up To Date. What it changes is one commit, made by the workflow. |
 | Release | Checks every document against the project as released, brings up to date what is not, and reports the documents and what is still to be written, for the user's review of the release. Changes nothing in `releases.md`. |
 
+- A release to production is a release. The hand over is made for the
+  release candidate and again for production.
 - A page that is `To be written.` is reported. It does not stop a task.
   Whether it stops a release is the user's decision.
 - When there is nothing to change, say so. Do not make a change to have
