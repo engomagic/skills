@@ -94,12 +94,12 @@ task and milestone management.
 
 | Skill | Category | State | Tested | Requires | Provides |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| [eng](skills/workflow/eng/SKILL.md) | workflow | In use | With `eng-workflow` | `eng-workflow` | The entry point, it starts `eng-workflow`. |
-| [eng-workflow](skills/workflow/eng-workflow/SKILL.md) | workflow | In use, under test | [Tested](#test-results) in Claude Code, Pi and Opencode | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
-| [eng-clarify](skills/workflow/eng-clarify/SKILL.md) | workflow | In use | Not yet | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
-| [eng-syseng](skills/engineering/eng-syseng/SKILL.md) | engineering | In use | Not yet | `eng-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
-| [eng-doco](skills/documentation/eng-doco/SKILL.md) | documentation | In use | Not yet | `eng-workflow` | The documents a project publishes, as structured markdown in `.engomagic/doco/`, each written from a brief and kept current as tasks end. Used when `doco` is `on`. |
-| [know-curate](skills/knowledge/know-curate/SKILL.md) | knowledge | In use | Not yet | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
+| [eng](skills/1-workflow/eng/SKILL.md) | workflow | In use | With `eng-workflow` | `eng-workflow` | The entry point, it starts `eng-workflow`. |
+| [eng-clarify](skills/1-workflow/eng-clarify/SKILL.md) | workflow | In use | Not yet | None | An interview that clarifies a need: finds what contradicts, is left out, conflicts or is implied, asks categorised questions, records the answers and rewrites the need in place. |
+| [eng-workflow](skills/1-workflow/eng-workflow/SKILL.md) | workflow | In use, under test | [Tested](#test-results) in Claude Code, Pi and Opencode | None | A project workflow and a git workflow, with a local context in an `.engomagic/` directory that records the need, plan, tasks, notes, merge notes and release notes. |
+| [eng-syseng](skills/2-engineering/eng-syseng/SKILL.md) | engineering | In use | Not yet | `eng-workflow` | Systems engineering traceability: labelled needs, requirements, design, tests and test reports at a set rigor level. Used when `syseng` is `on`. |
+| [eng-doco](skills/3-documentation/eng-doco/SKILL.md) | documentation | In use | Not yet | `eng-workflow` | The documents a project publishes, as structured markdown in `.engomagic/doco/`, each written from a brief and kept current as tasks end. Used when `doco` is `on`. |
+| [know-curate](skills/4-knowledge/know-curate/SKILL.md) | knowledge | In use | Not yet | None | How a flat file grows into a directory with an index, how to read selectively, and how a lean file is kept current. The other skills use it to manage their files. |
 
 The `eng-forge` skill, which syncs the context with GitHub or GitLab when
 `forge` is `on`, and the `ops-workflow` skill, the operations workflow,
@@ -135,10 +135,10 @@ other skill.
 
 | Category | Purpose |
 | :-- | :-- |
-| [workflow](skills/workflow/README.md) | File based context recording, version control workflows, and context maintenance. One workflow skill for each type of workflow. |
-| [engineering](skills/engineering/README.md) | Engineering and engineering tool skills, including systems engineering. |
-| [documentation](skills/documentation/README.md) | Producing a project's documentation and keeping it up to date. |
-| [knowledge](skills/knowledge/README.md) | Acquiring, curating, storing and searching the information a project works from. |
+| [workflow](skills/1-workflow/README.md) | File based context recording, version control workflows, and context maintenance. One workflow skill for each type of workflow. |
+| [engineering](skills/2-engineering/README.md) | Engineering and engineering tool skills, including systems engineering. |
+| [documentation](skills/3-documentation/README.md) | Producing a project's documentation and keeping it up to date. |
+| [knowledge](skills/4-knowledge/README.md) | Acquiring, curating, storing and searching the information a project works from. |
 
 # Structure
 
@@ -150,7 +150,7 @@ one directory per skill:
 .claude-plugin/
 └── marketplace.json      The plugin and the path to each of its skills.
 skills/
-└── <category>/
+└── <n>-<category>/
     ├── README.md         What the category covers and its skills.
     └── <name>/           One skill, in the Agent Skills structure.
         ├── SKILL.md      Required. Frontmatter (name, description) and instructions.
@@ -162,8 +162,14 @@ LICENSE                   The MIT licence.
 CONTRIBUTING.md           How to contribute.
 ```
 
-- `<category>` groups related skills, e.g. `workflow`. It is for browsing
-  the repo only, it is not part of the skill's name and is lost on install.
+- `<n>-<category>` groups related skills, e.g. `1-workflow`. It is for
+  browsing the repo only, it is not part of the skill's name and is lost
+  on install.
+- `<n>` sets the order the skills CLI lists the categories in, since it
+  reads the directories in alphabetical order and has no other way to
+  set one. Within a category the skills are listed by name. The Skills
+  table and the `skills` list in `.claude-plugin/marketplace.json` are
+  kept in the same order.
 - `<name>` is the skill's name. It starts with its prefix, see
   [Skills](#skills), as `eng` or `eng-<thing>`. It is lowercase with
   hyphens, matches the `name` in the `SKILL.md` frontmatter, and is

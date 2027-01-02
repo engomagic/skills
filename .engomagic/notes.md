@@ -74,10 +74,6 @@ Results section, and `.engomagic/plan.md` has Tasks 1 to 6 marked `[x]`.
   the tag is not moved.
 
 ## Task 10 - Test Harness Automation
-- `npx skills add --list` gives the skills in the order of the category
-  directories, not the order of the Skills table in the README. It is
-  the one FAIL of `TEST-1.2`, and is to be addressed next. Which task
-  does it is not decided.
 - No eval of `know-curate`, `eng-clarify`, `eng-syseng` or
   `eng-doco` has been run in a harness. The 15 runs in `evals/results/` are not yet
   test reports in `.engomagic/syseng/`, so there is no tally by harness
