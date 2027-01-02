@@ -1,6 +1,6 @@
 ---
 name: eng-clarify
-description: eng-clarify provides an interview that clarifies a need document, such as the need.md of the eng-workflow skill or any statement of need. Takes the document apart into plain statements, finds what contradicts, what is left out, what conflicts, what is implied and which terms are unclear, asks the user categorised multiple choice questions, records the answers in the document as clarifications, then rewrites it in place for the user to review. Use when a need is first written, when the user asks to clarify, tidy, tighten or review the need, when the need has grown or changed, before a milestone is planned from it, and whenever the user settles a question about the need during other work.
+description: eng-clarify provides an interview that clarifies a need document, such as the need.md of the eng-workflow skill or any statement of need. Takes the document apart into plain statements, finds what contradicts, what is left out, what conflicts, what is implied and which terms are unclear, summarises the user's description and its understanding of the need for the user to confirm, asks the user categorised multiple choice questions, records the answers in the document as clarifications, then rewrites it in place for the user to review. Use when a need is first written, when the user asks to clarify, tidy, tighten or review the need, when the need has grown or changed, before a milestone is planned from it, and whenever the user settles a question about the need during other work.
 ---
 
 ENGOMAGIC CLARIFY
@@ -33,10 +33,27 @@ their own words, at whatever length they like, before any question is
 asked. What they say is input beside the document, and often holds what
 the document leaves out.
 
-## 2. Take Apart
-Reduce the document and the description to short plain statements, one
-idea each. This is working, kept in the session and not written to a
-file. For each statement note its kind and where it came from:
+## 2. Summarise
+Before any question is asked, give the user a short summary of their
+description and of your understanding of the need: what it is for, what
+it has to be or do, and the limits on it. Say it plainly, in a few lines
+or a short list. Then ask whether there is anything else to add, and
+whether anything in the summary is wrong.
+
+- The summary states only what the document and the description say. It
+  holds no finding, no question about the need and no suggested answer:
+  those wait for Ask.
+- Where the description and the document differ, say what each says and
+  leave it there. It is a finding for later.
+- What the user adds or corrects is part of their description. Summarise
+  again only where a correction changed your understanding.
+- Go on when the user says there is nothing more.
+
+## 3. Take Apart
+Reduce the document and the description, with what the user added to
+the summary, to short plain statements, one idea each. This is working,
+kept in the session and not written to a file. For each statement note
+its kind and where it came from:
 
 | Kind | Is |
 |:-- |:-- |
@@ -54,7 +71,7 @@ file. For each statement note its kind and where it came from:
 - A flourish or a selling line is not dropped. If it carries a need or a
   value, state that plainly as a statement.
 
-## 3. Find
+## 4. Find
 Go through the statements and list what needs the user:
 
 | Finding | Is | Look for |
@@ -73,7 +90,7 @@ Go through the statements and list what needs the user:
   user or the idea.
 - Rank the findings by how much of the project turns on each.
 
-## 4. Ask
+## 5. Ask
 Turn the findings into questions, the ones that matter most first.
 
 - Group them in a few categories that fit the document, such as Scope,
@@ -90,11 +107,11 @@ Turn the findings into questions, the ones that matter most first.
 - Stop when the answers no longer change what would be built, or when
   the user says enough. Three to six categories is usual.
 
-## 5. Record
+## 6. Record
 Write the answers into the document, see Recording. Do this before any
 rewrite, so nothing decided is lost if the session ends.
 
-## 6. Rewrite
+## 7. Rewrite
 With the user's word, rewrite the document in place.
 
 - Concise and structured: a description first, then one heading for each
@@ -108,7 +125,7 @@ With the user's word, rewrite the document in place.
 - Remove from Clarifications each entry that is now in the body. What is
   still open stays.
 
-## 7. Review
+## 8. Review
 Show the user what changed, as a diff or a summary by heading, with a
 list of anything removed and of what is still open. They review it, and
 changes are made until they accept it. Nothing is committed without
@@ -138,6 +155,8 @@ one heading, newest first:
 - Leave the section out of a document that has no entries.
 
 # Checks
+- The user saw the summary of their description, and was asked whether
+  there was anything else, before the first question.
 - Every finding was asked about, or is recorded as open.
 - Every answer is in the document, in Clarifications or in the body, and
   in only one of them.

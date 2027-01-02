@@ -60,7 +60,7 @@ project as it is now, for the reader in its brief.
 | Start up | Reports the documents, their kinds, and the pages still to be written. |
 | Planning | Says which documents the planned tasks are likely to change. |
 | A task ends | Updates the pages the task affects, as a commit of its own. A new page or section is suggested, and added with your word. |
-| A release | Checks every document against the project as released, and reports what is still to be written. |
+| A release | Checks every document against the project as released, and reports what is still to be written. It checks for a release candidate, and again for the release to production. |
 
 # Systems Engineering Documents
 The records in `.engomagic/syseng/` are the primary reference, and

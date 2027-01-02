@@ -103,7 +103,8 @@ The layout is [assets/plan.md](../assets/plan.md).
   never reused or changed.
 - A milestone's description is the user's. Do not rewrite it.
 - The last task of a milestone is normally its release, e.g.
-  `- Task 4: Release v0.1.0-rc1 [ ]`.
+  `- Task 4: Release v0.1.0-rc1 [ ]`. A release to production is a
+  release task after it, e.g. `- Task 5: Release v0.1.0 [ ]`.
 - Only tasks carry a mark here. The milestone marks are in `notes.md`.
 - A task with child tasks is a parent. Its children are nested under it,
   numbered from the same series, to any depth. The nesting is what the
@@ -138,9 +139,10 @@ say.
 The layout is [assets/notes.md](../assets/notes.md).
 
 - Current Status is the milestone checklist only, one line for each
-  milestone, with one line under a milestone for the state of its release,
-  e.g. ``  - `v0.1.0-rc1` tagged on `staging` ``. The tasks are not listed,
-  they are in `plan.md`.
+  milestone, with one line under a milestone for each of its releases,
+  e.g. ``  - `v0.1.0-rc1` tagged on `staging` `` and, once it is in
+  production, ``  - `v0.1.0` tagged on `master` ``. The tasks are not
+  listed, they are in `plan.md`.
 - Completed Work has one summary for each completed task, ending with its
   smoke test. When a milestone is complete its task summaries are
   compressed into one summary for the milestone, headed
@@ -175,7 +177,8 @@ pattern for one entry.
   last merge into `development`.
 - The entry of a release task is one line naming the release.
 - Merges into `staging` and `master` have no entry here. They are releases
-  and are described in `releases.md`.
+  and are described in `releases.md`: the entry for the version is the
+  description of its merge.
 
 ## releases.md
 The release notes, newest at the top. An entry is built from the entries
@@ -183,10 +186,20 @@ in `merges.md` for the merges into `development` made since the last
 release, leaving out the entries of release tasks.
 
 The layout is [assets/releases.md](../assets/releases.md), which holds
-the pattern for one entry.
+the pattern for an entry of each kind.
 
-Leave out sections that are empty. Every entry is written on a release
-task branch, see Release in [project-workflow.md](project-workflow.md).
+- A release candidate has an entry headed `# vX.Y.Z-rcN <Release Title>`.
+- A release to production has an entry of its own, headed
+  `# vX.Y.Z <Release Title>`, above the entries of its release
+  candidates. It is built from those entries: everything the version
+  holds, in full, so that it can be read without them. What is not
+  functional and the known issues are as they stand at the release, not
+  copied as they were.
+- The entry for a version is in the commit that is tagged with it.
+- The asset holds a pattern for each kind. Remove both from the
+  project's file when its first entry is written.
+- Leave out sections that are empty. Every entry is written on a release
+  task branch, see Release in [project-workflow.md](project-workflow.md).
 
 # What To Read When
 How much of the context to read depends on what is being done. Read wide

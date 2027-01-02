@@ -1,6 +1,60 @@
 MERGES
 ======
 
+# Task 9: eng-workflow Fixes and Test Case Updates
+`task-9-eng-workflow-fixes` into
+`milestone-2-test-harness-forge-extend`.
+
+Fixes what the first release showed, in `eng-workflow` and
+`eng-clarify`, with eval steps that check each fix, and says the repo is
+public. It also numbers the category directories, and rewrites the
+systems engineering records of this repo as labels for the need. The
+user ended the task with part of its description not done.
+
+## Added
+- `eng-clarify`: a Summarise step. The user's description and the
+  agent's understanding of the need are summarised, and the user is asked
+  for anything else, before a question is asked.
+- `eng-workflow`: a release to production is a release task of its own.
+  It writes a `vX.Y.Z` entry in `releases.md`, which is the description
+  of the merge into `master`, and is reviewed and approved on its own.
+  The entry is checked in the commit before it is tagged.
+- `eng-workflow`: at a milestone review the entry, the smoke tests and
+  anything not done are given also when the merge is asked for outright.
+- Eval steps: step 2 of `flawed-need` for the summary, and steps 12 and
+  13 of `blank-project` for the release to production.
+- A run of `blank-project` with its 15 steps in Claude Code with
+  Opus 5.6, 74/75.
+- Labelled needs, tests and test reports for `need.md` and for each
+  category, `NEED-1` to `NEED-7`, and a line in `AGENTS.md` that the
+  evals are summarised in them.
+
+## Changed
+- The category directories are `skills/1-workflow/`, `2-engineering/`,
+  `3-documentation/` and `4-knowledge/`, so the skills CLI lists the
+  skills in the order of the Skills table in the README. The table and
+  the plugin's list have `eng-clarify` before `eng-workflow`.
+- `eng-syseng` and `eng-doco` hand over at a release to production as
+  well as at a release candidate.
+- The need: a skill may have a prefix other than the four named, and its
+  clarifications are removed, by the user.
+- The user manual follows the skills.
+
+## Removed
+- The lines that said the repo is not live on GitHub, in the README,
+  `AGENTS.md` and the Install page.
+- The labelled needs for publication and the README, and the earlier
+  reports of the skill names test.
+
+## Known issues
+- The step 9 statement of `blank-project` that was not true has a fix in
+  the skill, and the run is not made again.
+- Not done from the task's description: what the version file is, and a
+  task committed before the user's word with Sonnet 5.5.
+- `flawed-need` and the eval tasks of three other skills are not run in
+  a harness.
+- `v0.1.0` has no entry in `releases.md`. It is carried to Task 14.
+
 # Task 8: Milestone 2 Plan and Scope
 `task-8-milestone-2-plan-and-scope` into
 `milestone-2-test-harness-forge-extend`.
