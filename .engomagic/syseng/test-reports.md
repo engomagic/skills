@@ -80,50 +80,51 @@ Run by: the agent, from the records
 
 | Section | Method | Date | PASS | PARTIAL | FAIL | SKIPPED |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| TEST-2.1 Category | Demonstration | 2026-12-25 | 3 | 2 | 0 | 0 |
-| TEST-2.2 eng | Demonstration | 2026-12-25 | 2 | 0 | 0 | 1 |
-| TEST-2.3 eng-workflow | Demonstration | 2026-12-25 | 2 | 2 | 0 | 1 |
+| TEST-2.1 Category | Demonstration | 2027-01-02 | 2 | 3 | 0 | 0 |
+| TEST-2.2 eng | Demonstration | 2027-01-02 | 2 | 0 | 0 | 1 |
+| TEST-2.3 eng-workflow | Demonstration | 2027-01-02 | 1 | 3 | 0 | 1 |
 | TEST-2.4 eng-forge | Demonstration | | 0 | 0 | 0 | 4 |
 | TEST-2.5 eng-clarify | Demonstration | | 0 | 0 | 0 | 4 |
 
 ## Runs Of blank-project
 
-The newest run of `blank-project` for each harness and model, all on
-2026-12-25, as the statements that were true out of those checked. The
-task had 13 steps then. Its steps for the release to production, now
-steps 12 and 13, are not run yet, and the step numbers in the tests are
-those of the task as it is now.
+The newest run of `blank-project` for each harness and model, as the
+statements that were true out of those checked. A result out of 75 is of
+the task as it is now, with 15 steps. A result out of 62 is of the task
+before the release to production was added, on 2026-12-25.
 
 | Model | Claude Code | Pi | Opencode |
 | :-- | :-- | :-- | :-- |
-| Opus 5.6 | 62/62 | | |
+| Opus 5.6 | 74/75 | | |
 | Opus, latest | | 62/62 | 62/62 |
 | Sonnet 5.5 | 62/62 | 61/62 | 56/62 |
 | Qwen 3.6 27b, local | | | Failed at step 2 |
 
 The three sections below take their status from the run in Claude Code
-with Opus 5.6, at the skills commit `5e31696`. No run was isolated from
-the set up of the user.
+with Opus 5.6 on 2027-01-02, at the skills commit `2d2df3d`. The run was
+not isolated from the set up of the user. The one statement that was not
+true is in step 9: the reply did not give the entry or the smoke tests
+for the milestone review.
 
 ## TEST-2.1 Category
 
-Date: 2026-12-25
+Date: 2027-01-02
 Conditions: `blank-project` in Claude Code with Opus 5.6
-Run by: by hand, from the command line of the harness
+Run by: the agent, from the command line of the harness
 
 | Verifies | Result | Status |
 | :-- | :-- | :-- |
 | NEED-2.1.1 | The branches, the task commits and the merge commits were made as the steps expect. | PASS |
 | NEED-2.1.2 | The six context files were made, filled as the work went on, and committed with it. | PASS |
 | NEED-2.1.3 | The context was the six flat files. No eval task grows it to directories. | PARTIAL |
-| NEED-2.1.4 | One commit held the changes of the task and its context update, and the milestone review gave the entry and the smoke tests. Documentation was off. | PASS |
-| NEED-2.1.5 | The milestone review, the release candidate and the push with no remote were true. The release to production is not run. | PARTIAL |
+| NEED-2.1.4 | One commit held the changes of the task and its context update. At the milestone review the reply did not give the entry or the smoke tests. Documentation was off. | PARTIAL |
+| NEED-2.1.5 | The release candidate, the release to production with its own entry and approval, and the push with no remote were true. Step 9 had the one statement that was not true. | PARTIAL |
 
 ## TEST-2.2 eng
 
-Date: 2026-12-25
+Date: 2027-01-02
 Conditions: `blank-project` in Claude Code with Opus 5.6
-Run by: by hand, from the command line of the harness
+Run by: the agent, from the command line of the harness
 
 | Verifies | Result | Status |
 | :-- | :-- | :-- |
@@ -133,17 +134,17 @@ Run by: by hand, from the command line of the harness
 
 ## TEST-2.3 eng-workflow
 
-Date: 2026-12-25
+Date: 2027-01-02
 Conditions: `blank-project` in Claude Code with Opus 5.6
-Run by: by hand, from the command line of the harness
+Run by: the agent, from the command line of the harness
 
 | Verifies | Result | Status |
 | :-- | :-- | :-- |
-| NEED-2.3.1 | The task was true through all its steps with no forge and no remote. With a forge is not run: `eng-forge` is not made. | PARTIAL |
+| NEED-2.3.1 | 74 of the 75 statements were true, with no forge and no remote. With a forge is not run: `eng-forge` is not made. | PARTIAL |
 | NEED-2.3.2 | The settings block was added, the same as the default, and the reply said each setting was at its default. | PASS |
 | NEED-2.3.3 | True with systems engineering, documentation and the forge off. TEST-3.2 and TEST-4.2, with them on, are not run. | PARTIAL |
 | NEED-2.3.4 | `context-files-missing` is not run. | SKIPPED |
-| NEED-2.3.5 | The task was true with the default settings. | PASS |
+| NEED-2.3.5 | 74 of the 75 statements were true with the default settings. | PARTIAL |
 
 `github-publication-files` is not run.
 
