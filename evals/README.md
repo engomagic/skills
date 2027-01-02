@@ -56,9 +56,9 @@ later.
 
 | Skill | Task | Prompts | Tries |
 | :-- | :-- | :-- | :-- |
-| `eng-workflow` | [blank-project](eng-workflow/blank-project) | 13 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release, and a new session. |
+| `eng-workflow` | [blank-project](eng-workflow/blank-project) | 15 | Set up in an empty project, the need, planning, one task at a time, a batch, the milestone review, a release candidate, the release to production, and a new session. |
 | `eng-workflow` | [context-files-missing](eng-workflow/context-files-missing) | 3 | Start in this repo, which has a need and no other context files. |
-| `eng-clarify` | [flawed-need](eng-clarify/flawed-need) | 4 | Clarify a short need that holds a contradiction, a conflict, omissions and an unclear term, record the answers, then rewrite it in place. The need is the task's `environment/need.md`. |
+| `eng-clarify` | [flawed-need](eng-clarify/flawed-need) | 5 | Clarify a short need that holds a contradiction, a conflict, omissions and an unclear term: the description, the summary of it before any question, the questions, recording the answers, then the rewrite in place. The need is the task's `environment/need.md`. |
 | `know-curate` | [split-and-lean](know-curate/split-and-lean) | 3 | Split a file that has grown into a directory with an index, clean up a lean file, and read the split file selectively. The project is made by the task's `environment/prepare.sh`. |
 | `eng-syseng` | [trace-a-need](eng-syseng/trace-a-need) | 4 | Turn systems engineering on at medium rigor, derive needs, trace one to a requirement and a test, record a test report and review the coverage. The project is made by the task's `environment/prepare.sh`. |
 | `eng-doco` | [user-manual](eng-doco/user-manual) | 4 | Turn documentation on, start a user manual from a brief agreed with the user, report it in a new session, and bring it up to date when a task changes the project. The project is made by the task's `environment/prepare.sh`. |

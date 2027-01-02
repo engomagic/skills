@@ -24,19 +24,23 @@ statement of need: ask the agent to clarify the document.
 # What Happens
 1. **Describe.** The agent reads the document, then asks you to describe
    the need in your own words before any question is asked.
-2. **Find.** It looks for contradictions, needs that pull against each
+2. **Summarise.** It gives you a short summary of your description and
+   of its understanding of the need, and asks whether there is anything
+   else to add or to correct. No question about the need is asked until
+   you say there is nothing more.
+3. **Find.** It looks for contradictions, needs that pull against each
    other, omissions, things relied on and never stated, unclear terms
    such as fast or secure, and unfinished text such as TODO.
-3. **Ask.** It asks about what matters most first, a category at a time,
+4. **Ask.** It asks about what matters most first, a category at a time,
    such as Scope, Users or Limits. Each question gives two to four
    answers to choose from, with the one it recommends. You can always
    answer in your own words.
-4. **Record.** Your answers are written into the document before
+5. **Record.** Your answers are written into the document before
    anything is rewritten, so nothing decided is lost.
-5. **Rewrite.** With your word, the document is rewritten in place: a
+6. **Rewrite.** With your word, the document is rewritten in place: a
    description first, then a heading for each area of the need, with your
    answers folded in.
-6. **Review.** You are shown what changed, what was removed and what is
+7. **Review.** You are shown what changed, what was removed and what is
    still open. Nothing is committed without your word.
 
 You can stop at any point. Three to six categories is usual.

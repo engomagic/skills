@@ -80,7 +80,7 @@ only, on how a harness, an extension or a plugin is made from it so that
 it fits the collection.
 
 Skills should be named with their prefix, as `eng-*`, `ops-*`, `know-*`
-or `util-*`, and the description should start with
+or `util-*`, but there may be others, and the description should start with
 '<name> provides... . Use when...', making it easy to identify and use
 these skills in different harnesses with flat lists.
 
@@ -186,21 +186,3 @@ file is added later, if it is needed.
 The repository needs to be published under the MIT licence, and needs a
 contributing guide.
 
-# Clarifications
-
-## 2026-12-26
-- **Testing.** Which harnesses and models are the skills tested in? It
-  is left undefined for now, and is defined in a test run. The work is
-  iterative: a skill is needed, and it is tested for where it is intended
-  to be used. A skill might have multiple test cases. This needs light
-  rigor with traceability, and is an ongoing experiment. At certain
-  release points, which skills have been tested in which harnesses and
-  on which models can be tallied. Affects: Testing.
-
-## 2026-12-27
-- **Structure and names.** Is the repository one plugin or several? One,
-  `engomagic`. The skills are a single collection, divided into
-  categories, and a skill's prefix says what it serves: `eng`, `ops`,
-  `know` or `util`. The need goes straight from this file to one file
-  for each category. Affects: Description, Collection, Index, Install,
-  Versions.

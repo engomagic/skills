@@ -14,4 +14,4 @@ the same way.
 
 | Skill | Description |
 | :-- | :-- |
-| [eng-syseng](eng-syseng/SKILL.md) | Labelled needs, requirements, design, tests and test reports, and the traceability between them, at a set rigor level, for projects using the [eng-workflow](../workflow/eng-workflow/SKILL.md) skill. Kept in `.engomagic/syseng/`. |
+| [eng-syseng](eng-syseng/SKILL.md) | Labelled needs, requirements, design, tests and test reports, and the traceability between them, at a set rigor level, for projects using the [eng-workflow](../1-workflow/eng-workflow/SKILL.md) skill. Kept in `.engomagic/syseng/`. |

@@ -1,1 +1,1 @@
-Now rewrite the need.
+Battery life wins over streaming: send the readings once an hour. Storage is internal flash, there is no SD card. Fast means one reading every second. The lab server exists already and takes files over HTTPS. Leave everything else open. Record that, do not rewrite yet.
