@@ -82,10 +82,10 @@ AGENTS.md` finds nothing.
 
 # Carried Forward
 ## Task 10 - Release v0.1.1-rc1 and v0.1.1
-- `v0.1.0` was tagged on `master` with no `v0.1.0` entry in
-  `releases.md`: the entry there is headed `v0.1.0-rc1`. The entry is
-  written in this release task, saying it was written after the tag, and
-  the tag is not moved.
+- `v0.1.1` to `master` is still to do, once `v0.1.1-rc1` is accepted:
+  its own entry in `releases.md`, review and approval. Then `master`
+  and the tag are pushed, and `npx skills add engomagic/skills --list`
+  is checked against GitHub.
 
 ## Task 15 - Release v0.2.0-rc1
 - A review of the documentation, and the changes that come from it, are
